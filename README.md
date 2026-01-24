@@ -9,9 +9,9 @@ Hackathon prototype for a **decision-support only** healthcare intake assistant.
 - Escalate to humans on red flags or uncertainty
 
 ## Safety
-- ⚠️ Decision support only — not a diagnosis
-- ⚠️ Always escalates on red flags or low confidence
-- ⚠️ Includes clear disclaimers
+- Decision support only not a diagnosis
+- Always escalates on red flags or low confidence
+- Includes clear disclaimers
 
 ## Team Roles
 - **QLIRIM**: Backend, FastAPI, LLM integration, sessions
