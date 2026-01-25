@@ -64,13 +64,6 @@ This is not a diagnosis tool. Final clinical decisions stay with healthcare prof
 - The system makes no diagnosis  
 - Intended for decision support only  
 
-## Team
-
-- **Vance Castro**  
-- **Qlirim Teneqja**
-- **Aylie Nagler**
-- **Zainab Hassan**
-
 ## Tech Stack
 
 - Python 3.11  
@@ -82,3 +75,10 @@ This is not a diagnosis tool. Final clinical decisions stay with healthcare prof
 ## Impact
 
 EdgeCare reduces time spent on intake and routing. It supports patients with quicker responses and helps nurses focus on clinical decisions, not call handling. It brings safety, structure, and speed to an area of healthcare that urgently needs them.
+
+## Team
+
+- **Vance Castro**  
+- **Qlirim Teneqja**
+- **Aylie Nagler**
+- **Zainab Hassan**
