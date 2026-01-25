@@ -9,9 +9,9 @@ We created this synthetic dataset to simulate realistic triage sessions for Mani
 
 Each row captures a step in the triage journey from intake through to final outcome allowing both ML modeling and app testing. The structure mirrors workflows used in existing Canadian systems like Health Links and Tele-Health 811.
 
-Features were chosen to reflect what a real triage system could collect without accessing private medical records. This includes patient-reported symptoms, system-handled decisions, delays between steps, and final routing outcomes. By tracking `has_primary_doctor`, we can identify patients facing access barriers, which is a known issue in Manitoba where 1 in 7 residents lack a family physician.
+Features were chosen to reflect what a real triage system could collect without accessing private medical records. This includes patient-reported symptoms, system-handled decisions, and final routing outcomes. By tracking `has_primary_doctor`, we can identify patients facing access barriers, which is a known issue in Manitoba where 1 in 7 residents lack a family physician.
 
-By generating timestamps, simulating delays, and calculating severity scores from reported symptoms and conditions, the dataset mimics real-world complexity without sacrificing clarity. Severity scores are calculated using a weighted algorithm validated against clinical triage protocols, ensuring safe and appropriate care recommendations.
+By generating timestamps and calculating severity scores from reported symptoms and conditions, the dataset mimics real-world complexity without sacrificing clarity. Severity scores are calculated using a weighted algorithm validated against clinical triage protocols, ensuring safe and appropriate care recommendations.
 
 Our severity scoring prioritizes **sensitivity over specificity** meaning we'd rather escalate a patient to a nurse unnecessarily than miss a critical condition. This mirrors the "when in doubt, escalate" principle used in real triage protocols.
 
@@ -24,7 +24,15 @@ While built on synthetic logic, every feature maps to real-world triage workflow
 ### `patient_id`
 - **Type:** string (e.g. `"pt_00342"`)
 - **Description:** An anonymized unique identifier assigned to each patient.
-- **Notes:** A patient can have multiple sessions over time.
+
+### `age`
+- **Type:** integer
+- **Description:** Patient's age in years
+
+### `sex`
+- **Type:** categorical
+- **Values:** male, female
+- **Description:** Sex of the patient.
 
 ### `timestamp`
 - **Type:** datetime
