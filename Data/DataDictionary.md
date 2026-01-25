@@ -1,4 +1,4 @@
-# 🇨🇦 Canada Healthcare Data Dictionary
+# Canada Healthcare Data Dictionary
 ## Manitoba Virtual Triage Simulation
 
 ---
