@@ -7,6 +7,9 @@ from enum import Enum
 from typing import List, Optional
 from pydantic import BaseModel, Field
 
+from shared.intake_state import IntakeState
+from triage_b.schemas import IntakeState as IntakeStateB
+
 
 class DispositionType(str, Enum):
     """Triage disposition categories"""
@@ -32,6 +35,13 @@ class Message(BaseModel):
     timestamp: datetime = Field(default_factory=datetime.now)
 
 
+class SymptomItem(BaseModel):
+    """Structured symptom summary"""
+    name: str
+    severity: str = "unknown"
+    notes: Optional[str] = None
+
+
 class TriageResult(BaseModel):
     """Triage decision from DeepSeek"""
     triage_disposition: DispositionType
@@ -40,6 +50,9 @@ class TriageResult(BaseModel):
     next_question: Optional[str] = None
     red_flags: List[str] = Field(default_factory=list)
     rationale_bullets: List[str] = Field(default_factory=list)
+    symptoms: List[SymptomItem] = Field(default_factory=list)
+    patient_summary: Optional[str] = None
+    clinician_summary: Optional[str] = None
 
 
 class SessionState(BaseModel):
@@ -47,6 +60,8 @@ class SessionState(BaseModel):
     session_id: str
     messages: List[Message] = Field(default_factory=list)
     triage_result: Optional[TriageResult] = None
+    intake_state: IntakeState = Field(default_factory=IntakeState)
+    triage_b_state: IntakeStateB = Field(default_factory=IntakeStateB)
     is_finalized: bool = False
     created_at: datetime = Field(default_factory=datetime.now)
     updated_at: datetime = Field(default_factory=datetime.now)
@@ -77,6 +92,8 @@ class AnswerResponse(BaseModel):
     disposition: Optional[DispositionType] = None
     confidence: Optional[float] = None
     red_flags: List[str] = Field(default_factory=list)
+    rationale_bullets: List[str] = Field(default_factory=list)
+    symptoms: List[SymptomItem] = Field(default_factory=list)
     continue_intake: bool = True
     message: Optional[str] = None
 
@@ -104,6 +121,7 @@ class FinalizeResponse(BaseModel):
     disposition: DispositionType
     confidence: float
     red_flags: List[str]
+    symptoms: List[SymptomItem]
     patient_summary: str
     clinician_summary: str
     rationale_bullets: List[str]
