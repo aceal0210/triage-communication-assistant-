@@ -1,0 +1,140 @@
+{
+  "symptom_bank": {
+    "red_flag": {
+      "symptoms": [
+        "chest pain",
+        "shortness of breath",
+        "numbness",
+        "vision loss",
+        "confusion",
+        "slurred speech",
+        "seizure"
+      ],
+      "severity_scores": {
+        "chest pain": 8,
+        "shortness of breath": 8,
+        "numbness": 7,
+        "vision loss": 8,
+        "confusion": 9,
+        "slurred speech": 8,
+        "seizure": 9
+      }
+    },
+    "mental_health": {
+      "symptoms": [
+        "anxiety",
+        "depression",
+        "suicidal thoughts",
+        "insomnia"
+      ],
+      "severity_scores": {
+        "suicidal thoughts": 9,
+        "anxiety": 4,
+        "depression": 4,
+        "insomnia": 3
+      }
+    },
+    "chronic_related": {
+      "symptoms": [
+        "asthma attack",
+        "high blood sugar",
+        "low blood sugar",
+        "back pain",
+        "joint swelling",
+        "hypertension"
+      ],
+      "severity_scores": {
+        "asthma attack": 7,
+        "high blood sugar": 6,
+        "low blood sugar": 7,
+        "hypertension": 5,
+        "back pain": 3,
+        "joint swelling": 3
+      }
+    },
+    "common": {
+      "symptoms": [
+        "fever",
+        "headache",
+        "cough",
+        "sore throat",
+        "fatigue",
+        "runny nose",
+        "muscle aches",
+        "nausea",
+        "vomiting",
+        "diarrhea"
+      ],
+      "severity_scores": {
+        "fever": 4,
+        "headache": 3,
+        "cough": 3,
+        "sore throat": 2,
+        "fatigue": 3,
+        "runny nose": 2,
+        "muscle aches": 2,
+        "nausea": 3,
+        "vomiting": 4,
+        "diarrhea": 3
+      }
+    },
+    "other": {
+      "symptoms": [
+        "dizziness",
+        "rash",
+        "UTI symptoms",
+        "allergic reaction",
+        "ear pain"
+      ],
+      "severity_scores": {
+        "dizziness": 4,
+        "rash": 2,
+        "UTI symptoms": 4,
+        "allergic reaction": 6,
+        "ear pain": 2
+      }
+    }
+  },
+  "scoring_rules": {
+    "red_flag_bonus": 2,
+    "chronic_conditions_bonus": 1,
+    "duration_over_7_days": {
+      "red_flag_symptoms": 1.5,
+      "common_symptoms": 0.5
+    },
+    "no_primary_doctor_bonus": 0.5,
+    "max_score": 10,
+    "min_score": 0
+  },
+  "triage_thresholds": {
+    "emergency": {
+      "min_score": 8,
+      "action": "refer_ER",
+      "description": "Immediate emergency care required"
+    },
+    "urgent": {
+      "min_score": 6,
+      "max_score": 7.9,
+      "action": "escalate_to_nurse",
+      "description": "Urgent nurse assessment needed same day"
+    },
+    "moderate": {
+      "min_score": 4,
+      "max_score": 5.9,
+      "action": "refer_virtual_care",
+      "description": "Virtual care within 24-48 hours"
+    },
+    "low": {
+      "min_score": 2,
+      "max_score": 3.9,
+      "action": "refer_family_doc",
+      "description": "Routine care within days"
+    },
+    "minimal": {
+      "min_score": 0,
+      "max_score": 1.9,
+      "action": "self_care_advice",
+      "description": "Self-care appropriate"
+    }
+  }
+}
