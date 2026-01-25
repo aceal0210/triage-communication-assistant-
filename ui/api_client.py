@@ -20,19 +20,19 @@ class TriageAPIClient:
             return response.json()
         
         except requests.exceptions.Timeout:
-            st.error(f"⏱️ Request timeout. Please check if the backend server is running.")
+            st.error("Request timeout. Please check if the backend server is running.")
             return None
         
         except requests.exceptions.ConnectionError:
-            st.error(f"🔌 Cannot connect to backend at {self.base_url}. Is the server running?")
+            st.error(f"Cannot connect to backend at {self.base_url}. Is the server running?")
             return None
         
         except requests.exceptions.HTTPError as e:
-            st.error(f"❌ Server error: {e.response.status_code} - {e.response.text}")
+            st.error(f"Server error: {e.response.status_code} - {e.response.text}")
             return None
         
         except Exception as e:
-            st.error(f"⚠️ Unexpected error: {str(e)}")
+            st.error(f"Unexpected error: {str(e)}")
             return None
     
     def health_check(self) -> bool:

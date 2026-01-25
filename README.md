@@ -1,84 +1,105 @@
-# EdgeCare: Automated Triage Assistant
+# EDGE CARE: Automated Phone Triage AI
 
-**Team Astra** 
+## 1) Project Overview
+EDGE CARE is an automated phone-style medical intake system delivered as a web application. It guides patients through a structured triage conversation, captures key intake details, and produces a clinician-ready summary. The system is designed for patients, hospitals, and nurse triage lines such as Health Links in Winnipeg. It reduces wait times, alleviates ER congestion, and removes intake bottlenecks by collecting essential information before a clinician reviews the case.
 
-AI at the Edge of Innovation Hackathon Submission
+## 2) Architecture (simple text diagram)
+Web UI → Backend API → Safety & Triage Engine → LLM Reasoning → Clinician Handoff Summary
 
-EdgeCare is a prototype healthcare intake assistant. It uses large language models and machine learning to support safe triage, reduce clinician workload, and improve the flow of information between patients and healthcare providers.
+Separation of responsibilities:
+- Conversational intake (Gemma): patient-facing dialogue and question flow
+- Clinical reasoning (DeepSeek): triage disposition and clinician summary
 
-## Problem
+## 3) Core Features
+- Guided patient intake chat
+- Patient profile creation (name, age, sex)
+- Symptom capture and clarification
+- Triage disposition (self-care, PCP, urgent, emergency, human review)
+- Structured clinician-ready handoff summary
+- Safety guardrails and fallback to human review
 
-Canada's healthcare system is under serious strain.
+## 4) Tech Stack
+- Frontend: Streamlit web UI
+- Backend: FastAPI
+- LLMs:
+  - google/gemma-3-27b-it — patient-facing intake
+  - deepseek-ai/DeepSeek-V3.2-Exp — triage reasoning and decision logic
 
-- An estimated 15,000 Canadians die each year due to hospital overcrowding  
-- Nurses are overwhelmed by administrative intake work  
-- Systems like Health Links are helpful but rely on long phone calls and manual work
+## 5) Quick Start (Local)
+Prerequisites:
+- Python 3.11+
+- A working TELUS/OpenAI-compatible endpoint for Gemma and DeepSeek
 
-Patients are waiting too long. Nurses are burned out. Many avoid care altogether.
+Install and run:
+1) Create and activate a virtual environment
+2) Install dependencies
+3) Copy .env.example to .env and set your keys/URLs
+4) Start the backend API
+5) Launch the web UI
 
-## Solution
+Example commands (PowerShell):
+```powershell
+python -m venv .venv
+..venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+Copy-Item .env.example .env
+uvicorn main:app --host 127.0.0.1 --port 8001 --reload
+streamlit run ui\app.py
+```
 
-Astra automates the first step of patient intake. It guides patients through a triage conversation using an AI model and outputs a structured chart for healthcare professionals to review.
+Open the UI at http://localhost:8501 and start a new intake session.
 
-This allows:
+## 6) Configuration & Environment Variables
+Configuration is loaded from .env. Keep secrets out of source control.
 
-- Less hold time for patients  
-- Fewer manual steps for nurses  
-- Safer routing of non-urgent cases  
-- Automatic escalation for urgent or unclear situations  
+Required variables (high level):
+- DEEPSEEK_BASE_URL
+- DEEPSEEK_API_KEY
+- DEEPSEEK_MODEL
+- GEMMA_BASE_URL
+- GEMMA_API_KEY
+- GEMMA_MODEL
+- LLM_TIMEOUT (seconds)
 
-This is not a diagnosis tool. Final clinical decisions stay with healthcare professionals.
+TELUS endpoint pitfalls to avoid:
+- Use the exact model names: deepseek-ai/DeepSeek-V3.2-Exp and google/gemma-3-27b-it
+- Ensure base_url includes /v1
+- Set max_tokens as a numeric value
+- Use correct headers (Authorization: Bearer <key>, Content-Type: application/json)
 
-## Workflow
+## 7) API Overview
+Base path: /api/v1/intake
 
-1. Patient calls a triage number  
-2. AI assistant asks questions based on clinical logic  
-3. Patient responds to questions in natural language  
-4. A Random Forest model checks for urgency or red flags  
-5. A clean summary is generated and reviewed by a clinician
+- POST /start → begin a session
+- POST /{session_id}/answer → send a user response and receive the next question or final result
+- GET /{session_id}/summary → clinician-ready summary
+- POST /{session_id}/finalize → finalize triage decision
+- GET /health → service health check
 
-## Model Design
+## 8) Demo Walkthrough (2–3 minutes)
+1) Non-urgent cold → primary care
+  - Start a session, enter cold symptoms, and show a PCP or self-care disposition.
+2) Urgent/red-flag scenario → escalation
+  - Enter chest pain or shortness of breath and show an urgent/emergency disposition.
+3) Clinician summary
+  - Open /summary to show structured symptoms, red flags, and a concise handoff note.
 
-- **LLM (DeepSeek-v32)** handles reasoning and follow-up questions  
-- **LLM (Gemma-3-27b)** makes the conversation sound patient-friendly  
-- **Random Forest Classifier** detects urgent cases based on symptoms and context  
-- **Structured Output Generator** produces a chart-like summary for review
+## 9) Privacy, Safety & Ethics
+- No long-term storage of PHI
+- Session-based, in-memory handling
+- Human review fallback when uncertain or red flags are detected
+- This system is decision support only and is not a medical diagnosis tool
 
-## Dataset and ML Pipeline
+## 10) Troubleshooting
+- LLM failures (timeouts, model name mismatch, bad headers): verify base_url includes /v1, check model names, and confirm headers and numeric max_tokens
+- Common UI issues (double send, enter-to-send): use the Send button or Enter in the input field once per response
+- Demo verification: call GET /health and ensure POST /start returns a session_id
 
-- Synthetic dataset with 6000 records on over 50 symptom types  
-- Features include:  
-  - Age group  
-  - Symptom history  
-  - Time of week  
-  - Presence of red flags  
-- One-hot encoding for symptom types  
-- Model trained with scikit-learn  
-- Precision, recall, and F1-score are measured to evaluate performance  
+## 11) Team & Roles
+- Person A: backend, LLM integration, triage logic
+- Person B: frontend, UX, demo flow
 
-## Safety
-
-- Escalates every case with red flags  
-- Escalates when the model is not confident  
-- Patient language is handled with care  
-- The system makes no diagnosis  
-- Intended for decision support only  
-
-## Tech Stack
-
-- Python 3.11  
-- FastAPI  
-- Streamlit  
-- HuggingFace Transformers  
-- scikit-learn  
-
-## Impact
-
-EdgeCare reduces time spent on intake and routing. It supports patients with quicker responses and helps nurses focus on clinical decisions, not call handling. It brings safety, structure, and speed to an area of healthcare that urgently needs them.
-
-## Team
-
-- **Vance Castro**  
-- **Qlirim Teneqja**
-- **Aylie Nagler**
-- **Zainab Hassan**
+What we would build next:
+- Multilingual intake support
+- Integration with hospital EHR systems
+- Expanded safety rules and audit logging

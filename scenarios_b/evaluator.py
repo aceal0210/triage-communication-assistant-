@@ -30,7 +30,7 @@ def main():
         print(f"  PASS: {ok}")
 
     print("\n=== RESULT ===")
-    print("PASS ✅" if all_ok else "FAIL ❌ (one or more scenarios mismatched)")
+    print("PASS" if all_ok else "FAIL (one or more scenarios mismatched)")
 
 if __name__ == "__main__":
     main()

@@ -9,7 +9,7 @@ from demo_scenarios import DEMO_SCENARIOS
 UI_VERSION = "v1.8.4"
 st.set_page_config(
     page_title="EDGE CARE",
-    page_icon="🏥",
+    page_icon="EC",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -412,18 +412,18 @@ def finalize_triage():
 
 # ============= MAIN UI =============
 
-st.markdown('<h1 class="main-header">🏥 EDGE CARE</h1>', unsafe_allow_html=True)
+st.markdown('<h1 class="main-header">EDGE CARE</h1>', unsafe_allow_html=True)
 st.markdown("<p style='text-align: center; color: #666;'>Automated phone triage powered by Large Language Models</p>", unsafe_allow_html=True)
 
 # Sidebar
 with st.sidebar:
-    st.header("🎯 Quick Demo")
+    st.header("Quick Demo")
     st.markdown("**Load Pre-Scripted Scenarios**")
     
     if st.button("🟢 Scenario A: Non-Urgent", use_container_width=True):
         load_demo_scenario("scenario_a")
     
-    if st.button("🔴 Scenario B: Red Flag Emergency", use_container_width=True):
+    if st.button("Scenario B: Red Flag Emergency", use_container_width=True):
         load_demo_scenario("scenario_b")
     
     if st.button("🟡 Scenario C: Ambiguous Case", use_container_width=True):
@@ -513,10 +513,10 @@ with col1:
         )
     
     elif not st.session_state.session_id:
-        st.info("👆 Click 'Start New Conversation' or load a demo scenario to begin")
+        st.info("Click 'Start New Conversation' or load a demo scenario to begin")
 
 with col2:
-    st.subheader("📋 Intake Summary")
+    st.subheader("Intake Summary")
     
     if st.session_state.intake_summary:
         summary = st.session_state.intake_summary
@@ -525,11 +525,11 @@ with col2:
         disp = summary.get("current_disposition")
         if disp:
             if disp == "EMERGENCY":
-                st.error(f"🚨 {disp}")
+                st.error(f"{disp}")
             elif disp == "URGENT":
-                st.warning(f"⚠️ {disp}")
+                st.warning(f"{disp}")
             else:
-                st.info(f"ℹ️ {disp}")
+                st.info(f"{disp}")
         else:
             st.write("Not yet determined")
         
@@ -541,9 +541,9 @@ with col2:
         if red_flags:
             for flag in red_flags:
                 if flag == "LLM_ERROR":
-                    st.error(f"🔴 {flag} - Check 'Diagnostic Info' below for details")
+                    st.error(f"{flag} - Check 'Diagnostic Info' below for details")
                 else:
-                    st.warning(f"⚠️ {flag}")
+                    st.warning(f"{flag}")
         else:
             st.write("None detected")
 
@@ -571,7 +571,7 @@ with col2:
         
         # Show diagnostic info if there are issues
         if "LLM_ERROR" in red_flags:
-            with st.expander("🔍 Diagnostic Info", expanded=True):
+            with st.expander("Diagnostic Info", expanded=True):
                 st.markdown("**Error Details:**")
                 # The actual error is in the intake summary (if available)
                 if st.session_state.intake_summary:
@@ -582,7 +582,7 @@ with col2:
         st.markdown("---")
         
         if not st.session_state.final_result:
-            if st.button("🔍 Get Triage Decision", use_container_width=True):
+            if st.button("Get Triage Decision", use_container_width=True):
                 with st.spinner("Analyzing..."):
                     finalize_triage()
                     st.rerun()
@@ -592,7 +592,7 @@ with col2:
 # Final Results Panel
 if st.session_state.final_result:
     st.markdown("---")
-    st.subheader("🎯 Final Triage Results")
+    st.subheader("Final Triage Results")
     
     result = st.session_state.final_result
     
@@ -603,11 +603,11 @@ if st.session_state.final_result:
         
         # Color code by disposition
         if disposition == "EMERGENCY":
-            st.error(f"### 🚨 {disposition}")
+            st.error(f"### {disposition}")
         elif disposition == "URGENT":
-            st.warning(f"### ⚠️ {disposition}")
+            st.warning(f"### {disposition}")
         else:
-            st.success(f"### ✅ {disposition}")
+            st.success(f"### {disposition}")
     
     with col_conf:
         confidence = result.get("confidence", 0)
@@ -615,20 +615,20 @@ if st.session_state.final_result:
     
     # Red flags
     if result.get("red_flags"):
-        st.markdown("**🚩 Red Flags Detected:**")
+        st.markdown("**Red Flags Detected:**")
         for flag in result["red_flags"]:
             st.error(f"• {flag}")
     
     # Rationale
     if result.get("rationale_bullets"):
-        st.markdown("**💡 Clinical Reasoning:**")
+        st.markdown("**Clinical Reasoning:**")
         for bullet in result["rationale_bullets"]:
             st.info(f"• {bullet}")
     
     # SBAR Handoff
-    with st.expander("📄 SBAR Clinical Handoff (for healthcare provider)"):
+    with st.expander("SBAR Clinical Handoff (for healthcare provider)"):
         st.markdown(result.get("clinician_summary", "N/A"))
     
     # Patient summary
-    with st.expander("👤 Patient Summary"):
+    with st.expander("Patient Summary"):
         st.markdown(result.get("patient_summary", "N/A"))
