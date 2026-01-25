@@ -16,6 +16,7 @@ Hackathon prototype for a **decision-support only** healthcare intake assistant.
 ## Team Roles
 - **QLIRIM**: Backend, FastAPI, LLM integration, sessions
 - **VANCE**: Clinical logic, triage rules, safety escalation
+- **ZAINAB**: Data Generation, Data Design, ML Model implementation, Research
 
 ## Tech (prototype)
 - Python 3.11
