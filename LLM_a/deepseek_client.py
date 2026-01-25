@@ -216,10 +216,17 @@ class DeepSeekClient:
             raw = content.strip()
 
             if raw.lstrip().startswith("{"):
+                payload = None
                 try:
                     payload = json.loads(raw)
                 except Exception:
-                    payload = None
+                    try:
+                        start = raw.find("{")
+                        end = raw.rfind("}")
+                        if start != -1 and end != -1 and end > start:
+                            payload = json.loads(raw[start : end + 1])
+                    except Exception:
+                        payload = None
 
                 if isinstance(payload, dict) and payload.get("type") == "final":
                     disp = str(payload.get("disposition", "HUMAN_REVIEW")).upper()
@@ -245,14 +252,15 @@ class DeepSeekClient:
                         clinician_summary=clinician_summary
                     )
 
-                logger.warning("[LLM] Unparseable JSON output - stopping intake to avoid raw JSON in chat")
+                logger.warning("[LLM] Unparseable JSON output - continuing with fallback question")
+                fallback_q = self._next_question_from_history(recent_messages)
                 return TriageResult(
                     triage_disposition=DispositionType.HUMAN_REVIEW,
-                    confidence=0.6,
-                    stop_intake=True,
-                    next_question=None,
+                    confidence=0.5,
+                    stop_intake=False,
+                    next_question=fallback_q,
                     red_flags=[],
-                    rationale_bullets=["Unparseable final JSON output from LLM"],
+                    rationale_bullets=[],
                     symptoms=[],
                     patient_summary=None,
                     clinician_summary=None

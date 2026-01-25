@@ -13,7 +13,7 @@ from shared.schemas import (
     AnswerRequest, AnswerResponse,
     SessionSummaryResponse,
     FinalizeRequest, FinalizeResponse,
-    MessageRole, DispositionType, TriageResult
+    MessageRole, DispositionType, TriageResult, SymptomItem
 )
 from storage_a.session import get_storage
 from LLM_a.deepseek_client import get_deepseek_client
@@ -231,6 +231,31 @@ def _intake_summary(state: IntakeState) -> dict:
     }
 
 
+def _build_symptoms_from_rule_state(rule_state) -> list[SymptomItem]:
+    symptoms: list[SymptomItem] = []
+
+    complaint = getattr(rule_state, "chief_complaint", None)
+    severity = getattr(rule_state, "severity", None) or "unknown"
+
+    if complaint:
+        symptoms.append(
+            SymptomItem(
+                name=complaint,
+                severity=severity,
+                notes=f"category: {getattr(rule_state, 'symptom_category', 'unknown')}"
+            )
+        )
+    elif getattr(rule_state, "symptom_category", None):
+        symptoms.append(
+            SymptomItem(
+                name=getattr(rule_state, "symptom_category"),
+                severity=severity,
+            )
+        )
+
+    return symptoms
+
+
 def _next_question_from_history(messages: list) -> str:
     answered = _answered_topics(messages)
 
@@ -295,11 +320,62 @@ def _apply_repetition_guard(conversation: list, question: str) -> str:
 
 
 def _update_rule_state(state, answer: str) -> None:
-    if getattr(state, "age_group", None) is None:
-        state.age_group = "unknown"
+    low = (answer or "").strip().lower()
+
+    if getattr(state, "age_group", None) in (None, "unknown"):
+        if "child" in low:
+            state.age_group = "child"
+        elif "older" in low or "65" in low or "elder" in low:
+            state.age_group = "older_adult"
+        elif "adult" in low or re.search(r"\b(1[89]|[2-5]\d|6[0-4])\b", low):
+            state.age_group = "adult"
+        else:
+            state.age_group = "unknown"
 
     if getattr(state, "chief_complaint", None) is None and _is_symptom_like(answer):
         state.chief_complaint = answer[:280]
+
+    if getattr(state, "symptom_category", None) is None:
+        if "chest" in low:
+            state.symptom_category = "chest"
+        elif "breath" in low or "shortness of breath" in low:
+            state.symptom_category = "breathing"
+        elif "stomach" in low or "abdominal" in low or "belly" in low:
+            state.symptom_category = "stomach"
+        elif "fever" in low or "temperature" in low:
+            state.symptom_category = "fever"
+
+    if getattr(state, "onset", None) is None:
+        if "sudden" in low or "suddenly" in low or "minutes" in low:
+            state.onset = "sudden"
+        elif "gradual" in low or "slow" in low or "days" in low or "weeks" in low:
+            state.onset = "gradual"
+
+    if getattr(state, "severity", None) is None:
+        if "sever" in low:
+            state.severity = "severe"
+        elif "moder" in low:
+            state.severity = "moderate"
+        elif "mild" in low:
+            state.severity = "mild"
+        else:
+            match = re.search(r"\b([1-9]|10)\b", low)
+            if match:
+                score = int(match.group(1))
+                if score >= 8:
+                    state.severity = "severe"
+                elif score >= 4:
+                    state.severity = "moderate"
+                else:
+                    state.severity = "mild"
+
+    if getattr(state, "symptom_category", None) == "chest" and getattr(state, "chest_pain_now", None) is None:
+        if "chest pain" in low or "crushing" in low or "pressure" in low:
+            state.chest_pain_now = True
+
+    if getattr(state, "symptom_category", None) == "breathing" and getattr(state, "can_speak_full_sentences", None) is None:
+        if "cannot" in low or "can't" in low or "struggling" in low:
+            state.can_speak_full_sentences = False
 
     apply_rule_answer(state, answer)
 
@@ -375,6 +451,15 @@ async def submit_answer(session_id: str, request: AnswerRequest):
                 rationale_bullets=rule_decision.rationale_bullets,
             )
 
+        if (
+            not triage_result.rationale_bullets
+            or rule_decision.triage_disposition in ("PCP", "SAFE")
+        ):
+            triage_result.rationale_bullets = rule_decision.rationale_bullets
+
+        if not triage_result.symptoms:
+            triage_result.symptoms = _build_symptoms_from_rule_state(session.triage_b_state)
+
         if not triage_result.stop_intake:
             candidate_question = triage_result.next_question or rule_decision.next_question
             if candidate_question:
@@ -449,6 +534,8 @@ async def get_session_summary(session_id: str):
             current_disposition=session.triage_result.triage_disposition if session.triage_result else None,
             confidence=session.triage_result.confidence if session.triage_result else None,
             red_flags=session.triage_result.red_flags if session.triage_result else [],
+            symptoms=session.triage_result.symptoms if session.triage_result else [],
+            rationale_bullets=session.triage_result.rationale_bullets if session.triage_result else [],
             is_finalized=session.is_finalized,
             created_at=session.created_at,
             updated_at=session.updated_at
