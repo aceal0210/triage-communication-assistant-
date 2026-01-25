@@ -1,0 +1,901 @@
+patient_id,session_id,primary_symptom,symptoms_list,num_symptoms,duration_symptom_days,severity_score,red_flag,chronic_conditions_present,has_primary_doctor,agent_confidence_at_agent_step,recommended_action,final_outcome,needs_nurse
+pt_00014,sess_00001,muscle aches,muscle aches | chest pain,2,5.62,4.6,True,False,True,0.6,refer_virtual_care,resolved,True
+pt_00111,sess_00002,joint swelling,joint swelling | chest pain,2,10.88,6.1,True,False,True,0.78,escalate_to_nurse,resolved,True
+pt_00047,sess_00003,slurred speech,slurred speech | diarrhea | runny nose | fever,4,0.69,10.0,True,False,True,0.76,refer_ER,ER_visit,True
+pt_00124,sess_00004,depression,depression | UTI symptoms | sore throat | dizziness,4,1.1,5.800000000000001,False,True,True,0.58,refer_virtual_care,resolved,False
+pt_00019,sess_00005,runny nose,runny nose,1,4.85,2.0,False,False,True,0.73,refer_family_doc,resolved,False
+pt_00161,sess_00006,suicidal thoughts,suicidal thoughts | fever,2,1.83,10.0,True,False,True,0.69,refer_ER,ER_visit,True
+pt_00008,sess_00007,cough,cough | fatigue | anxiety,3,7.25,4.0600000000000005,False,False,True,0.9,refer_virtual_care,resolved,False
+pt_00005,sess_00008,hypertension,hypertension,1,4.78,5.0,False,False,True,0.91,refer_virtual_care,callback_pending,False
+pt_00058,sess_00009,anxiety,anxiety | confusion,2,12.63,7.1,True,False,True,0.81,escalate_to_nurse,resolved,True
+pt_00129,sess_00010,asthma attack,asthma attack | diarrhea | sore throat,3,1.43,7.9,False,False,False,0.7,escalate_to_nurse,callback_pending,True
+pt_00148,sess_00011,fever,fever | shortness of breath,2,2.96,7.6,True,True,True,0.73,escalate_to_nurse,resolved,True
+pt_00099,sess_00012,vision loss,vision loss | diarrhea | fever,3,1.99,10.0,True,False,True,0.8,refer_ER,ER_visit,True
+pt_00018,sess_00013,runny nose,runny nose | dizziness,2,2.0,2.32,False,False,True,0.67,refer_family_doc,resolved,False
+pt_00141,sess_00014,slurred speech,slurred speech | diarrhea | sore throat,3,1.86,10.0,True,False,True,0.67,refer_ER,ER_visit,True
+pt_00028,sess_00015,UTI symptoms,UTI symptoms | nausea | seizure | dizziness,4,7.53,7.66,True,False,True,0.59,escalate_to_nurse,callback_pending,True
+pt_00038,sess_00016,allergic reaction,allergic reaction | shortness of breath | runny nose | depression,4,2.04,9.08,True,False,True,0.71,refer_ER,admitted,True
+pt_00061,sess_00017,confusion,confusion | headache | cough,3,0.54,10.0,True,False,False,0.78,refer_ER,admitted,True
+pt_00137,sess_00018,vision loss,vision loss,1,1.45,10.0,True,False,True,0.75,refer_ER,ER_visit,True
+pt_00066,sess_00019,joint swelling,joint swelling,1,7.51,3.5,False,False,True,0.72,refer_family_doc,left_without_care,False
+pt_00113,sess_00020,nausea,nausea | anxiety | asthma attack | sore throat,4,0.5,5.54,False,True,False,0.85,refer_virtual_care,resolved,False
+pt_00146,sess_00021,slurred speech,slurred speech | diarrhea | cough,3,1.1,10.0,True,False,False,0.66,refer_ER,left_without_care,True
+pt_00112,sess_00022,diarrhea,diarrhea,1,11.72,4.5,False,True,True,0.92,refer_virtual_care,left_without_care,False
+pt_00099,sess_00023,asthma attack,asthma attack | runny nose,2,13.65,7.66,False,False,True,0.47,escalate_to_nurse,resolved,True
+pt_00149,sess_00024,depression,depression | numbness,2,6.63,6.5600000000000005,True,False,True,0.73,escalate_to_nurse,resolved,True
+pt_00108,sess_00025,numbness,numbness | vomiting | muscle aches | cough,4,1.16,9.72,True,False,True,0.83,refer_ER,ER_visit,True
+pt_00014,sess_00026,depression,depression | chest pain,2,2.39,6.6,True,False,True,0.83,escalate_to_nurse,resolved,True
+pt_00121,sess_00027,shortness of breath,shortness of breath | sore throat,2,1.4,10.0,True,False,True,0.56,refer_ER,left_without_care,True
+pt_00121,sess_00028,confusion,confusion | fever,2,0.55,10.0,True,False,True,0.68,refer_ER,admitted,True
+pt_00131,sess_00029,numbness,numbness,1,0.2,10.0,True,True,True,0.57,refer_ER,admitted,True
+pt_00048,sess_00030,dizziness,dizziness | cough,2,0.95,5.24,False,True,True,0.8,refer_virtual_care,resolved,False
+pt_00080,sess_00031,insomnia,insomnia,1,7.01,3.5,False,False,True,0.68,refer_family_doc,left_without_care,False
+pt_00136,sess_00032,shortness of breath,shortness of breath,1,0.84,10.0,True,False,True,0.64,refer_ER,ER_visit,True
+pt_00078,sess_00033,insomnia,insomnia | hypertension,2,8.78,4.9,False,True,True,0.75,refer_virtual_care,callback_pending,False
+pt_00011,sess_00034,slurred speech,slurred speech,1,0.93,10.0,True,True,False,0.77,refer_ER,ER_visit,True
+pt_00050,sess_00035,dizziness,dizziness | low blood sugar,2,2.64,5.5600000000000005,False,True,True,0.82,refer_virtual_care,resolved,False
+pt_00020,sess_00036,joint swelling,joint swelling | fever,2,3.69,4.32,False,True,True,0.55,refer_virtual_care,callback_pending,False
+pt_00007,sess_00037,fatigue,fatigue,1,11.47,4.0,False,False,False,0.51,refer_virtual_care,resolved,False
+pt_00089,sess_00038,dizziness,dizziness | depression,2,2.91,5.32,False,True,True,0.55,refer_virtual_care,resolved,False
+pt_00102,sess_00039,allergic reaction,allergic reaction | hypertension | confusion,3,13.78,10.0,True,True,True,0.77,refer_ER,ER_visit,True
+pt_00136,sess_00040,fever,fever | shortness of breath | rash,3,5.65,7.26,True,False,False,0.67,escalate_to_nurse,resolved,True
+pt_00110,sess_00041,ear pain,ear pain,1,12.09,3.0,False,False,False,0.64,refer_family_doc,left_without_care,False
+pt_00101,sess_00042,low blood sugar,low blood sugar | high blood sugar,2,11.66,8.98,False,True,True,0.89,refer_ER,ER_visit,True
+pt_00095,sess_00043,chest pain,chest pain | sore throat,2,1.91,10.0,True,False,True,0.79,refer_ER,admitted,True
+pt_00094,sess_00044,ear pain,ear pain | anxiety,2,2.45,2.32,False,False,True,0.63,refer_family_doc,callback_pending,False
+pt_00097,sess_00045,confusion,confusion,1,1.94,10.0,True,False,True,0.9,refer_ER,admitted,True
+pt_00084,sess_00046,chest pain,chest pain,1,0.89,10.0,True,False,True,0.59,refer_ER,ER_visit,True
+pt_00142,sess_00047,insomnia,insomnia | ear pain | rash,3,8.34,3.8200000000000003,False,False,True,0.66,refer_family_doc,resolved,False
+pt_00043,sess_00048,seizure,seizure | diarrhea | vomiting,3,0.5,10.0,True,True,True,0.91,refer_ER,ER_visit,True
+pt_00143,sess_00049,chest pain,chest pain,1,1.54,10.0,True,False,True,0.62,refer_ER,admitted,True
+pt_00067,sess_00050,chest pain,chest pain,1,0.2,10.0,True,False,True,0.82,refer_ER,admitted,True
+pt_00074,sess_00051,hypertension,hypertension | UTI symptoms | cough,3,1.47,6.0600000000000005,False,False,False,0.67,escalate_to_nurse,resolved,True
+pt_00172,sess_00052,suicidal thoughts,suicidal thoughts | diarrhea | fever,3,1.61,10.0,True,True,True,0.9,refer_ER,ER_visit,True
+pt_00172,sess_00053,UTI symptoms,UTI symptoms,1,3.44,4.0,False,False,True,0.79,refer_virtual_care,resolved,False
+pt_00057,sess_00054,insomnia,insomnia | shortness of breath | headache,3,10.3,7.84,True,True,False,0.55,escalate_to_nurse,resolved,True
+pt_00142,sess_00055,confusion,confusion,1,0.2,10.0,True,False,True,0.91,refer_ER,admitted,True
+pt_00045,sess_00056,vomiting,vomiting | ear pain | seizure,3,5.93,7.76,True,True,True,0.88,escalate_to_nurse,resolved,True
+pt_00153,sess_00057,rash,rash | high blood sugar,2,12.04,3.98,False,True,True,0.64,refer_family_doc,resolved,False
+pt_00169,sess_00058,asthma attack,asthma attack | confusion,2,4.71,9.6,True,False,True,0.8,refer_ER,ER_visit,True
+pt_00014,sess_00059,confusion,confusion | vomiting | fever | cough,4,0.46,10.0,True,False,True,0.61,refer_ER,ER_visit,True
+pt_00131,sess_00060,UTI symptoms,UTI symptoms | anxiety,2,4.33,4.32,False,False,True,0.59,refer_virtual_care,resolved,False
+pt_00073,sess_00061,chest pain,chest pain,1,0.29,10.0,True,False,True,0.87,refer_ER,left_without_care,True
+pt_00139,sess_00062,hypertension,hypertension | ear pain | cough,3,10.81,5.9,False,False,True,0.8,refer_virtual_care,callback_pending,False
+pt_00074,sess_00063,confusion,confusion | runny nose | fever | vomiting,4,1.27,10.0,True,False,True,0.59,refer_ER,left_without_care,True
+pt_00031,sess_00064,chest pain,chest pain | muscle aches,2,0.97,10.0,True,False,True,0.71,refer_ER,ER_visit,True
+pt_00014,sess_00065,shortness of breath,shortness of breath | nausea,2,1.72,10.0,True,False,False,0.83,refer_ER,admitted,True
+pt_00084,sess_00066,nausea,nausea,1,1.33,3.0,False,False,True,0.82,refer_family_doc,resolved,False
+pt_00116,sess_00067,headache,headache | diarrhea | rash,3,12.51,3.9000000000000004,False,False,True,0.64,refer_family_doc,resolved,False
+pt_00048,sess_00068,fatigue,fatigue,1,6.62,3.0,False,False,True,0.52,refer_family_doc,resolved,False
+pt_00157,sess_00069,ear pain,ear pain | high blood sugar,2,7.75,2.98,False,False,True,0.83,refer_family_doc,resolved,False
+pt_00167,sess_00070,cough,cough | vomiting,2,1.23,3.32,False,False,True,0.54,refer_family_doc,callback_pending,False
+pt_00065,sess_00071,fatigue,fatigue | anxiety,2,10.97,4.82,False,True,True,0.54,refer_virtual_care,callback_pending,False
+pt_00014,sess_00072,diarrhea,diarrhea | UTI symptoms | asthma attack,3,1.09,3.88,False,False,True,0.51,refer_family_doc,resolved,False
+pt_00101,sess_00073,hypertension,hypertension | ear pain,2,3.0,6.16,False,True,True,0.77,escalate_to_nurse,callback_pending,True
+pt_00069,sess_00074,chest pain,chest pain | headache | runny nose,3,1.38,10.0,True,False,True,0.65,refer_ER,ER_visit,True
+pt_00094,sess_00075,rash,rash | diarrhea,2,11.12,2.74,False,False,True,0.89,refer_family_doc,left_without_care,False
+pt_00175,sess_00076,numbness,numbness | fatigue | diarrhea,3,2.0,9.48,True,False,True,0.59,refer_ER,ER_visit,True
+pt_00023,sess_00077,fever,fever,1,2.32,5.0,False,True,True,0.49,refer_virtual_care,resolved,False
+pt_00075,sess_00078,allergic reaction,allergic reaction | hypertension,2,4.06,7.4,False,True,True,0.93,escalate_to_nurse,resolved,True
+pt_00097,sess_00079,slurred speech,slurred speech | diarrhea | runny nose,3,0.82,10.0,True,False,True,0.88,refer_ER,admitted,True
+pt_00002,sess_00080,vomiting,vomiting | suicidal thoughts,2,5.0,7.6,True,True,True,0.56,escalate_to_nurse,callback_pending,True
+pt_00113,sess_00081,vision loss,vision loss,1,1.8,10.0,True,True,True,0.55,refer_ER,left_without_care,True
+pt_00061,sess_00082,vomiting,vomiting,1,9.08,5.5,False,True,True,0.84,refer_virtual_care,callback_pending,False
+pt_00086,sess_00083,vision loss,vision loss | diarrhea | cough,3,2.0,10.0,True,False,False,0.64,refer_ER,left_without_care,True
+pt_00027,sess_00084,suicidal thoughts,suicidal thoughts | headache | muscle aches,3,1.2,10.0,True,True,True,0.64,refer_ER,ER_visit,True
+pt_00106,sess_00085,fever,fever | ear pain,2,1.1,4.16,False,False,True,0.8,refer_virtual_care,resolved,False
+pt_00122,sess_00086,confusion,confusion | nausea,2,1.91,10.0,True,False,True,0.77,refer_ER,ER_visit,True
+pt_00070,sess_00087,numbness,numbness | runny nose | headache,3,1.91,10.0,True,True,True,0.56,refer_ER,ER_visit,True
+pt_00036,sess_00088,confusion,confusion | diarrhea | muscle aches,3,0.28,10.0,True,False,True,0.85,refer_ER,left_without_care,True
+pt_00003,sess_00089,sore throat,sore throat | hypertension | numbness,3,10.7,5.46,True,False,True,0.77,refer_virtual_care,callback_pending,False
+pt_00025,sess_00090,seizure,seizure | sore throat,2,0.4,10.0,True,False,True,0.73,refer_ER,admitted,True
+pt_00179,sess_00091,suicidal thoughts,suicidal thoughts | nausea,2,1.52,10.0,True,False,True,0.72,refer_ER,ER_visit,True
+pt_00047,sess_00092,back pain,back pain | suicidal thoughts,2,7.3,6.1,True,False,True,0.68,escalate_to_nurse,resolved,True
+pt_00114,sess_00093,depression,depression | rash,2,13.59,5.16,False,False,False,0.46,refer_virtual_care,resolved,False
+pt_00134,sess_00094,muscle aches,muscle aches,1,3.52,2.0,False,False,True,0.7,refer_family_doc,resolved,False
+pt_00158,sess_00095,muscle aches,muscle aches | shortness of breath | seizure,3,1.53,5.7,True,False,False,0.61,refer_virtual_care,callback_pending,True
+pt_00141,sess_00096,back pain,back pain | headache,2,2.48,3.24,False,False,True,0.48,refer_family_doc,callback_pending,False
+pt_00028,sess_00097,diarrhea,diarrhea,1,8.32,3.5,False,False,True,0.91,refer_family_doc,resolved,False
+pt_00026,sess_00098,depression,depression | nausea | fever,3,1.73,4.5600000000000005,False,False,True,0.89,refer_virtual_care,resolved,False
+pt_00108,sess_00099,ear pain,ear pain | cough,2,10.69,2.74,False,False,True,0.71,refer_family_doc,left_without_care,False
+pt_00135,sess_00100,confusion,confusion | fever,2,1.51,10.0,True,True,True,0.87,refer_ER,ER_visit,True
+pt_00070,sess_00101,slurred speech,slurred speech,1,1.26,10.0,True,False,False,0.8,refer_ER,ER_visit,True
+pt_00001,sess_00102,insomnia,insomnia | numbness | seizure,3,13.78,7.66,True,True,True,0.63,escalate_to_nurse,resolved,True
+pt_00021,sess_00103,joint swelling,joint swelling | suicidal thoughts | chest pain | anxiety,4,9.04,7.5200000000000005,True,False,False,0.66,escalate_to_nurse,resolved,True
+pt_00175,sess_00104,fatigue,fatigue | sore throat,2,9.94,4.66,False,True,True,0.59,refer_virtual_care,callback_pending,False
+pt_00122,sess_00105,runny nose,runny nose | allergic reaction | confusion,3,9.41,6.58,True,True,True,0.86,escalate_to_nurse,resolved,True
+pt_00106,sess_00106,sore throat,sore throat,1,2.04,2.0,False,False,True,0.46,refer_family_doc,resolved,False
+pt_00180,sess_00107,muscle aches,muscle aches | dizziness,2,0.6,2.32,False,False,True,0.58,refer_family_doc,callback_pending,False
+pt_00083,sess_00108,back pain,back pain | slurred speech,2,7.17,6.1,True,False,True,0.92,escalate_to_nurse,resolved,True
+pt_00141,sess_00109,ear pain,ear pain,1,7.67,2.5,False,False,True,0.95,refer_family_doc,left_without_care,False
+pt_00140,sess_00110,seizure,seizure | runny nose | sore throat,3,1.35,10.0,True,True,True,0.66,refer_ER,ER_visit,True
+pt_00170,sess_00111,asthma attack,asthma attack,1,13.39,7.5,False,False,True,0.56,escalate_to_nurse,resolved,True
+pt_00149,sess_00112,allergic reaction,allergic reaction | shortness of breath | dizziness,3,1.11,8.92,True,False,True,0.65,refer_ER,ER_visit,True
+pt_00139,sess_00113,vision loss,vision loss | vomiting,2,1.57,10.0,True,False,True,0.65,refer_ER,ER_visit,True
+pt_00043,sess_00114,numbness,numbness | cough,2,1.66,9.74,True,False,False,0.69,refer_ER,ER_visit,True
+pt_00005,sess_00115,asthma attack,asthma attack | vomiting | nausea,3,8.83,8.06,False,False,True,0.74,refer_ER,left_without_care,True
+pt_00126,sess_00116,vision loss,vision loss | fatigue,2,1.11,10.0,True,False,True,0.64,refer_ER,ER_visit,True
+pt_00079,sess_00117,asthma attack,asthma attack | diarrhea,2,13.58,7.74,False,False,True,0.46,escalate_to_nurse,callback_pending,True
+pt_00123,sess_00118,headache,headache,1,5.05,3.0,False,False,True,0.73,refer_family_doc,callback_pending,False
+pt_00047,sess_00119,vision loss,vision loss | cough,2,0.55,10.0,True,True,True,0.73,refer_ER,ER_visit,True
+pt_00139,sess_00120,low blood sugar,low blood sugar | hypertension,2,3.45,7.4,False,False,True,0.5,escalate_to_nurse,resolved,True
+pt_00170,sess_00121,chest pain,chest pain | headache,2,0.37,10.0,True,False,True,0.82,refer_ER,ER_visit,True
+pt_00048,sess_00122,insomnia,insomnia,1,4.48,3.0,False,False,True,0.68,refer_family_doc,resolved,False
+pt_00086,sess_00123,fever,fever | muscle aches | depression,3,2.31,4.48,False,False,True,0.77,refer_virtual_care,resolved,False
+pt_00034,sess_00124,suicidal thoughts,suicidal thoughts,1,1.2,10.0,True,True,False,0.59,refer_ER,admitted,True
+pt_00177,sess_00125,ear pain,ear pain | seizure,2,6.28,4.6,True,False,True,0.75,refer_virtual_care,callback_pending,False
+pt_00026,sess_00126,vomiting,vomiting | cough,2,13.46,4.74,False,False,True,0.91,refer_virtual_care,resolved,False
+pt_00114,sess_00127,sore throat,sore throat,1,11.57,2.5,False,False,True,0.83,refer_family_doc,callback_pending,False
+pt_00137,sess_00128,high blood sugar,high blood sugar | sore throat,2,3.94,6.16,False,False,True,0.46,escalate_to_nurse,callback_pending,True
+pt_00146,sess_00129,muscle aches,muscle aches | hypertension | joint swelling,3,10.65,3.1399999999999997,False,False,True,0.53,refer_family_doc,resolved,False
+pt_00064,sess_00130,confusion,confusion | cough,2,0.53,10.0,True,False,True,0.88,refer_ER,ER_visit,True
+pt_00064,sess_00131,joint swelling,joint swelling,1,2.56,4.0,False,True,True,0.81,refer_virtual_care,resolved,False
+pt_00043,sess_00132,sore throat,sore throat | muscle aches,2,12.93,3.66,False,True,True,0.67,refer_family_doc,callback_pending,False
+pt_00061,sess_00133,sore throat,sore throat | back pain,2,6.67,2.24,False,False,True,0.57,refer_family_doc,resolved,False
+pt_00053,sess_00134,numbness,numbness | diarrhea,2,1.3,10.0,True,True,False,0.65,refer_ER,admitted,True
+pt_00113,sess_00135,fatigue,fatigue | chest pain,2,11.51,6.1,True,False,True,0.6,escalate_to_nurse,callback_pending,True
+pt_00124,sess_00136,fatigue,fatigue | rash,2,5.78,3.16,False,False,True,0.81,refer_family_doc,resolved,False
+pt_00164,sess_00137,allergic reaction,allergic reaction | numbness | cough,3,1.78,8.8,True,False,True,0.66,refer_ER,admitted,True
+pt_00055,sess_00138,numbness,numbness,1,1.32,9.0,True,False,True,0.56,refer_ER,admitted,True
+pt_00085,sess_00139,ear pain,ear pain | vomiting | insomnia,3,9.57,3.0599999999999996,False,False,True,0.91,refer_family_doc,callback_pending,False
+pt_00065,sess_00140,suicidal thoughts,suicidal thoughts,1,1.42,10.0,True,False,True,0.6,refer_ER,left_without_care,True
+pt_00156,sess_00141,seizure,seizure,1,1.43,10.0,True,False,False,0.57,refer_ER,admitted,True
+pt_00069,sess_00142,runny nose,runny nose | vomiting | high blood sugar,3,3.04,2.8,False,False,True,0.83,refer_family_doc,resolved,False
+pt_00070,sess_00143,fever,fever | runny nose | asthma attack | cough,4,1.18,5.960000000000001,False,True,True,0.68,refer_virtual_care,resolved,False
+pt_00130,sess_00144,allergic reaction,allergic reaction,1,9.91,7.0,False,False,False,0.88,escalate_to_nurse,callback_pending,True
+pt_00048,sess_00145,joint swelling,joint swelling | UTI symptoms | anxiety,3,5.28,4.14,False,False,False,0.55,refer_virtual_care,left_without_care,False
+pt_00041,sess_00146,shortness of breath,shortness of breath | diarrhea | headache,3,1.91,10.0,True,False,True,0.78,refer_ER,ER_visit,True
+pt_00045,sess_00147,slurred speech,slurred speech | vomiting | fever,3,0.69,10.0,True,False,True,0.55,refer_ER,ER_visit,True
+pt_00056,sess_00148,numbness,numbness,1,0.02,9.0,True,False,True,0.89,refer_ER,admitted,True
+pt_00051,sess_00149,chest pain,chest pain | diarrhea | vomiting,3,0.65,10.0,True,False,True,0.73,refer_ER,ER_visit,True
+pt_00121,sess_00150,joint swelling,joint swelling | runny nose,2,3.69,3.16,False,False,True,0.63,refer_family_doc,callback_pending,False
+pt_00004,sess_00151,seizure,seizure,1,0.45,10.0,True,True,True,0.86,refer_ER,left_without_care,True
+pt_00049,sess_00152,fatigue,fatigue,1,10.35,3.5,False,False,True,0.81,refer_family_doc,resolved,False
+pt_00126,sess_00153,seizure,seizure | vomiting | muscle aches,3,0.81,10.0,True,False,True,0.69,refer_ER,left_without_care,True
+pt_00073,sess_00154,dizziness,dizziness | insomnia,2,13.99,5.74,False,True,True,0.91,refer_virtual_care,resolved,False
+pt_00121,sess_00155,shortness of breath,shortness of breath | runny nose | sore throat,3,0.25,10.0,True,False,True,0.58,refer_ER,ER_visit,True
+pt_00114,sess_00156,ear pain,ear pain,1,10.02,2.5,False,False,True,0.6,refer_family_doc,callback_pending,False
+pt_00002,sess_00157,low blood sugar,low blood sugar,1,7.9,7.5,False,False,True,0.85,escalate_to_nurse,resolved,True
+pt_00087,sess_00158,dizziness,dizziness | back pain | sore throat,3,4.69,4.4,False,False,True,0.87,refer_virtual_care,resolved,False
+pt_00076,sess_00159,chest pain,chest pain,1,1.22,10.0,True,True,True,0.89,refer_ER,ER_visit,True
+pt_00150,sess_00160,diarrhea,diarrhea | joint swelling | slurred speech,3,12.49,6.34,True,False,True,0.62,escalate_to_nurse,resolved,True
+pt_00017,sess_00161,headache,headache | fever | low blood sugar,3,6.67,3.88,False,False,True,0.64,refer_family_doc,resolved,False
+pt_00121,sess_00162,fever,fever | hypertension | runny nose | joint swelling,4,7.46,6.300000000000001,False,True,True,0.68,escalate_to_nurse,callback_pending,True
+pt_00158,sess_00163,diarrhea,diarrhea | fever | confusion | seizure,4,9.51,8.02,True,True,True,0.6,refer_ER,admitted,True
+pt_00143,sess_00164,seizure,seizure | muscle aches,2,1.45,10.0,True,False,False,0.78,refer_ER,admitted,True
+pt_00096,sess_00165,vomiting,vomiting | suicidal thoughts,2,5.13,6.6,True,False,True,0.8,escalate_to_nurse,resolved,True
+pt_00043,sess_00166,confusion,confusion | runny nose | sore throat,3,1.5,10.0,True,False,True,0.63,refer_ER,admitted,True
+pt_00037,sess_00167,depression,depression | numbness | anxiety | back pain,4,0.82,7.120000000000001,True,False,True,0.84,escalate_to_nurse,resolved,True
+pt_00030,sess_00168,low blood sugar,low blood sugar | rash,2,13.88,8.16,False,False,False,0.91,refer_ER,ER_visit,True
+pt_00057,sess_00169,seizure,seizure | headache | cough,3,1.88,10.0,True,True,True,0.86,refer_ER,ER_visit,True
+pt_00124,sess_00170,vomiting,vomiting | cough,2,0.53,4.74,False,False,False,0.76,refer_virtual_care,resolved,False
+pt_00062,sess_00171,chest pain,chest pain,1,0.94,10.0,True,False,True,0.91,refer_ER,admitted,True
+pt_00090,sess_00172,cough,cough | back pain,2,2.72,3.24,False,False,True,0.46,refer_family_doc,callback_pending,False
+pt_00051,sess_00173,nausea,nausea | hypertension | asthma attack,3,4.44,4.46,False,False,False,0.55,refer_virtual_care,resolved,False
+pt_00106,sess_00174,allergic reaction,allergic reaction,1,8.22,6.5,False,False,True,0.8,escalate_to_nurse,resolved,True
+pt_00034,sess_00175,suicidal thoughts,suicidal thoughts | cough,2,1.36,10.0,True,True,False,0.85,refer_ER,admitted,True
+pt_00018,sess_00176,diarrhea,diarrhea,1,8.09,3.5,False,False,True,0.82,refer_family_doc,resolved,False
+pt_00021,sess_00177,rash,rash | ear pain,2,10.58,2.66,False,False,True,0.83,refer_family_doc,resolved,False
+pt_00068,sess_00178,chest pain,chest pain | diarrhea,2,1.03,10.0,True,True,True,0.66,refer_ER,ER_visit,True
+pt_00056,sess_00179,high blood sugar,high blood sugar | insomnia,2,13.26,7.74,False,True,True,0.47,escalate_to_nurse,callback_pending,True
+pt_00059,sess_00180,chest pain,chest pain | headache,2,1.14,10.0,True,True,False,0.74,refer_ER,left_without_care,True
+pt_00039,sess_00181,sore throat,sore throat | diarrhea | chest pain,3,13.57,5.34,True,False,True,0.71,refer_virtual_care,resolved,True
+pt_00152,sess_00182,confusion,confusion,1,0.38,10.0,True,False,False,0.86,refer_ER,left_without_care,True
+pt_00007,sess_00183,numbness,numbness | headache | vomiting,3,0.99,10.0,True,False,False,0.91,refer_ER,ER_visit,True
+pt_00036,sess_00184,nausea,nausea | anxiety,2,3.79,3.32,False,False,True,0.58,refer_family_doc,resolved,False
+pt_00124,sess_00185,high blood sugar,high blood sugar | insomnia,2,8.77,6.74,False,False,True,0.77,escalate_to_nurse,ER_visit,True
+pt_00074,sess_00186,seizure,seizure | runny nose | vomiting,3,0.33,10.0,True,False,True,0.65,refer_ER,left_without_care,True
+pt_00089,sess_00187,seizure,seizure | runny nose,2,1.4,10.0,True,True,True,0.84,refer_ER,ER_visit,True
+pt_00074,sess_00188,seizure,seizure,1,0.99,10.0,True,False,True,0.89,refer_ER,admitted,True
+pt_00114,sess_00189,rash,rash | confusion,2,3.38,5.6,True,True,True,0.84,refer_virtual_care,resolved,False
+pt_00046,sess_00190,anxiety,anxiety | low blood sugar,2,8.48,6.0600000000000005,False,True,True,0.84,escalate_to_nurse,resolved,True
+pt_00006,sess_00191,chest pain,chest pain | runny nose,2,0.3,10.0,True,False,True,0.62,refer_ER,admitted,True
+pt_00166,sess_00192,rash,rash | vision loss | seizure,3,12.79,5.7,True,False,True,0.57,refer_virtual_care,resolved,True
+pt_00178,sess_00193,anxiety,anxiety | ear pain,2,10.96,4.66,False,False,True,0.93,refer_virtual_care,left_without_care,False
+pt_00028,sess_00194,shortness of breath,shortness of breath | fatigue | fever | cough,4,0.04,10.0,True,True,True,0.83,refer_ER,ER_visit,True
+pt_00130,sess_00195,slurred speech,slurred speech | cough,2,1.23,10.0,True,False,True,0.59,refer_ER,admitted,True
+pt_00176,sess_00196,fatigue,fatigue | rash,2,7.63,3.66,False,False,True,0.74,refer_family_doc,resolved,False
+pt_00124,sess_00197,cough,cough | fatigue | UTI symptoms,3,13.36,4.0600000000000005,False,False,True,0.91,refer_virtual_care,resolved,False
+pt_00013,sess_00198,runny nose,runny nose | confusion,2,13.19,5.1,True,False,True,0.63,refer_virtual_care,resolved,True
+pt_00175,sess_00199,diarrhea,diarrhea | low blood sugar,2,8.82,4.0600000000000005,False,False,True,0.71,refer_virtual_care,resolved,False
+pt_00020,sess_00200,ear pain,ear pain | depression,2,2.48,2.32,False,False,True,0.83,refer_family_doc,callback_pending,False
+pt_00088,sess_00201,vision loss,vision loss,1,0.09,10.0,True,False,True,0.73,refer_ER,left_without_care,True
+pt_00009,sess_00202,vision loss,vision loss | nausea,2,1.08,10.0,True,False,True,0.85,refer_ER,ER_visit,True
+pt_00057,sess_00203,muscle aches,muscle aches | hypertension | suicidal thoughts,3,7.07,5.5,True,False,True,0.63,refer_virtual_care,callback_pending,True
+pt_00140,sess_00204,insomnia,insomnia | headache | vomiting,3,6.44,4.5600000000000005,False,True,True,0.87,refer_virtual_care,resolved,False
+pt_00012,sess_00205,shortness of breath,shortness of breath,1,0.64,10.0,True,True,False,0.89,refer_ER,ER_visit,True
+pt_00136,sess_00206,diarrhea,diarrhea | hypertension,2,6.74,3.4,False,False,True,0.49,refer_family_doc,callback_pending,False
+pt_00032,sess_00207,anxiety,anxiety | high blood sugar,2,9.21,5.98,False,True,True,0.54,refer_virtual_care,left_without_care,False
+pt_00025,sess_00208,chest pain,chest pain | runny nose,2,0.44,10.0,True,False,True,0.9,refer_ER,ER_visit,True
+pt_00092,sess_00209,confusion,confusion | nausea | cough,3,1.1,10.0,True,False,True,0.69,refer_ER,ER_visit,True
+pt_00118,sess_00210,fever,fever | shortness of breath | insomnia,3,3.85,6.84,True,False,True,0.75,escalate_to_nurse,ER_visit,True
+pt_00053,sess_00211,vomiting,vomiting | confusion | fever | asthma attack,4,10.47,7.98,True,False,True,0.84,escalate_to_nurse,callback_pending,True
+pt_00046,sess_00212,chest pain,chest pain | nausea,2,0.6,10.0,True,False,True,0.74,refer_ER,ER_visit,True
+pt_00138,sess_00213,headache,headache | numbness | anxiety,3,7.01,6.38,True,False,True,0.76,escalate_to_nurse,callback_pending,True
+pt_00112,sess_00214,fever,fever | fatigue,2,10.84,4.74,False,False,True,0.56,refer_virtual_care,resolved,False
+pt_00110,sess_00215,headache,headache | confusion,2,12.98,6.1,True,False,True,0.83,escalate_to_nurse,resolved,True
+pt_00159,sess_00216,cough,cough | rash | chest pain | slurred speech,4,11.22,6.86,True,False,True,0.68,escalate_to_nurse,resolved,True
+pt_00063,sess_00217,high blood sugar,high blood sugar | fever | cough,3,5.95,7.5600000000000005,False,True,True,0.89,escalate_to_nurse,callback_pending,True
+pt_00059,sess_00218,depression,depression,1,3.27,4.0,False,False,True,0.92,refer_virtual_care,resolved,False
+pt_00107,sess_00219,chest pain,chest pain | nausea,2,0.19,10.0,True,False,True,0.89,refer_ER,admitted,True
+pt_00096,sess_00220,rash,rash,1,8.82,2.5,False,False,True,0.79,refer_family_doc,left_without_care,False
+pt_00088,sess_00221,depression,depression | chest pain | low blood sugar,3,6.73,7.16,True,False,True,0.72,escalate_to_nurse,resolved,True
+pt_00092,sess_00222,UTI symptoms,UTI symptoms | anxiety,2,1.39,4.32,False,False,True,0.8,refer_virtual_care,resolved,False
+pt_00019,sess_00223,high blood sugar,high blood sugar | slurred speech,2,11.7,9.1,True,False,True,0.86,refer_ER,ER_visit,True
+pt_00174,sess_00224,high blood sugar,high blood sugar | hypertension,2,3.47,6.4,False,False,True,0.94,escalate_to_nurse,resolved,True
+pt_00024,sess_00225,back pain,back pain | rash | muscle aches,3,12.93,3.8200000000000003,False,False,True,0.81,refer_family_doc,callback_pending,False
+pt_00139,sess_00226,back pain,back pain,1,4.33,4.0,False,True,True,0.83,refer_virtual_care,callback_pending,False
+pt_00155,sess_00227,runny nose,runny nose | vision loss | asthma attack,3,2.87,6.16,True,True,True,0.57,escalate_to_nurse,ER_visit,True
+pt_00041,sess_00228,chest pain,chest pain | vomiting | cough,3,0.69,10.0,True,False,True,0.81,refer_ER,admitted,True
+pt_00014,sess_00229,runny nose,runny nose | rash,2,10.48,3.66,False,True,True,0.93,refer_family_doc,resolved,False
+pt_00079,sess_00230,low blood sugar,low blood sugar,1,4.8,7.0,False,False,True,0.89,escalate_to_nurse,resolved,True
+pt_00161,sess_00231,confusion,confusion | fever | muscle aches,3,0.87,10.0,True,False,True,0.8,refer_ER,ER_visit,True
+pt_00038,sess_00232,slurred speech,slurred speech | muscle aches | cough,3,1.36,10.0,True,False,False,0.83,refer_ER,ER_visit,True
+pt_00135,sess_00233,runny nose,runny nose | depression,2,8.5,2.82,False,False,True,0.62,refer_family_doc,left_without_care,False
+pt_00155,sess_00234,insomnia,insomnia | seizure | vision loss,3,10.14,6.7,True,False,True,0.76,escalate_to_nurse,resolved,True
+pt_00132,sess_00235,shortness of breath,shortness of breath,1,1.01,10.0,True,False,True,0.67,refer_ER,ER_visit,True
+pt_00165,sess_00236,fatigue,fatigue,1,13.15,4.0,False,False,False,0.47,refer_virtual_care,resolved,False
+pt_00117,sess_00237,seizure,seizure | headache | fever,3,0.49,10.0,True,False,False,0.67,refer_ER,ER_visit,True
+pt_00025,sess_00238,ear pain,ear pain | fatigue | vision loss,3,0.63,5.34,True,False,False,0.62,refer_virtual_care,callback_pending,True
+pt_00111,sess_00239,diarrhea,diarrhea,1,2.08,3.0,False,False,True,0.73,refer_family_doc,left_without_care,False
+pt_00069,sess_00240,high blood sugar,high blood sugar | slurred speech,2,13.82,10.0,True,True,True,0.74,refer_ER,left_without_care,True
+pt_00136,sess_00241,confusion,confusion,1,1.62,10.0,True,False,True,0.78,refer_ER,ER_visit,True
+pt_00007,sess_00242,chest pain,chest pain | cough,2,1.18,10.0,True,False,True,0.67,refer_ER,admitted,True
+pt_00001,sess_00243,vision loss,vision loss,1,1.44,10.0,True,True,True,0.69,refer_ER,ER_visit,True
+pt_00082,sess_00244,fever,fever | shortness of breath,2,6.05,6.6,True,False,True,0.6,escalate_to_nurse,resolved,True
+pt_00058,sess_00245,joint swelling,joint swelling | dizziness,2,13.57,4.32,False,False,False,0.65,refer_virtual_care,resolved,False
+pt_00084,sess_00246,ear pain,ear pain | chest pain,2,3.39,4.6,True,False,True,0.77,refer_virtual_care,resolved,False
+pt_00005,sess_00247,nausea,nausea | UTI symptoms,2,4.87,3.32,False,False,True,0.6,refer_family_doc,resolved,False
+pt_00061,sess_00248,numbness,numbness | nausea | cough,3,1.14,10.0,True,True,True,0.78,refer_ER,ER_visit,True
+pt_00016,sess_00249,muscle aches,muscle aches | ear pain | joint swelling | depression,4,12.06,4.220000000000001,False,True,True,0.59,refer_virtual_care,resolved,False
+pt_00074,sess_00250,low blood sugar,low blood sugar | chest pain,2,6.16,10.0,True,True,True,0.75,refer_ER,ER_visit,True
+pt_00090,sess_00251,sore throat,sore throat | suicidal thoughts | low blood sugar,3,5.93,5.66,True,False,False,0.66,refer_virtual_care,callback_pending,True
+pt_00179,sess_00252,high blood sugar,high blood sugar | headache,2,5.15,6.24,False,False,True,0.6,escalate_to_nurse,resolved,True
+pt_00021,sess_00253,fever,fever,1,1.36,4.0,False,False,True,0.73,refer_virtual_care,resolved,False
+pt_00039,sess_00254,joint swelling,joint swelling,1,3.54,3.0,False,False,True,0.69,refer_family_doc,callback_pending,False
+pt_00109,sess_00255,cough,cough | diarrhea | runny nose | low blood sugar,4,4.04,3.9600000000000004,False,False,True,0.89,refer_family_doc,resolved,False
+pt_00178,sess_00256,headache,headache | seizure,2,2.21,6.6,True,True,True,0.89,escalate_to_nurse,resolved,True
+pt_00031,sess_00257,insomnia,insomnia | suicidal thoughts,2,13.66,6.1,True,False,True,0.64,escalate_to_nurse,callback_pending,True
+pt_00061,sess_00258,muscle aches,muscle aches | vomiting | anxiety | back pain,4,9.25,3.38,False,False,True,0.73,refer_family_doc,resolved,False
+pt_00097,sess_00259,cough,cough,1,3.76,4.0,False,True,True,0.64,refer_virtual_care,resolved,False
+pt_00039,sess_00260,dizziness,dizziness | shortness of breath | ear pain,3,7.16,7.26,True,False,True,0.64,escalate_to_nurse,resolved,True
+pt_00021,sess_00261,muscle aches,muscle aches | UTI symptoms | hypertension | insomnia,4,4.08,2.96,False,False,True,0.66,refer_family_doc,resolved,False
+pt_00088,sess_00262,headache,headache | UTI symptoms | vomiting,3,11.23,4.14,False,False,True,0.89,refer_virtual_care,resolved,False
+pt_00101,sess_00263,confusion,confusion,1,1.47,10.0,True,True,True,0.88,refer_ER,ER_visit,True
+pt_00030,sess_00264,low blood sugar,low blood sugar,1,2.58,7.0,False,False,True,0.67,escalate_to_nurse,resolved,True
+pt_00078,sess_00265,suicidal thoughts,suicidal thoughts | nausea,2,0.04,10.0,True,True,True,0.85,refer_ER,admitted,True
+pt_00164,sess_00266,fever,fever | suicidal thoughts,2,8.81,8.1,True,True,True,0.79,refer_ER,admitted,True
+pt_00028,sess_00267,seizure,seizure | nausea | cough,3,1.83,10.0,True,False,True,0.72,refer_ER,ER_visit,True
+pt_00086,sess_00268,fatigue,fatigue | numbness | slurred speech,3,5.44,7.16,True,True,True,0.8,escalate_to_nurse,resolved,True
+pt_00088,sess_00269,hypertension,hypertension | seizure | chest pain,3,12.5,8.7,True,False,True,0.85,refer_ER,ER_visit,True
+pt_00097,sess_00270,fatigue,fatigue | fever,2,2.83,3.32,False,False,True,0.61,refer_family_doc,resolved,False
+pt_00142,sess_00271,chest pain,chest pain | runny nose | muscle aches | sore throat,4,0.95,10.0,True,False,True,0.81,refer_ER,admitted,True
+pt_00109,sess_00272,suicidal thoughts,suicidal thoughts | nausea,2,1.25,10.0,True,True,True,0.78,refer_ER,admitted,True
+pt_00001,sess_00273,runny nose,runny nose | anxiety,2,4.87,3.32,False,True,True,0.48,refer_family_doc,callback_pending,False
+pt_00007,sess_00274,joint swelling,joint swelling | suicidal thoughts,2,13.67,7.1,True,True,True,0.7,escalate_to_nurse,callback_pending,True
+pt_00080,sess_00275,low blood sugar,low blood sugar | headache,2,1.36,7.74,False,False,False,0.69,escalate_to_nurse,callback_pending,True
+pt_00055,sess_00276,vomiting,vomiting,1,7.38,5.0,False,False,False,0.77,refer_virtual_care,resolved,False
+pt_00059,sess_00277,confusion,confusion | diarrhea,2,1.4,10.0,True,False,True,0.63,refer_ER,ER_visit,True
+pt_00098,sess_00278,suicidal thoughts,suicidal thoughts | muscle aches,2,0.42,10.0,True,True,True,0.65,refer_ER,ER_visit,True
+pt_00113,sess_00279,chest pain,chest pain | runny nose | muscle aches,3,0.78,10.0,True,True,True,0.56,refer_ER,admitted,True
+pt_00072,sess_00280,vomiting,vomiting | slurred speech,2,8.38,7.1,True,False,True,0.84,escalate_to_nurse,resolved,True
+pt_00015,sess_00281,seizure,seizure | nausea,2,0.93,10.0,True,False,True,0.83,refer_ER,ER_visit,True
+pt_00106,sess_00282,numbness,numbness | diarrhea | fever,3,1.88,10.0,True,True,False,0.56,refer_ER,admitted,True
+pt_00051,sess_00283,slurred speech,slurred speech | diarrhea | runny nose | fatigue,4,0.74,10.0,True,True,False,0.79,refer_ER,left_without_care,True
+pt_00007,sess_00284,UTI symptoms,UTI symptoms | headache | rash,3,7.56,5.4,False,False,False,0.65,refer_virtual_care,resolved,False
+pt_00164,sess_00285,fatigue,fatigue | headache | low blood sugar,3,10.38,5.300000000000001,False,True,True,0.56,refer_virtual_care,resolved,False
+pt_00052,sess_00286,anxiety,anxiety | headache | runny nose | fever,4,8.64,5.220000000000001,False,False,True,0.93,refer_virtual_care,resolved,False
+pt_00089,sess_00287,vomiting,vomiting,1,2.15,4.0,False,False,True,0.64,refer_virtual_care,callback_pending,False
+pt_00104,sess_00288,high blood sugar,high blood sugar | depression,2,11.84,7.82,False,True,True,0.64,escalate_to_nurse,resolved,True
+pt_00121,sess_00289,fever,fever | UTI symptoms,2,9.6,4.82,False,False,True,0.52,refer_virtual_care,resolved,False
+pt_00024,sess_00290,numbness,numbness | headache | sore throat,3,0.44,9.4,True,False,True,0.84,refer_ER,ER_visit,True
+pt_00016,sess_00291,sore throat,sore throat | UTI symptoms | cough,3,13.52,3.0599999999999996,False,False,True,0.47,refer_family_doc,left_without_care,False
+pt_00042,sess_00292,suicidal thoughts,suicidal thoughts | fatigue | sore throat,3,0.06,10.0,True,False,True,0.79,refer_ER,admitted,True
+pt_00101,sess_00293,rash,rash | joint swelling | dizziness,3,12.14,3.06,False,False,True,0.86,refer_family_doc,left_without_care,False
+pt_00155,sess_00294,sore throat,sore throat | suicidal thoughts | rash,3,12.31,5.26,True,False,True,0.85,refer_virtual_care,resolved,False
+pt_00082,sess_00295,fever,fever,1,6.99,5.0,False,True,True,0.64,refer_virtual_care,resolved,False
+pt_00093,sess_00296,headache,headache | allergic reaction | slurred speech,3,8.68,6.58,True,False,True,0.59,escalate_to_nurse,ER_visit,True
+pt_00056,sess_00297,allergic reaction,allergic reaction | vomiting,2,4.38,6.32,False,False,True,0.75,escalate_to_nurse,callback_pending,True
+pt_00018,sess_00298,slurred speech,slurred speech,1,0.05,10.0,True,False,True,0.6,refer_ER,ER_visit,True
+pt_00061,sess_00299,anxiety,anxiety,1,5.16,4.0,False,False,True,0.72,refer_virtual_care,callback_pending,False
+pt_00171,sess_00300,vision loss,vision loss | fever | cough,3,0.46,10.0,True,False,False,0.66,refer_ER,ER_visit,True
+pt_00101,sess_00301,fatigue,fatigue | suicidal thoughts,2,1.79,6.6,True,True,True,0.72,escalate_to_nurse,resolved,True
+pt_00140,sess_00302,confusion,confusion | runny nose | muscle aches,3,1.63,10.0,True,False,True,0.73,refer_ER,left_without_care,True
+pt_00137,sess_00303,joint swelling,joint swelling | hypertension,2,0.74,3.4,False,False,True,0.47,refer_family_doc,resolved,False
+pt_00119,sess_00304,diarrhea,diarrhea | suicidal thoughts | asthma attack,3,9.46,6.66,True,False,True,0.68,escalate_to_nurse,resolved,True
+pt_00093,sess_00305,shortness of breath,shortness of breath | diarrhea | vomiting,3,0.84,10.0,True,False,True,0.85,refer_ER,ER_visit,True
+pt_00002,sess_00306,slurred speech,slurred speech | sore throat,2,1.14,10.0,True,False,True,0.56,refer_ER,ER_visit,True
+pt_00045,sess_00307,dizziness,dizziness | numbness,2,13.81,7.5600000000000005,True,False,False,0.58,escalate_to_nurse,callback_pending,True
+pt_00053,sess_00308,insomnia,insomnia | UTI symptoms | cough,3,2.29,4.56,False,True,True,0.76,refer_virtual_care,resolved,False
+pt_00131,sess_00309,confusion,confusion | fatigue | vomiting,3,1.27,10.0,True,False,True,0.59,refer_ER,admitted,True
+pt_00004,sess_00310,slurred speech,slurred speech | sore throat,2,0.86,10.0,True,True,True,0.67,refer_ER,ER_visit,True
+pt_00004,sess_00311,hypertension,hypertension | runny nose,2,5.46,5.16,False,False,True,0.82,refer_virtual_care,callback_pending,False
+pt_00129,sess_00312,seizure,seizure,1,1.86,10.0,True,True,True,0.68,refer_ER,ER_visit,True
+pt_00137,sess_00313,chest pain,chest pain | vomiting,2,0.38,10.0,True,True,False,0.85,refer_ER,left_without_care,True
+pt_00066,sess_00314,slurred speech,slurred speech | diarrhea | sore throat,3,0.27,10.0,True,False,True,0.91,refer_ER,admitted,True
+pt_00121,sess_00315,numbness,numbness | vomiting | fever,3,0.19,9.64,True,False,True,0.9,refer_ER,admitted,True
+pt_00124,sess_00316,rash,rash | slurred speech,2,13.82,6.1,True,True,True,0.77,escalate_to_nurse,ER_visit,True
+pt_00029,sess_00317,chest pain,chest pain | nausea | sore throat,3,0.33,10.0,True,False,True,0.8,refer_ER,admitted,True
+pt_00104,sess_00318,diarrhea,diarrhea | runny nose,2,10.82,4.66,False,True,True,0.73,refer_virtual_care,callback_pending,False
+pt_00072,sess_00319,UTI symptoms,UTI symptoms | fever,2,7.72,4.82,False,False,True,0.85,refer_virtual_care,resolved,False
+pt_00152,sess_00320,rash,rash | allergic reaction,2,6.98,2.48,False,False,True,0.67,refer_family_doc,resolved,False
+pt_00132,sess_00321,chest pain,chest pain | headache | nausea,3,1.34,10.0,True,False,True,0.72,refer_ER,ER_visit,True
+pt_00132,sess_00322,cough,cough | fever,2,1.6,3.32,False,False,True,0.66,refer_family_doc,resolved,False
+pt_00070,sess_00323,vision loss,vision loss | diarrhea,2,0.66,10.0,True,False,True,0.67,refer_ER,ER_visit,True
+pt_00151,sess_00324,shortness of breath,shortness of breath | diarrhea | runny nose | muscle aches,4,0.77,10.0,True,False,True,0.64,refer_ER,ER_visit,True
+pt_00173,sess_00325,UTI symptoms,UTI symptoms | vomiting | asthma attack | depression,4,11.57,5.700000000000001,False,False,True,0.84,refer_virtual_care,callback_pending,False
+pt_00101,sess_00326,fever,fever,1,9.27,4.5,False,False,True,0.73,refer_virtual_care,resolved,False
+pt_00069,sess_00327,sore throat,sore throat | confusion | back pain,3,13.42,5.34,True,False,True,0.66,refer_virtual_care,resolved,True
+pt_00155,sess_00328,seizure,seizure | fatigue,2,0.21,10.0,True,False,True,0.56,refer_ER,left_without_care,True
+pt_00087,sess_00329,anxiety,anxiety,1,4.85,5.0,False,True,True,0.7,refer_virtual_care,resolved,False
+pt_00133,sess_00330,fever,fever | asthma attack,2,5.41,4.5600000000000005,False,False,True,0.85,refer_virtual_care,resolved,False
+pt_00036,sess_00331,slurred speech,slurred speech | nausea,2,0.64,10.0,True,False,True,0.87,refer_ER,ER_visit,True
+pt_00087,sess_00332,asthma attack,asthma attack | UTI symptoms | vision loss,3,11.68,10.0,True,False,False,0.64,refer_ER,ER_visit,True
+pt_00022,sess_00333,hypertension,hypertension,1,8.43,5.5,False,False,True,0.74,refer_virtual_care,resolved,False
+pt_00129,sess_00334,confusion,confusion | vomiting,2,1.02,10.0,True,False,False,0.69,refer_ER,left_without_care,True
+pt_00097,sess_00335,chest pain,chest pain | runny nose,2,1.65,10.0,True,False,True,0.72,refer_ER,ER_visit,True
+pt_00003,sess_00336,chest pain,chest pain | fatigue | headache,3,0.91,10.0,True,False,True,0.58,refer_ER,left_without_care,True
+pt_00065,sess_00337,asthma attack,asthma attack | shortness of breath | seizure | UTI symptoms,4,7.51,10.0,True,False,False,0.6,refer_ER,ER_visit,True
+pt_00159,sess_00338,fever,fever | muscle aches | depression,3,7.63,4.98,False,False,True,0.91,refer_virtual_care,resolved,False
+pt_00072,sess_00339,muscle aches,muscle aches | fatigue,2,1.64,2.24,False,False,True,0.77,refer_family_doc,resolved,False
+pt_00138,sess_00340,sore throat,sore throat | UTI symptoms,2,10.0,2.82,False,False,True,0.57,refer_family_doc,resolved,False
+pt_00065,sess_00341,fatigue,fatigue | hypertension | seizure,3,12.99,7.0,True,False,False,0.92,escalate_to_nurse,callback_pending,True
+pt_00029,sess_00342,high blood sugar,high blood sugar | suicidal thoughts | vision loss | sore throat,4,2.4,9.36,True,False,True,0.63,refer_ER,ER_visit,True
+pt_00090,sess_00343,vision loss,vision loss | runny nose,2,0.15,10.0,True,True,True,0.87,refer_ER,ER_visit,True
+pt_00165,sess_00344,slurred speech,slurred speech,1,1.69,10.0,True,False,True,0.62,refer_ER,ER_visit,True
+pt_00126,sess_00345,anxiety,anxiety | depression | back pain,3,8.92,5.0600000000000005,False,False,True,0.64,refer_virtual_care,resolved,False
+pt_00163,sess_00346,insomnia,insomnia | seizure | vision loss,3,13.41,6.7,True,False,True,0.71,escalate_to_nurse,resolved,True
+pt_00158,sess_00347,fatigue,fatigue | diarrhea,2,0.51,4.24,False,True,True,0.85,refer_virtual_care,resolved,False
+pt_00152,sess_00348,numbness,numbness | runny nose | nausea,3,1.26,9.9,True,False,False,0.65,refer_ER,admitted,True
+pt_00169,sess_00349,depression,depression | ear pain | insomnia,3,5.8,4.9,False,False,False,0.69,refer_virtual_care,resolved,False
+pt_00153,sess_00350,UTI symptoms,UTI symptoms | nausea,2,5.75,5.24,False,True,True,0.48,refer_virtual_care,callback_pending,False
+pt_00016,sess_00351,chest pain,chest pain | headache,2,0.96,10.0,True,True,True,0.64,refer_ER,admitted,True
+pt_00017,sess_00352,UTI symptoms,UTI symptoms,1,5.54,5.0,False,True,True,0.63,refer_virtual_care,left_without_care,False
+pt_00030,sess_00353,vomiting,vomiting | slurred speech,2,2.26,7.6,True,True,True,0.89,escalate_to_nurse,callback_pending,True
+pt_00103,sess_00354,sore throat,sore throat,1,8.13,3.0,False,False,False,0.76,refer_family_doc,resolved,False
+pt_00042,sess_00355,fever,fever | seizure,2,11.0,7.6,True,False,False,0.8,escalate_to_nurse,resolved,True
+pt_00173,sess_00356,dizziness,dizziness,1,5.59,4.0,False,False,True,0.67,refer_virtual_care,callback_pending,False
+pt_00109,sess_00357,allergic reaction,allergic reaction | nausea | muscle aches,3,8.89,6.9,False,False,True,0.86,escalate_to_nurse,callback_pending,True
+pt_00011,sess_00358,shortness of breath,shortness of breath | fatigue,2,0.29,10.0,True,False,False,0.91,refer_ER,ER_visit,True
+pt_00060,sess_00359,shortness of breath,shortness of breath | fatigue,2,0.41,10.0,True,False,True,0.72,refer_ER,ER_visit,True
+pt_00058,sess_00360,numbness,numbness,1,1.61,9.0,True,False,True,0.57,refer_ER,ER_visit,True
+pt_00081,sess_00361,nausea,nausea | high blood sugar | suicidal thoughts,3,11.32,6.58,True,False,True,0.62,escalate_to_nurse,callback_pending,True
+pt_00005,sess_00362,cough,cough,1,2.72,3.0,False,False,True,0.48,refer_family_doc,resolved,False
+pt_00050,sess_00363,fatigue,fatigue,1,12.56,3.5,False,False,True,0.5,refer_family_doc,callback_pending,False
+pt_00050,sess_00364,cough,cough | UTI symptoms | joint swelling,3,9.76,5.06,False,True,True,0.89,refer_virtual_care,resolved,False
+pt_00154,sess_00365,chest pain,chest pain | headache,2,1.37,10.0,True,True,True,0.62,refer_ER,admitted,True
+pt_00064,sess_00366,suicidal thoughts,suicidal thoughts | nausea | fever,3,0.59,10.0,True,True,False,0.76,refer_ER,ER_visit,True
+pt_00154,sess_00367,allergic reaction,allergic reaction | UTI symptoms | joint swelling,3,11.33,7.0600000000000005,False,False,True,0.93,escalate_to_nurse,resolved,True
+pt_00042,sess_00368,muscle aches,muscle aches | ear pain | slurred speech,3,9.45,5.26,True,False,True,0.81,refer_virtual_care,callback_pending,False
+pt_00142,sess_00369,chest pain,chest pain | headache | cough,3,0.42,10.0,True,False,True,0.73,refer_ER,ER_visit,True
+pt_00104,sess_00370,sore throat,sore throat,1,6.54,2.5,False,False,False,0.51,refer_family_doc,resolved,False
+pt_00094,sess_00371,slurred speech,slurred speech | fatigue | vomiting,3,0.7,10.0,True,False,True,0.71,refer_ER,ER_visit,True
+pt_00063,sess_00372,diarrhea,diarrhea | headache,2,3.65,3.24,False,False,True,0.72,refer_family_doc,resolved,False
+pt_00074,sess_00373,nausea,nausea,1,4.18,4.0,False,True,True,0.64,refer_virtual_care,resolved,False
+pt_00052,sess_00374,chest pain,chest pain,1,0.48,10.0,True,True,True,0.69,refer_ER,left_without_care,True
+pt_00103,sess_00375,muscle aches,muscle aches | rash | asthma attack,3,10.94,3.72,False,False,False,0.73,refer_family_doc,resolved,False
+pt_00055,sess_00376,chest pain,chest pain | vomiting,2,0.44,10.0,True,True,True,0.84,refer_ER,ER_visit,True
+pt_00154,sess_00377,vision loss,vision loss | vomiting | muscle aches,3,0.82,10.0,True,False,True,0.61,refer_ER,ER_visit,True
+pt_00161,sess_00378,back pain,back pain | confusion,2,2.45,5.6,True,False,True,0.61,refer_virtual_care,callback_pending,True
+pt_00167,sess_00379,vision loss,vision loss | headache | muscle aches,3,0.38,10.0,True,True,True,0.56,refer_ER,left_without_care,True
+pt_00087,sess_00380,joint swelling,joint swelling | fever,2,12.83,4.32,False,False,False,0.64,refer_virtual_care,resolved,False
+pt_00026,sess_00381,fever,fever,1,13.65,5.5,False,True,True,0.62,refer_virtual_care,resolved,False
+pt_00116,sess_00382,suicidal thoughts,suicidal thoughts | sore throat,2,0.91,10.0,True,False,True,0.56,refer_ER,ER_visit,True
+pt_00159,sess_00383,headache,headache,1,6.97,3.0,False,False,True,0.85,refer_family_doc,resolved,False
+pt_00101,sess_00384,sore throat,sore throat,1,6.61,2.0,False,False,True,0.67,refer_family_doc,resolved,False
+pt_00091,sess_00385,chest pain,chest pain | fever,2,0.21,10.0,True,False,True,0.91,refer_ER,ER_visit,True
+pt_00179,sess_00386,asthma attack,asthma attack | high blood sugar,2,0.77,7.48,False,False,True,0.47,escalate_to_nurse,callback_pending,True
+pt_00174,sess_00387,rash,rash | diarrhea | ear pain | muscle aches,4,1.06,2.5600000000000005,False,False,True,0.75,refer_family_doc,resolved,False
+pt_00059,sess_00388,slurred speech,slurred speech | runny nose | fever | sore throat,4,0.13,10.0,True,False,True,0.72,refer_ER,ER_visit,True
+pt_00061,sess_00389,back pain,back pain | muscle aches,2,4.91,3.16,False,False,True,0.61,refer_family_doc,callback_pending,False
+pt_00129,sess_00390,confusion,confusion,1,1.29,10.0,True,False,True,0.75,refer_ER,ER_visit,True
+pt_00015,sess_00391,insomnia,insomnia | confusion,2,2.31,6.1,True,False,False,0.78,escalate_to_nurse,resolved,True
+pt_00068,sess_00392,back pain,back pain | confusion,2,5.45,7.1,True,True,False,0.68,escalate_to_nurse,callback_pending,True
+pt_00160,sess_00393,vomiting,vomiting,1,5.88,4.0,False,False,True,0.5,refer_virtual_care,resolved,False
+pt_00107,sess_00394,chest pain,chest pain | runny nose,2,1.4,10.0,True,True,True,0.77,refer_ER,ER_visit,True
+pt_00085,sess_00395,back pain,back pain,1,1.27,4.0,False,True,True,0.74,refer_virtual_care,left_without_care,False
+pt_00069,sess_00396,UTI symptoms,UTI symptoms | allergic reaction | chest pain,3,8.49,7.58,True,False,True,0.7,escalate_to_nurse,resolved,True
+pt_00001,sess_00397,suicidal thoughts,suicidal thoughts | vomiting | headache | muscle aches,4,0.6,10.0,True,False,True,0.73,refer_ER,ER_visit,True
+pt_00150,sess_00398,confusion,confusion | sore throat,2,1.2,10.0,True,False,True,0.67,refer_ER,admitted,True
+pt_00001,sess_00399,vision loss,vision loss | fatigue,2,1.31,10.0,True,False,True,0.89,refer_ER,ER_visit,True
+pt_00006,sess_00400,insomnia,insomnia | confusion | sore throat,3,10.58,6.26,True,False,True,0.89,escalate_to_nurse,resolved,True
+pt_00122,sess_00401,fatigue,fatigue,1,0.98,3.0,False,False,True,0.58,refer_family_doc,resolved,False
+pt_00144,sess_00402,numbness,numbness | diarrhea,2,1.55,9.24,True,False,True,0.59,refer_ER,admitted,True
+pt_00059,sess_00403,asthma attack,asthma attack,1,11.41,8.5,False,True,True,0.94,refer_ER,admitted,True
+pt_00126,sess_00404,slurred speech,slurred speech | fever,2,0.38,10.0,True,False,False,0.61,refer_ER,ER_visit,True
+pt_00147,sess_00405,insomnia,insomnia | dizziness,2,1.24,3.32,False,False,True,0.71,refer_family_doc,left_without_care,False
+pt_00117,sess_00406,rash,rash | headache | numbness,3,12.12,6.300000000000001,True,True,True,0.77,escalate_to_nurse,resolved,True
+pt_00054,sess_00407,chest pain,chest pain,1,1.56,10.0,True,False,True,0.88,refer_ER,left_without_care,True
+pt_00137,sess_00408,back pain,back pain | low blood sugar,2,4.27,3.56,False,False,True,0.88,refer_family_doc,resolved,False
+pt_00026,sess_00409,dizziness,dizziness | hypertension,2,8.65,5.9,False,True,True,0.91,refer_virtual_care,left_without_care,False
+pt_00166,sess_00410,seizure,seizure | diarrhea | nausea | sore throat,4,0.25,10.0,True,True,True,0.64,refer_ER,left_without_care,True
+pt_00099,sess_00411,slurred speech,slurred speech | cough,2,1.49,10.0,True,False,True,0.56,refer_ER,ER_visit,True
+pt_00102,sess_00412,vomiting,vomiting,1,4.41,4.5,False,False,False,0.9,refer_virtual_care,resolved,False
+pt_00070,sess_00413,vision loss,vision loss | nausea,2,0.36,10.0,True,False,True,0.92,refer_ER,ER_visit,True
+pt_00118,sess_00414,confusion,confusion | cough,2,2.0,10.0,True,False,True,0.67,refer_ER,admitted,True
+pt_00081,sess_00415,runny nose,runny nose | confusion,2,11.45,5.1,True,False,True,0.9,refer_virtual_care,resolved,False
+pt_00038,sess_00416,asthma attack,asthma attack,1,3.22,8.0,False,True,True,0.68,refer_ER,ER_visit,True
+pt_00160,sess_00417,vision loss,vision loss | runny nose | sore throat,3,0.98,10.0,True,False,True,0.9,refer_ER,admitted,True
+pt_00049,sess_00418,diarrhea,diarrhea | asthma attack | back pain,3,8.83,4.3,False,False,True,0.93,refer_virtual_care,left_without_care,False
+pt_00168,sess_00419,chest pain,chest pain,1,1.55,10.0,True,False,False,0.86,refer_ER,admitted,True
+pt_00077,sess_00420,seizure,seizure | runny nose,2,0.76,10.0,True,True,True,0.66,refer_ER,ER_visit,True
+pt_00091,sess_00421,high blood sugar,high blood sugar | allergic reaction | insomnia | ear pain,4,10.84,7.380000000000001,False,False,True,0.75,escalate_to_nurse,resolved,True
+pt_00019,sess_00422,slurred speech,slurred speech | fatigue | muscle aches,3,0.97,10.0,True,False,True,0.87,refer_ER,ER_visit,True
+pt_00021,sess_00423,ear pain,ear pain | sore throat,2,12.91,3.16,False,False,False,0.68,refer_family_doc,resolved,False
+pt_00128,sess_00424,suicidal thoughts,suicidal thoughts,1,0.9,10.0,True,False,True,0.66,refer_ER,left_without_care,True
+pt_00120,sess_00425,asthma attack,asthma attack | low blood sugar,2,2.03,7.5600000000000005,False,False,True,0.54,escalate_to_nurse,resolved,True
+pt_00099,sess_00426,depression,depression | ear pain | fever,3,9.06,5.48,False,False,False,0.52,refer_virtual_care,left_without_care,False
+pt_00038,sess_00427,diarrhea,diarrhea | insomnia | muscle aches,3,3.63,4.4,False,True,True,0.67,refer_virtual_care,resolved,False
+pt_00091,sess_00428,back pain,back pain | headache | fever,3,0.9,4.5600000000000005,False,True,True,0.94,refer_virtual_care,callback_pending,False
+pt_00062,sess_00429,slurred speech,slurred speech | nausea | muscle aches,3,1.0,10.0,True,False,True,0.63,refer_ER,admitted,True
+pt_00059,sess_00430,UTI symptoms,UTI symptoms | ear pain,2,13.0,4.66,False,False,True,0.55,refer_virtual_care,callback_pending,False
+pt_00122,sess_00431,low blood sugar,low blood sugar | shortness of breath | fever | asthma attack,4,8.43,10.0,True,False,True,0.8,refer_ER,ER_visit,True
+pt_00030,sess_00432,asthma attack,asthma attack | diarrhea,2,9.72,7.74,False,False,True,0.58,escalate_to_nurse,resolved,True
+pt_00077,sess_00433,ear pain,ear pain | insomnia | joint swelling,3,0.81,2.4800000000000004,False,False,True,0.71,refer_family_doc,resolved,False
+pt_00019,sess_00434,diarrhea,diarrhea | fever,2,10.21,4.82,False,True,True,0.94,refer_virtual_care,resolved,False
+pt_00053,sess_00435,hypertension,hypertension | shortness of breath | insomnia,3,9.75,8.34,True,False,True,0.76,refer_ER,ER_visit,True
+pt_00171,sess_00436,sore throat,sore throat | muscle aches | back pain,3,7.7,2.9000000000000004,False,False,True,0.59,refer_family_doc,resolved,False
+pt_00143,sess_00437,shortness of breath,shortness of breath,1,0.13,10.0,True,False,True,0.81,refer_ER,left_without_care,True
+pt_00113,sess_00438,confusion,confusion,1,0.31,10.0,True,False,False,0.75,refer_ER,ER_visit,True
+pt_00088,sess_00439,dizziness,dizziness | diarrhea | seizure,3,11.55,7.34,True,False,True,0.92,escalate_to_nurse,resolved,True
+pt_00138,sess_00440,vomiting,vomiting | hypertension,2,3.23,5.4,False,True,True,0.6,refer_virtual_care,resolved,False
+pt_00116,sess_00441,shortness of breath,shortness of breath,1,0.16,10.0,True,False,True,0.91,refer_ER,ER_visit,True
+pt_00140,sess_00442,anxiety,anxiety,1,12.44,4.5,False,False,True,0.93,refer_virtual_care,resolved,False
+pt_00058,sess_00443,seizure,seizure,1,1.97,10.0,True,False,True,0.81,refer_ER,ER_visit,True
+pt_00030,sess_00444,slurred speech,slurred speech,1,0.44,10.0,True,False,False,0.91,refer_ER,ER_visit,True
+pt_00030,sess_00445,vision loss,vision loss | fever,2,0.7,10.0,True,False,True,0.92,refer_ER,ER_visit,True
+pt_00150,sess_00446,joint swelling,joint swelling | allergic reaction,2,12.52,3.98,False,False,True,0.52,refer_family_doc,resolved,False
+pt_00005,sess_00447,UTI symptoms,UTI symptoms | shortness of breath,2,3.65,6.6,True,False,True,0.67,escalate_to_nurse,resolved,True
+pt_00073,sess_00448,headache,headache | muscle aches,2,3.28,3.16,False,False,True,0.46,refer_family_doc,callback_pending,False
+pt_00047,sess_00449,slurred speech,slurred speech | fatigue,2,1.74,10.0,True,False,True,0.56,refer_ER,ER_visit,True
+pt_00014,sess_00450,diarrhea,diarrhea | allergic reaction | numbness,3,9.63,6.54,True,False,True,0.83,escalate_to_nurse,ER_visit,True
+pt_00159,sess_00451,insomnia,insomnia | vision loss | numbness | anxiety,4,9.49,7.98,True,True,True,0.76,escalate_to_nurse,callback_pending,True
+pt_00057,sess_00452,chest pain,chest pain | cough,2,0.89,10.0,True,False,True,0.82,refer_ER,ER_visit,True
+pt_00089,sess_00453,UTI symptoms,UTI symptoms | fatigue,2,4.32,5.24,False,True,True,0.86,refer_virtual_care,resolved,False
+pt_00148,sess_00454,confusion,confusion | muscle aches,2,1.99,10.0,True,False,True,0.68,refer_ER,ER_visit,True
+pt_00120,sess_00455,hypertension,hypertension | insomnia,2,9.56,5.74,False,False,True,0.63,refer_virtual_care,callback_pending,False
+pt_00151,sess_00456,asthma attack,asthma attack,1,3.21,7.0,False,False,True,0.86,escalate_to_nurse,resolved,True
+pt_00080,sess_00457,seizure,seizure,1,1.33,10.0,True,True,True,0.79,refer_ER,admitted,True
+pt_00118,sess_00458,UTI symptoms,UTI symptoms,1,10.02,5.5,False,True,True,0.48,refer_virtual_care,resolved,False
+pt_00103,sess_00459,vision loss,vision loss | diarrhea | sore throat,3,0.77,10.0,True,False,True,0.78,refer_ER,admitted,True
+pt_00113,sess_00460,diarrhea,diarrhea | allergic reaction | vision loss,3,6.55,7.08,True,True,True,0.68,escalate_to_nurse,callback_pending,True
+pt_00075,sess_00461,diarrhea,diarrhea,1,12.75,3.5,False,False,True,0.66,refer_family_doc,callback_pending,False
+pt_00080,sess_00462,UTI symptoms,UTI symptoms | headache | insomnia,3,1.76,4.48,False,False,True,0.94,refer_virtual_care,left_without_care,False
+pt_00080,sess_00463,headache,headache,1,12.31,3.5,False,False,True,0.75,refer_family_doc,left_without_care,False
+pt_00004,sess_00464,dizziness,dizziness | diarrhea,2,7.99,5.24,False,False,False,0.48,refer_virtual_care,resolved,False
+pt_00088,sess_00465,diarrhea,diarrhea | suicidal thoughts | depression,3,9.19,6.42,True,False,True,0.89,escalate_to_nurse,ER_visit,True
+pt_00080,sess_00466,vision loss,vision loss | diarrhea,2,0.31,10.0,True,True,True,0.9,refer_ER,ER_visit,True
+pt_00084,sess_00467,hypertension,hypertension | UTI symptoms | asthma attack | diarrhea,4,12.02,7.120000000000001,False,False,False,0.58,escalate_to_nurse,resolved,True
+pt_00179,sess_00468,dizziness,dizziness,1,8.31,4.5,False,False,True,0.85,refer_virtual_care,callback_pending,False
+pt_00132,sess_00469,dizziness,dizziness | diarrhea | vomiting,3,4.75,4.5600000000000005,False,False,True,0.78,refer_virtual_care,callback_pending,False
+pt_00003,sess_00470,UTI symptoms,UTI symptoms | depression,2,1.05,4.32,False,False,True,0.9,refer_virtual_care,resolved,False
+pt_00022,sess_00471,depression,depression | nausea,2,6.02,4.24,False,False,True,0.72,refer_virtual_care,resolved,False
+pt_00174,sess_00472,suicidal thoughts,suicidal thoughts | vomiting | headache,3,1.4,10.0,True,False,True,0.67,refer_ER,ER_visit,True
+pt_00085,sess_00473,shortness of breath,shortness of breath | fever | muscle aches,3,1.81,10.0,True,False,True,0.87,refer_ER,ER_visit,True
+pt_00025,sess_00474,insomnia,insomnia | low blood sugar,2,4.38,3.56,False,False,True,0.94,refer_family_doc,resolved,False
+pt_00143,sess_00475,slurred speech,slurred speech | headache,2,1.94,10.0,True,True,False,0.61,refer_ER,ER_visit,True
+pt_00001,sess_00476,cough,cough | vision loss,2,6.48,6.6,True,True,True,0.61,escalate_to_nurse,callback_pending,True
+pt_00133,sess_00477,fatigue,fatigue,1,3.68,3.0,False,False,True,0.84,refer_family_doc,resolved,False
+pt_00168,sess_00478,slurred speech,slurred speech | headache,2,0.75,10.0,True,False,True,0.64,refer_ER,admitted,True
+pt_00071,sess_00479,nausea,nausea | back pain,2,4.19,3.24,False,False,True,0.79,refer_family_doc,left_without_care,False
+pt_00075,sess_00480,suicidal thoughts,suicidal thoughts,1,1.31,10.0,True,False,True,0.65,refer_ER,left_without_care,True
+pt_00138,sess_00481,hypertension,hypertension | numbness | asthma attack,3,10.41,8.620000000000001,True,False,True,0.9,refer_ER,ER_visit,True
+pt_00067,sess_00482,asthma attack,asthma attack | muscle aches | cough,3,4.51,7.4,False,False,True,0.71,escalate_to_nurse,resolved,True
+pt_00028,sess_00483,anxiety,anxiety | nausea,2,7.5,4.74,False,False,True,0.62,refer_virtual_care,callback_pending,False
+pt_00082,sess_00484,depression,depression,1,10.91,4.5,False,False,True,0.59,refer_virtual_care,resolved,False
+pt_00116,sess_00485,shortness of breath,shortness of breath,1,0.21,10.0,True,False,True,0.72,refer_ER,ER_visit,True
+pt_00082,sess_00486,dizziness,dizziness | suicidal thoughts,2,13.16,7.1,True,False,True,0.67,escalate_to_nurse,ER_visit,True
+pt_00029,sess_00487,chest pain,chest pain | sore throat,2,0.17,10.0,True,False,True,0.65,refer_ER,admitted,True
+pt_00111,sess_00488,rash,rash | back pain,2,12.52,3.74,False,True,True,0.66,refer_family_doc,resolved,False
+pt_00069,sess_00489,hypertension,hypertension | seizure,2,5.28,7.6,True,False,True,0.62,escalate_to_nurse,callback_pending,True
+pt_00081,sess_00490,cough,cough,1,13.29,3.5,False,False,True,0.92,refer_family_doc,left_without_care,False
+pt_00140,sess_00491,confusion,confusion | cough,2,0.12,10.0,True,False,True,0.68,refer_ER,ER_visit,True
+pt_00083,sess_00492,vision loss,vision loss,1,1.7,10.0,True,True,True,0.63,refer_ER,ER_visit,True
+pt_00010,sess_00493,high blood sugar,high blood sugar | vomiting,2,3.98,6.32,False,False,True,0.55,escalate_to_nurse,callback_pending,True
+pt_00105,sess_00494,chest pain,chest pain | diarrhea,2,1.96,10.0,True,False,True,0.55,refer_ER,ER_visit,True
+pt_00164,sess_00495,insomnia,insomnia | suicidal thoughts,2,10.05,7.1,True,True,True,0.92,escalate_to_nurse,callback_pending,True
+pt_00157,sess_00496,high blood sugar,high blood sugar | chest pain | cough,3,10.63,9.34,True,False,True,0.67,refer_ER,ER_visit,True
+pt_00102,sess_00497,headache,headache,1,4.94,4.5,False,True,False,0.72,refer_virtual_care,left_without_care,False
+pt_00075,sess_00498,dizziness,dizziness | headache | vision loss,3,11.71,7.34,True,False,True,0.6,escalate_to_nurse,resolved,True
+pt_00158,sess_00499,asthma attack,asthma attack,1,7.62,8.5,False,True,True,0.79,refer_ER,left_without_care,True
+pt_00006,sess_00500,diarrhea,diarrhea | fatigue,2,8.2,3.74,False,False,True,0.69,refer_family_doc,left_without_care,False
+pt_00006,sess_00501,cough,cough,1,13.56,3.5,False,False,True,0.61,refer_family_doc,callback_pending,False
+pt_00165,sess_00502,muscle aches,muscle aches | rash,2,12.84,3.16,False,False,False,0.7,refer_family_doc,resolved,False
+pt_00118,sess_00503,numbness,numbness | fatigue,2,1.81,9.24,True,False,True,0.77,refer_ER,left_without_care,True
+pt_00072,sess_00504,vision loss,vision loss,1,0.53,10.0,True,True,True,0.88,refer_ER,ER_visit,True
+pt_00137,sess_00505,dizziness,dizziness,1,7.9,4.5,False,False,True,0.79,refer_virtual_care,callback_pending,False
+pt_00006,sess_00506,rash,rash,1,3.32,2.5,False,False,False,0.48,refer_family_doc,callback_pending,False
+pt_00167,sess_00507,slurred speech,slurred speech | fatigue,2,1.82,10.0,True,False,True,0.78,refer_ER,ER_visit,True
+pt_00028,sess_00508,chest pain,chest pain | fatigue | runny nose | cough,4,1.64,10.0,True,False,True,0.6,refer_ER,left_without_care,True
+pt_00029,sess_00509,nausea,nausea | headache,2,10.95,3.74,False,False,True,0.76,refer_family_doc,left_without_care,False
+pt_00152,sess_00510,seizure,seizure | fatigue,2,0.45,10.0,True,False,True,0.72,refer_ER,ER_visit,True
+pt_00052,sess_00511,cough,cough,1,7.77,4.5,False,True,True,0.5,refer_virtual_care,callback_pending,False
+pt_00056,sess_00512,suicidal thoughts,suicidal thoughts,1,1.27,10.0,True,False,True,0.66,refer_ER,ER_visit,True
+pt_00135,sess_00513,high blood sugar,high blood sugar,1,1.45,6.0,False,False,True,0.52,escalate_to_nurse,resolved,True
+pt_00028,sess_00514,UTI symptoms,UTI symptoms,1,12.54,5.0,False,False,False,0.63,refer_virtual_care,callback_pending,False
+pt_00036,sess_00515,allergic reaction,allergic reaction | joint swelling,2,8.34,6.74,False,False,True,0.88,escalate_to_nurse,callback_pending,True
+pt_00095,sess_00516,slurred speech,slurred speech,1,0.18,10.0,True,False,True,0.59,refer_ER,left_without_care,True
+pt_00012,sess_00517,headache,headache,1,8.45,4.0,False,False,False,0.6,refer_virtual_care,resolved,False
+pt_00039,sess_00518,numbness,numbness,1,0.11,9.0,True,False,True,0.79,refer_ER,left_without_care,True
+pt_00006,sess_00519,allergic reaction,allergic reaction | dizziness,2,6.31,6.32,False,False,True,0.93,escalate_to_nurse,callback_pending,True
+pt_00079,sess_00520,numbness,numbness | vomiting | runny nose | fever,4,1.82,9.8,True,False,True,0.78,refer_ER,admitted,True
+pt_00008,sess_00521,chest pain,chest pain | headache | muscle aches,3,1.08,10.0,True,False,True,0.63,refer_ER,left_without_care,True
+pt_00114,sess_00522,numbness,numbness | fever | muscle aches,3,1.0,9.48,True,False,True,0.79,refer_ER,ER_visit,True
+pt_00094,sess_00523,chest pain,chest pain,1,0.92,10.0,True,False,False,0.59,refer_ER,admitted,True
+pt_00110,sess_00524,depression,depression | insomnia,2,10.84,4.74,False,False,True,0.83,refer_virtual_care,callback_pending,False
+pt_00071,sess_00525,low blood sugar,low blood sugar | fever | slurred speech,3,7.95,10.0,True,True,True,0.69,refer_ER,ER_visit,True
+pt_00168,sess_00526,muscle aches,muscle aches | sore throat,2,13.68,2.66,False,False,True,0.79,refer_family_doc,resolved,False
+pt_00061,sess_00527,confusion,confusion | fever,2,1.44,10.0,True,True,False,0.62,refer_ER,ER_visit,True
+pt_00121,sess_00528,back pain,back pain | diarrhea | anxiety,3,10.75,4.0600000000000005,False,False,True,0.66,refer_virtual_care,callback_pending,False
+pt_00129,sess_00529,fatigue,fatigue,1,2.71,3.0,False,False,True,0.52,refer_family_doc,left_without_care,False
+pt_00096,sess_00530,fatigue,fatigue,1,9.88,4.0,False,False,False,0.46,refer_virtual_care,resolved,False
+pt_00024,sess_00531,diarrhea,diarrhea | headache,2,2.33,4.24,False,True,True,0.61,refer_virtual_care,resolved,False
+pt_00018,sess_00532,UTI symptoms,UTI symptoms | nausea,2,5.71,5.24,False,True,True,0.47,refer_virtual_care,left_without_care,False
+pt_00174,sess_00533,allergic reaction,allergic reaction | vision loss | cough,3,1.46,8.84,True,False,True,0.64,refer_ER,left_without_care,True
+pt_00075,sess_00534,fatigue,fatigue | shortness of breath | nausea | suicidal thoughts,4,8.93,6.9399999999999995,True,False,True,0.59,escalate_to_nurse,ER_visit,True
+pt_00165,sess_00535,back pain,back pain | seizure | anxiety,3,7.3,6.42,True,False,True,0.89,escalate_to_nurse,callback_pending,True
+pt_00072,sess_00536,suicidal thoughts,suicidal thoughts,1,0.53,10.0,True,False,True,0.64,refer_ER,ER_visit,True
+pt_00155,sess_00537,fever,fever | insomnia | depression,3,0.69,5.0600000000000005,False,False,False,0.66,refer_virtual_care,resolved,False
+pt_00002,sess_00538,low blood sugar,low blood sugar | headache | seizure | rash,4,6.63,10.0,True,False,True,0.89,refer_ER,admitted,True
+pt_00157,sess_00539,insomnia,insomnia,1,5.41,4.0,False,True,True,0.85,refer_virtual_care,callback_pending,False
+pt_00144,sess_00540,numbness,numbness | diarrhea | vomiting,3,0.34,9.56,True,False,True,0.71,refer_ER,ER_visit,True
+pt_00125,sess_00541,ear pain,ear pain | rash,2,1.38,2.16,False,False,True,0.92,refer_family_doc,resolved,False
+pt_00001,sess_00542,seizure,seizure | headache,2,0.62,10.0,True,False,True,0.66,refer_ER,ER_visit,True
+pt_00030,sess_00543,suicidal thoughts,suicidal thoughts | diarrhea | vomiting | sore throat,4,1.07,10.0,True,True,True,0.82,refer_ER,left_without_care,True
+pt_00041,sess_00544,low blood sugar,low blood sugar | diarrhea | fever | depression,4,3.22,7.880000000000001,False,False,True,0.61,escalate_to_nurse,resolved,True
+pt_00141,sess_00545,slurred speech,slurred speech | fatigue | sore throat | cough,4,0.71,10.0,True,True,True,0.57,refer_ER,ER_visit,True
+pt_00158,sess_00546,low blood sugar,low blood sugar | nausea | numbness,3,8.8,10.0,True,False,True,0.74,refer_ER,admitted,True
+pt_00109,sess_00547,nausea,nausea | vision loss | sore throat,3,3.32,6.76,True,True,True,0.6,escalate_to_nurse,callback_pending,True
+pt_00034,sess_00548,sore throat,sore throat | diarrhea | slurred speech,3,11.05,6.34,True,True,True,0.61,escalate_to_nurse,resolved,True
+pt_00136,sess_00549,asthma attack,asthma attack | anxiety | depression,3,3.53,7.640000000000001,False,False,True,0.91,escalate_to_nurse,callback_pending,True
+pt_00156,sess_00550,confusion,confusion | vomiting,2,1.8,10.0,True,True,True,0.85,refer_ER,ER_visit,True
+pt_00125,sess_00551,anxiety,anxiety | numbness,2,13.6,8.06,True,True,True,0.72,refer_ER,ER_visit,True
+pt_00166,sess_00552,chest pain,chest pain | headache | muscle aches,3,1.79,10.0,True,False,True,0.92,refer_ER,ER_visit,True
+pt_00030,sess_00553,fatigue,fatigue | dizziness,2,2.31,3.32,False,False,True,0.7,refer_family_doc,resolved,False
+pt_00107,sess_00554,ear pain,ear pain | rash,2,4.74,2.16,False,False,True,0.92,refer_family_doc,resolved,False
+pt_00005,sess_00555,diarrhea,diarrhea | ear pain | insomnia,3,10.4,3.9000000000000004,False,False,True,0.75,refer_family_doc,left_without_care,False
+pt_00055,sess_00556,fever,fever | confusion | suicidal thoughts | asthma attack,4,6.72,7.76,True,False,True,0.67,escalate_to_nurse,ER_visit,True
+pt_00020,sess_00557,joint swelling,joint swelling | cough,2,6.65,3.24,False,False,True,0.5,refer_family_doc,resolved,False
+pt_00010,sess_00558,ear pain,ear pain | joint swelling,2,13.03,2.74,False,False,True,0.73,refer_family_doc,resolved,False
+pt_00103,sess_00559,back pain,back pain | runny nose,2,3.33,3.16,False,False,True,0.74,refer_family_doc,left_without_care,False
+pt_00165,sess_00560,nausea,nausea,1,12.88,3.5,False,False,True,0.78,refer_family_doc,resolved,False
+pt_00087,sess_00561,dizziness,dizziness | diarrhea | asthma attack | low blood sugar,4,3.44,5.360000000000001,False,False,True,0.72,refer_virtual_care,callback_pending,False
+pt_00030,sess_00562,sore throat,sore throat | fatigue,2,1.79,3.24,False,True,True,0.86,refer_family_doc,resolved,False
+pt_00097,sess_00563,low blood sugar,low blood sugar | confusion,2,8.68,10.0,True,False,True,0.55,refer_ER,admitted,True
+pt_00089,sess_00564,diarrhea,diarrhea | rash,2,10.49,4.16,False,False,False,0.76,refer_virtual_care,left_without_care,False
+pt_00121,sess_00565,slurred speech,slurred speech,1,1.26,10.0,True,False,True,0.87,refer_ER,ER_visit,True
+pt_00017,sess_00566,seizure,seizure | sore throat,2,0.14,10.0,True,False,True,0.91,refer_ER,ER_visit,True
+pt_00174,sess_00567,nausea,nausea,1,13.11,4.5,False,True,True,0.94,refer_virtual_care,resolved,False
+pt_00097,sess_00568,asthma attack,asthma attack | numbness | confusion | cough,4,3.4,10.0,True,False,False,0.9,refer_ER,ER_visit,True
+pt_00141,sess_00569,low blood sugar,low blood sugar | allergic reaction | headache,3,13.05,8.72,False,False,False,0.61,refer_ER,ER_visit,True
+pt_00040,sess_00570,diarrhea,diarrhea | vision loss | fever,3,8.01,7.42,True,True,True,0.77,escalate_to_nurse,ER_visit,True
+pt_00058,sess_00571,headache,headache | shortness of breath | insomnia | anxiety,4,7.06,7.66,True,True,True,0.58,escalate_to_nurse,resolved,True
+pt_00024,sess_00572,shortness of breath,shortness of breath | diarrhea,2,0.88,10.0,True,False,True,0.9,refer_ER,left_without_care,True
+pt_00146,sess_00573,vomiting,vomiting,1,8.12,4.5,False,False,True,0.89,refer_virtual_care,callback_pending,False
+pt_00153,sess_00574,ear pain,ear pain | hypertension | nausea | joint swelling,4,8.27,3.38,False,False,True,0.86,refer_family_doc,resolved,False
+pt_00118,sess_00575,asthma attack,asthma attack,1,8.13,7.5,False,False,True,0.93,escalate_to_nurse,resolved,True
+pt_00146,sess_00576,runny nose,runny nose | fever,2,5.54,2.32,False,False,True,0.86,refer_family_doc,callback_pending,False
+pt_00117,sess_00577,hypertension,hypertension | diarrhea | headache | muscle aches,4,10.71,7.140000000000001,False,True,True,0.51,escalate_to_nurse,callback_pending,True
+pt_00165,sess_00578,chest pain,chest pain | diarrhea | nausea,3,1.94,10.0,True,False,True,0.68,refer_ER,left_without_care,True
+pt_00180,sess_00579,shortness of breath,shortness of breath | vomiting | cough,3,1.15,10.0,True,True,True,0.61,refer_ER,admitted,True
+pt_00045,sess_00580,vision loss,vision loss | cough,2,1.49,10.0,True,False,True,0.85,refer_ER,admitted,True
+pt_00047,sess_00581,cough,cough,1,6.35,3.5,False,False,False,0.49,refer_family_doc,resolved,False
+pt_00154,sess_00582,seizure,seizure | fatigue | cough,3,0.69,10.0,True,False,True,0.79,refer_ER,ER_visit,True
+pt_00080,sess_00583,muscle aches,muscle aches | suicidal thoughts | insomnia,3,5.16,4.84,True,False,True,0.58,refer_virtual_care,resolved,True
+pt_00051,sess_00584,fatigue,fatigue | UTI symptoms | vomiting,3,11.51,4.64,False,False,False,0.62,refer_virtual_care,callback_pending,False
+pt_00063,sess_00585,runny nose,runny nose,1,3.83,3.0,False,True,True,0.79,refer_family_doc,left_without_care,False
+pt_00121,sess_00586,muscle aches,muscle aches,1,5.25,3.0,False,True,True,0.64,refer_family_doc,resolved,False
+pt_00048,sess_00587,low blood sugar,low blood sugar,1,11.93,8.0,False,False,False,0.62,refer_ER,ER_visit,True
+pt_00148,sess_00588,joint swelling,joint swelling,1,2.75,3.0,False,False,True,0.79,refer_family_doc,resolved,False
+pt_00095,sess_00589,runny nose,runny nose | vomiting,2,9.91,2.82,False,False,True,0.94,refer_family_doc,resolved,False
+pt_00135,sess_00590,ear pain,ear pain | anxiety,2,5.43,2.32,False,False,True,0.68,refer_family_doc,resolved,False
+pt_00145,sess_00591,seizure,seizure,1,0.58,10.0,True,False,True,0.7,refer_ER,admitted,True
+pt_00049,sess_00592,insomnia,insomnia | confusion,2,2.98,5.6,True,False,True,0.7,refer_virtual_care,resolved,True
+pt_00137,sess_00593,seizure,seizure | fever,2,0.08,10.0,True,False,True,0.77,refer_ER,admitted,True
+pt_00073,sess_00594,fever,fever | confusion,2,5.48,6.6,True,False,True,0.69,escalate_to_nurse,callback_pending,True
+pt_00169,sess_00595,slurred speech,slurred speech | diarrhea | fever | muscle aches,4,1.45,10.0,True,False,False,0.83,refer_ER,ER_visit,True
+pt_00054,sess_00596,muscle aches,muscle aches | headache,2,10.15,4.24,False,True,False,0.67,refer_virtual_care,callback_pending,False
+pt_00109,sess_00597,fever,fever,1,2.37,4.5,False,False,False,0.83,refer_virtual_care,resolved,False
+pt_00070,sess_00598,joint swelling,joint swelling,1,4.95,3.0,False,False,True,0.85,refer_family_doc,resolved,False
+pt_00008,sess_00599,headache,headache | vomiting | low blood sugar,3,6.98,4.38,False,False,False,0.91,refer_virtual_care,resolved,False
+pt_00167,sess_00600,confusion,confusion | headache,2,0.35,10.0,True,False,True,0.59,refer_ER,left_without_care,True
+pt_00096,sess_00601,headache,headache,1,13.08,4.0,False,False,False,0.51,refer_virtual_care,resolved,False
+pt_00132,sess_00602,high blood sugar,high blood sugar | diarrhea | vision loss | sore throat,4,12.41,9.5,True,False,True,0.7,refer_ER,ER_visit,True
+pt_00117,sess_00603,vomiting,vomiting | suicidal thoughts,2,12.1,7.6,True,False,False,0.66,escalate_to_nurse,callback_pending,True
+pt_00074,sess_00604,joint swelling,joint swelling,1,13.34,4.5,False,True,True,0.87,refer_virtual_care,callback_pending,False
+pt_00047,sess_00605,numbness,numbness | vomiting,2,0.67,9.32,True,False,True,0.66,refer_ER,ER_visit,True
+pt_00143,sess_00606,anxiety,anxiety | suicidal thoughts | slurred speech,3,9.83,7.699999999999999,True,False,True,0.81,escalate_to_nurse,resolved,True
+pt_00130,sess_00607,low blood sugar,low blood sugar | fever,2,10.7,8.32,False,False,False,0.77,refer_ER,ER_visit,True
+pt_00155,sess_00608,seizure,seizure | runny nose,2,0.88,10.0,True,False,True,0.91,refer_ER,left_without_care,True
+pt_00141,sess_00609,muscle aches,muscle aches | back pain,2,0.57,2.24,False,False,True,0.9,refer_family_doc,left_without_care,False
+pt_00042,sess_00610,fatigue,fatigue | ear pain | numbness,3,7.04,7.220000000000001,True,True,True,0.65,escalate_to_nurse,resolved,True
+pt_00172,sess_00611,vision loss,vision loss | diarrhea | cough,3,1.84,10.0,True,False,True,0.81,refer_ER,admitted,True
+pt_00091,sess_00612,low blood sugar,low blood sugar | numbness | vision loss,3,7.72,10.0,True,False,True,0.56,refer_ER,admitted,True
+pt_00008,sess_00613,slurred speech,slurred speech | fever,2,1.24,10.0,True,True,True,0.83,refer_ER,ER_visit,True
+pt_00100,sess_00614,UTI symptoms,UTI symptoms | ear pain,2,12.99,4.66,False,False,True,0.57,refer_virtual_care,resolved,False
+pt_00009,sess_00615,low blood sugar,low blood sugar,1,13.9,7.5,False,False,True,0.6,escalate_to_nurse,ER_visit,True
+pt_00122,sess_00616,sore throat,sore throat,1,4.01,3.0,False,True,True,0.5,refer_family_doc,resolved,False
+pt_00029,sess_00617,allergic reaction,allergic reaction,1,5.59,6.0,False,False,True,0.7,escalate_to_nurse,resolved,True
+pt_00088,sess_00618,vomiting,vomiting | ear pain,2,0.65,5.66,False,True,False,0.68,refer_virtual_care,resolved,False
+pt_00048,sess_00619,seizure,seizure | fatigue | muscle aches | diarrhea,4,0.99,10.0,True,False,True,0.86,refer_ER,admitted,True
+pt_00039,sess_00620,muscle aches,muscle aches,1,11.0,3.5,False,True,True,0.74,refer_family_doc,callback_pending,False
+pt_00139,sess_00621,sore throat,sore throat | UTI symptoms,2,11.7,2.82,False,False,True,0.72,refer_family_doc,resolved,False
+pt_00050,sess_00622,fatigue,fatigue | vision loss,2,9.36,6.6,True,False,False,0.61,escalate_to_nurse,ER_visit,True
+pt_00031,sess_00623,asthma attack,asthma attack | diarrhea | runny nose | muscle aches,4,4.49,7.5600000000000005,False,False,True,0.67,escalate_to_nurse,resolved,True
+pt_00171,sess_00624,joint swelling,joint swelling | nausea,2,11.16,4.74,False,True,True,0.62,refer_virtual_care,resolved,False
+pt_00163,sess_00625,runny nose,runny nose | slurred speech,2,11.21,5.1,True,False,True,0.63,refer_virtual_care,resolved,True
+pt_00062,sess_00626,low blood sugar,low blood sugar,1,8.93,7.5,False,False,True,0.68,escalate_to_nurse,ER_visit,True
+pt_00066,sess_00627,dizziness,dizziness | nausea | slurred speech,3,3.6,6.84,True,False,True,0.84,escalate_to_nurse,resolved,True
+pt_00025,sess_00628,seizure,seizure,1,0.61,10.0,True,False,True,0.6,refer_ER,ER_visit,True
+pt_00113,sess_00629,chest pain,chest pain | nausea | fever,3,1.32,10.0,True,False,True,0.65,refer_ER,admitted,True
+pt_00024,sess_00630,depression,depression | ear pain | numbness,3,9.58,7.220000000000001,True,False,True,0.81,escalate_to_nurse,callback_pending,True
+pt_00133,sess_00631,shortness of breath,shortness of breath,1,0.62,10.0,True,True,True,0.72,refer_ER,ER_visit,True
+pt_00096,sess_00632,confusion,confusion | vomiting | cough,3,0.87,10.0,True,False,True,0.56,refer_ER,admitted,True
+pt_00133,sess_00633,numbness,numbness,1,0.2,9.0,True,False,True,0.58,refer_ER,ER_visit,True
+pt_00057,sess_00634,seizure,seizure,1,1.58,10.0,True,False,True,0.71,refer_ER,ER_visit,True
+pt_00092,sess_00635,suicidal thoughts,suicidal thoughts | diarrhea,2,0.34,10.0,True,True,True,0.64,refer_ER,left_without_care,True
+pt_00006,sess_00636,fever,fever | runny nose,2,4.34,4.16,False,False,True,0.85,refer_virtual_care,callback_pending,False
+pt_00152,sess_00637,suicidal thoughts,suicidal thoughts | vomiting,2,0.84,10.0,True,False,True,0.85,refer_ER,ER_visit,True
+pt_00053,sess_00638,depression,depression,1,8.41,4.5,False,False,True,0.75,refer_virtual_care,resolved,False
+pt_00073,sess_00639,headache,headache,1,8.86,4.0,False,False,False,0.65,refer_virtual_care,resolved,False
+pt_00036,sess_00640,sore throat,sore throat | UTI symptoms,2,5.12,3.32,False,True,True,0.94,refer_family_doc,callback_pending,False
+pt_00034,sess_00641,muscle aches,muscle aches,1,8.85,3.0,False,False,False,0.45,refer_family_doc,resolved,False
+pt_00156,sess_00642,muscle aches,muscle aches | allergic reaction,2,3.55,2.48,False,False,True,0.6,refer_family_doc,resolved,False
+pt_00052,sess_00643,asthma attack,asthma attack | low blood sugar,2,13.91,9.06,False,True,True,0.77,refer_ER,ER_visit,True
+pt_00080,sess_00644,sore throat,sore throat | allergic reaction,2,9.86,3.48,False,False,False,0.84,refer_family_doc,resolved,False
+pt_00088,sess_00645,hypertension,hypertension | insomnia,2,3.48,5.24,False,False,True,0.63,refer_virtual_care,callback_pending,False
+pt_00012,sess_00646,nausea,nausea | UTI symptoms | chest pain,3,10.8,7.42,True,True,True,0.79,escalate_to_nurse,resolved,True
+pt_00056,sess_00647,slurred speech,slurred speech | runny nose | nausea,3,1.4,10.0,True,True,True,0.64,refer_ER,ER_visit,True
+pt_00132,sess_00648,back pain,back pain | insomnia | slurred speech,3,12.02,6.34,True,False,True,0.87,escalate_to_nurse,resolved,True
+pt_00018,sess_00649,vision loss,vision loss | fatigue,2,1.72,10.0,True,False,False,0.66,refer_ER,ER_visit,True
+pt_00168,sess_00650,diarrhea,diarrhea,1,1.86,3.0,False,False,True,0.88,refer_family_doc,resolved,False
+pt_00126,sess_00651,runny nose,runny nose | joint swelling,2,10.35,2.74,False,False,True,0.61,refer_family_doc,left_without_care,False
+pt_00127,sess_00652,hypertension,hypertension,1,7.34,5.5,False,False,True,0.51,refer_virtual_care,resolved,False
+pt_00177,sess_00653,confusion,confusion | diarrhea | vomiting | muscle aches,4,1.17,10.0,True,False,True,0.68,refer_ER,ER_visit,True
+pt_00019,sess_00654,anxiety,anxiety | fever,2,6.15,4.32,False,False,True,0.9,refer_virtual_care,resolved,False
+pt_00037,sess_00655,headache,headache,1,7.93,3.5,False,False,True,0.57,refer_family_doc,left_without_care,False
+pt_00045,sess_00656,joint swelling,joint swelling | numbness | chest pain,3,4.66,6.66,True,False,False,0.74,escalate_to_nurse,callback_pending,True
+pt_00044,sess_00657,rash,rash,1,4.12,3.0,False,True,True,0.59,refer_family_doc,left_without_care,False
+pt_00048,sess_00658,low blood sugar,low blood sugar | hypertension | fatigue,3,0.71,8.14,False,False,False,0.74,refer_ER,ER_visit,True
+pt_00108,sess_00659,rash,rash | runny nose,2,6.12,2.16,False,False,True,0.79,refer_family_doc,callback_pending,False
+pt_00118,sess_00660,high blood sugar,high blood sugar,1,3.49,6.5,False,False,False,0.62,escalate_to_nurse,resolved,True
+pt_00100,sess_00661,hypertension,hypertension | slurred speech,2,3.61,7.6,True,False,True,0.74,escalate_to_nurse,callback_pending,True
+pt_00068,sess_00662,ear pain,ear pain | nausea | asthma attack,3,8.26,3.3000000000000003,False,False,True,0.55,refer_family_doc,resolved,False
+pt_00133,sess_00663,confusion,confusion | muscle aches,2,0.48,10.0,True,True,True,0.77,refer_ER,ER_visit,True
+pt_00171,sess_00664,dizziness,dizziness | insomnia | sore throat,3,11.28,4.9,False,False,True,0.79,refer_virtual_care,callback_pending,False
+pt_00107,sess_00665,low blood sugar,low blood sugar | depression,2,6.73,7.32,False,False,True,0.69,escalate_to_nurse,resolved,True
+pt_00171,sess_00666,back pain,back pain | fatigue | dizziness,3,8.36,4.0600000000000005,False,False,True,0.48,refer_virtual_care,callback_pending,False
+pt_00095,sess_00667,fatigue,fatigue | nausea,2,5.58,3.24,False,False,True,0.88,refer_family_doc,resolved,False
+pt_00011,sess_00668,numbness,numbness | fever,2,1.59,9.32,True,False,True,0.78,refer_ER,ER_visit,True
+pt_00090,sess_00669,headache,headache | shortness of breath,2,7.82,7.1,True,True,True,0.8,escalate_to_nurse,resolved,True
+pt_00008,sess_00670,asthma attack,asthma attack | insomnia,2,3.83,8.74,False,True,False,0.52,refer_ER,ER_visit,True
+pt_00050,sess_00671,anxiety,anxiety,1,5.68,5.0,False,True,True,0.86,refer_virtual_care,resolved,False
+pt_00146,sess_00672,high blood sugar,high blood sugar | sore throat,2,2.24,7.16,False,True,True,0.83,escalate_to_nurse,resolved,True
+pt_00103,sess_00673,fatigue,fatigue,1,12.18,3.5,False,False,True,0.51,refer_family_doc,callback_pending,False
+pt_00017,sess_00674,nausea,nausea | vision loss | anxiety,3,2.71,7.42,True,True,False,0.74,escalate_to_nurse,resolved,True
+pt_00012,sess_00675,shortness of breath,shortness of breath | fatigue,2,0.12,10.0,True,False,True,0.68,refer_ER,left_without_care,True
+pt_00119,sess_00676,seizure,seizure,1,1.93,10.0,True,False,True,0.91,refer_ER,admitted,True
+pt_00031,sess_00677,runny nose,runny nose,1,7.69,2.5,False,False,True,0.84,refer_family_doc,left_without_care,False
+pt_00156,sess_00678,hypertension,hypertension | diarrhea | slurred speech,3,5.34,8.84,True,True,True,0.59,refer_ER,admitted,True
+pt_00089,sess_00679,fatigue,fatigue | numbness | vision loss | sore throat,4,4.6,6.32,True,False,True,0.62,escalate_to_nurse,resolved,True
+pt_00040,sess_00680,ear pain,ear pain | cough,2,8.35,2.74,False,False,True,0.87,refer_family_doc,resolved,False
+pt_00085,sess_00681,UTI symptoms,UTI symptoms | shortness of breath | high blood sugar | sore throat,4,3.52,7.24,True,False,True,0.84,escalate_to_nurse,callback_pending,True
+pt_00026,sess_00682,slurred speech,slurred speech | vomiting,2,0.74,10.0,True,False,True,0.84,refer_ER,ER_visit,True
+pt_00048,sess_00683,allergic reaction,allergic reaction | sore throat,2,13.98,7.66,False,True,True,0.63,escalate_to_nurse,resolved,True
+pt_00049,sess_00684,ear pain,ear pain | rash,2,13.8,3.66,False,True,True,0.45,refer_family_doc,resolved,False
+pt_00028,sess_00685,insomnia,insomnia | UTI symptoms | allergic reaction,3,5.02,3.8,False,False,True,0.56,refer_family_doc,callback_pending,False
+pt_00037,sess_00686,muscle aches,muscle aches | suicidal thoughts | fever | anxiety,4,5.23,6.24,True,True,True,0.87,escalate_to_nurse,resolved,True
+pt_00096,sess_00687,nausea,nausea | headache | joint swelling,3,1.5,3.4800000000000004,False,False,True,0.45,refer_family_doc,callback_pending,False
+pt_00125,sess_00688,dizziness,dizziness | fever,2,2.15,4.32,False,False,True,0.8,refer_virtual_care,resolved,False
+pt_00076,sess_00689,headache,headache,1,9.91,4.5,False,True,True,0.49,refer_virtual_care,resolved,False
+pt_00115,sess_00690,fever,fever | suicidal thoughts,2,2.78,7.1,True,False,False,0.77,escalate_to_nurse,ER_visit,True
+pt_00030,sess_00691,fever,fever | insomnia,2,8.19,4.74,False,False,True,0.8,refer_virtual_care,callback_pending,False
+pt_00138,sess_00692,seizure,seizure | diarrhea | sore throat,3,1.71,10.0,True,True,True,0.89,refer_ER,ER_visit,True
+pt_00094,sess_00693,headache,headache | ear pain | anxiety,3,0.84,3.48,False,False,True,0.78,refer_family_doc,resolved,False
+pt_00146,sess_00694,confusion,confusion | fatigue | vomiting,3,0.28,10.0,True,False,True,0.75,refer_ER,ER_visit,True
+pt_00100,sess_00695,ear pain,ear pain,1,5.07,2.0,False,False,True,0.5,refer_family_doc,resolved,False
+pt_00172,sess_00696,UTI symptoms,UTI symptoms,1,4.54,4.0,False,False,True,0.73,refer_virtual_care,resolved,False
+pt_00070,sess_00697,vision loss,vision loss | headache | sore throat,3,0.84,10.0,True,False,True,0.9,refer_ER,ER_visit,True
+pt_00178,sess_00698,chest pain,chest pain | fatigue | runny nose,3,1.56,10.0,True,False,True,0.8,refer_ER,ER_visit,True
+pt_00112,sess_00699,depression,depression | back pain,2,4.23,4.24,False,False,True,0.72,refer_virtual_care,resolved,False
+pt_00027,sess_00700,confusion,confusion | vomiting,2,1.61,10.0,True,True,True,0.7,refer_ER,ER_visit,True
+pt_00085,sess_00701,shortness of breath,shortness of breath | headache,2,1.28,10.0,True,False,True,0.62,refer_ER,ER_visit,True
+pt_00175,sess_00702,seizure,seizure,1,0.76,10.0,True,True,True,0.67,refer_ER,ER_visit,True
+pt_00153,sess_00703,vomiting,vomiting | low blood sugar,2,5.58,4.5600000000000005,False,False,True,0.58,refer_virtual_care,callback_pending,False
+pt_00138,sess_00704,ear pain,ear pain,1,3.59,2.0,False,False,True,0.85,refer_family_doc,resolved,False
+pt_00090,sess_00705,low blood sugar,low blood sugar,1,4.3,7.5,False,False,False,0.62,escalate_to_nurse,resolved,True
+pt_00011,sess_00706,hypertension,hypertension | seizure | chest pain,3,13.81,8.7,True,False,True,0.66,refer_ER,left_without_care,True
+pt_00040,sess_00707,insomnia,insomnia | fatigue | UTI symptoms,3,9.28,4.0600000000000005,False,False,True,0.5,refer_virtual_care,left_without_care,False
+pt_00129,sess_00708,insomnia,insomnia | fatigue,2,8.59,4.74,False,True,True,0.82,refer_virtual_care,resolved,False
+pt_00138,sess_00709,back pain,back pain,1,5.6,4.0,False,True,True,0.93,refer_virtual_care,callback_pending,False
+pt_00143,sess_00710,depression,depression | shortness of breath | confusion | sore throat,4,11.52,7.859999999999999,True,False,True,0.86,escalate_to_nurse,ER_visit,True
+pt_00120,sess_00711,ear pain,ear pain,1,8.11,2.5,False,False,True,0.55,refer_family_doc,callback_pending,False
+pt_00008,sess_00712,asthma attack,asthma attack | dizziness,2,7.08,7.82,False,False,True,0.83,escalate_to_nurse,callback_pending,True
+pt_00047,sess_00713,suicidal thoughts,suicidal thoughts | vomiting,2,0.05,10.0,True,False,True,0.62,refer_ER,ER_visit,True
+pt_00023,sess_00714,vision loss,vision loss,1,1.45,10.0,True,False,True,0.77,refer_ER,left_without_care,True
+pt_00057,sess_00715,anxiety,anxiety,1,9.88,4.5,False,False,True,0.59,refer_virtual_care,resolved,False
+pt_00034,sess_00716,slurred speech,slurred speech | nausea,2,1.44,10.0,True,False,True,0.83,refer_ER,ER_visit,True
+pt_00013,sess_00717,seizure,seizure | runny nose,2,1.13,10.0,True,False,True,0.69,refer_ER,ER_visit,True
+pt_00032,sess_00718,shortness of breath,shortness of breath | nausea,2,0.66,10.0,True,True,False,0.64,refer_ER,left_without_care,True
+pt_00086,sess_00719,shortness of breath,shortness of breath | runny nose | nausea,3,1.1,10.0,True,False,True,0.61,refer_ER,ER_visit,True
+pt_00151,sess_00720,confusion,confusion | sore throat,2,1.28,10.0,True,False,True,0.55,refer_ER,left_without_care,True
+pt_00132,sess_00721,headache,headache | rash,2,8.6,3.66,False,False,True,0.57,refer_family_doc,callback_pending,False
+pt_00024,sess_00722,vision loss,vision loss,1,1.52,10.0,True,False,True,0.73,refer_ER,admitted,True
+pt_00086,sess_00723,dizziness,dizziness,1,0.61,5.0,False,True,True,0.58,refer_virtual_care,resolved,False
+pt_00157,sess_00724,anxiety,anxiety | numbness,2,6.4,6.5600000000000005,True,False,True,0.65,escalate_to_nurse,ER_visit,True
+pt_00065,sess_00725,runny nose,runny nose | fever | joint swelling,3,8.17,4.06,False,True,True,0.9,refer_virtual_care,left_without_care,False
+pt_00077,sess_00726,fever,fever | confusion | chest pain | low blood sugar,4,5.84,8.76,True,True,True,0.66,refer_ER,admitted,True
+pt_00158,sess_00727,back pain,back pain | muscle aches,2,2.64,3.16,False,False,True,0.9,refer_family_doc,resolved,False
+pt_00080,sess_00728,suicidal thoughts,suicidal thoughts | nausea | headache,3,0.03,10.0,True,False,False,0.75,refer_ER,left_without_care,True
+pt_00112,sess_00729,vision loss,vision loss,1,1.68,10.0,True,False,True,0.92,refer_ER,left_without_care,True
+pt_00112,sess_00730,hypertension,hypertension | chest pain,2,9.89,8.1,True,False,True,0.77,refer_ER,ER_visit,True
+pt_00100,sess_00731,vision loss,vision loss,1,1.05,10.0,True,False,True,0.78,refer_ER,admitted,True
+pt_00012,sess_00732,confusion,confusion | vomiting | nausea,3,0.99,10.0,True,True,True,0.69,refer_ER,ER_visit,True
+pt_00122,sess_00733,numbness,numbness,1,1.44,9.0,True,False,True,0.8,refer_ER,ER_visit,True
+pt_00134,sess_00734,vision loss,vision loss | fatigue,2,1.94,10.0,True,True,False,0.7,refer_ER,ER_visit,True
+pt_00105,sess_00735,shortness of breath,shortness of breath | headache | sore throat | cough,4,1.78,10.0,True,True,True,0.7,refer_ER,ER_visit,True
+pt_00067,sess_00736,headache,headache | UTI symptoms,2,6.33,3.32,False,False,True,0.79,refer_family_doc,callback_pending,False
+pt_00105,sess_00737,numbness,numbness | headache | muscle aches,3,0.46,9.4,True,False,True,0.6,refer_ER,ER_visit,True
+pt_00089,sess_00738,seizure,seizure,1,1.4,10.0,True,False,True,0.72,refer_ER,left_without_care,True
+pt_00026,sess_00739,joint swelling,joint swelling | hypertension | dizziness,3,10.32,4.22,False,False,True,0.62,refer_virtual_care,resolved,False
+pt_00004,sess_00740,nausea,nausea | low blood sugar,2,0.69,3.56,False,False,True,0.51,refer_family_doc,callback_pending,False
+pt_00122,sess_00741,numbness,numbness,1,0.4,9.0,True,False,True,0.67,refer_ER,ER_visit,True
+pt_00014,sess_00742,low blood sugar,low blood sugar | joint swelling | dizziness,3,6.94,7.5600000000000005,False,False,True,0.45,escalate_to_nurse,callback_pending,True
+pt_00100,sess_00743,back pain,back pain | fever | low blood sugar | dizziness,4,7.23,5.2,False,False,False,0.8,refer_virtual_care,left_without_care,False
+pt_00057,sess_00744,depression,depression,1,5.31,4.0,False,False,True,0.66,refer_virtual_care,left_without_care,False
+pt_00140,sess_00745,seizure,seizure | nausea,2,1.31,10.0,True,False,True,0.76,refer_ER,ER_visit,True
+pt_00139,sess_00746,fatigue,fatigue,1,12.49,3.5,False,False,True,0.9,refer_family_doc,resolved,False
+pt_00154,sess_00747,insomnia,insomnia,1,10.06,4.5,False,True,True,0.93,refer_virtual_care,callback_pending,False
+pt_00066,sess_00748,cough,cough | allergic reaction,2,12.52,3.98,False,False,True,0.67,refer_family_doc,resolved,False
+pt_00139,sess_00749,fatigue,fatigue | shortness of breath | confusion,3,12.34,6.7,True,False,True,0.72,escalate_to_nurse,callback_pending,True
+pt_00067,sess_00750,vision loss,vision loss,1,0.3,10.0,True,False,True,0.6,refer_ER,admitted,True
+pt_00045,sess_00751,low blood sugar,low blood sugar,1,4.73,7.0,False,False,True,0.93,escalate_to_nurse,resolved,True
+pt_00060,sess_00752,sore throat,sore throat | nausea,2,2.66,2.24,False,False,True,0.87,refer_family_doc,resolved,False
+pt_00091,sess_00753,joint swelling,joint swelling | back pain,2,5.18,4.24,False,True,True,0.51,refer_virtual_care,resolved,False
+pt_00171,sess_00754,suicidal thoughts,suicidal thoughts | runny nose | nausea | fever,4,0.96,10.0,True,False,True,0.74,refer_ER,ER_visit,True
+pt_00097,sess_00755,diarrhea,diarrhea | fatigue | nausea | fever,4,13.62,5.300000000000001,False,True,True,0.66,refer_virtual_care,resolved,False
+pt_00108,sess_00756,slurred speech,slurred speech | fever,2,1.55,10.0,True,False,True,0.85,refer_ER,ER_visit,True
+pt_00106,sess_00757,suicidal thoughts,suicidal thoughts | diarrhea | runny nose | nausea,4,1.69,10.0,True,False,True,0.58,refer_ER,ER_visit,True
+pt_00146,sess_00758,runny nose,runny nose | diarrhea | confusion | fever,4,10.01,5.66,True,False,True,0.58,refer_virtual_care,resolved,True
+pt_00108,sess_00759,shortness of breath,shortness of breath | muscle aches | sore throat,3,1.25,10.0,True,True,False,0.6,refer_ER,ER_visit,True
+pt_00052,sess_00760,vomiting,vomiting,1,4.82,5.5,False,True,False,0.94,refer_virtual_care,resolved,False
+pt_00099,sess_00761,confusion,confusion | fatigue | headache | cough,4,0.47,10.0,True,False,True,0.58,refer_ER,ER_visit,True
+pt_00059,sess_00762,confusion,confusion,1,2.0,10.0,True,True,True,0.72,refer_ER,ER_visit,True
+pt_00004,sess_00763,headache,headache | high blood sugar,2,8.12,3.98,False,False,True,0.45,refer_family_doc,callback_pending,False
+pt_00152,sess_00764,joint swelling,joint swelling | dizziness,2,10.73,4.82,False,True,True,0.54,refer_virtual_care,resolved,False
+pt_00001,sess_00765,runny nose,runny nose,1,1.39,2.0,False,False,True,0.7,refer_family_doc,left_without_care,False
+pt_00168,sess_00766,muscle aches,muscle aches | confusion,2,3.03,4.6,True,False,True,0.84,refer_virtual_care,resolved,False
+pt_00023,sess_00767,slurred speech,slurred speech | diarrhea | vomiting | sore throat,4,1.48,10.0,True,False,False,0.88,refer_ER,admitted,True
+pt_00013,sess_00768,numbness,numbness | fever,2,0.21,9.32,True,False,True,0.83,refer_ER,left_without_care,True
+pt_00031,sess_00769,shortness of breath,shortness of breath | muscle aches,2,1.09,10.0,True,False,True,0.85,refer_ER,ER_visit,True
+pt_00043,sess_00770,fatigue,fatigue | hypertension,2,4.19,3.4,False,False,True,0.67,refer_family_doc,resolved,False
+pt_00081,sess_00771,nausea,nausea | vision loss,2,9.66,6.1,True,False,True,0.56,escalate_to_nurse,resolved,True
+pt_00088,sess_00772,suicidal thoughts,suicidal thoughts | fatigue | runny nose | nausea,4,0.23,10.0,True,False,True,0.73,refer_ER,ER_visit,True
+pt_00027,sess_00773,diarrhea,diarrhea,1,12.81,3.5,False,False,True,0.51,refer_family_doc,left_without_care,False
+pt_00172,sess_00774,rash,rash | muscle aches | confusion | asthma attack,4,5.11,5.32,True,False,True,0.64,refer_virtual_care,resolved,True
+pt_00155,sess_00775,numbness,numbness | runny nose,2,0.61,9.66,True,False,False,0.87,refer_ER,ER_visit,True
+pt_00058,sess_00776,slurred speech,slurred speech | runny nose,2,1.81,10.0,True,False,True,0.86,refer_ER,ER_visit,True
+pt_00041,sess_00777,rash,rash | suicidal thoughts | back pain,3,7.33,6.34,True,True,True,0.58,escalate_to_nurse,resolved,True
+pt_00021,sess_00778,ear pain,ear pain | high blood sugar | dizziness,3,8.53,3.3,False,False,True,0.48,refer_family_doc,callback_pending,False
+pt_00100,sess_00779,vision loss,vision loss | nausea,2,0.08,10.0,True,False,True,0.91,refer_ER,ER_visit,True
+pt_00104,sess_00780,high blood sugar,high blood sugar | depression,2,8.77,6.82,False,False,True,0.93,escalate_to_nurse,callback_pending,True
+pt_00010,sess_00781,seizure,seizure | nausea | fever,3,1.0,10.0,True,True,True,0.73,refer_ER,admitted,True
+pt_00119,sess_00782,joint swelling,joint swelling | ear pain,2,13.18,3.66,False,False,True,0.69,refer_family_doc,resolved,False
+pt_00083,sess_00783,seizure,seizure | diarrhea,2,1.44,10.0,True,True,True,0.84,refer_ER,ER_visit,True
+pt_00111,sess_00784,chest pain,chest pain,1,0.59,10.0,True,False,True,0.75,refer_ER,left_without_care,True
+pt_00128,sess_00785,low blood sugar,low blood sugar | fatigue | runny nose | asthma attack,4,10.86,8.46,False,False,True,0.49,refer_ER,admitted,True
+pt_00030,sess_00786,vomiting,vomiting | confusion,2,12.11,8.1,True,True,True,0.64,refer_ER,ER_visit,True
+pt_00062,sess_00787,numbness,numbness,1,0.81,9.0,True,False,True,0.85,refer_ER,ER_visit,True
+pt_00113,sess_00788,confusion,confusion | fever,2,0.86,10.0,True,False,True,0.61,refer_ER,ER_visit,True
+pt_00069,sess_00789,sore throat,sore throat | hypertension | low blood sugar,3,2.23,2.96,False,False,True,0.49,refer_family_doc,left_without_care,False
+pt_00059,sess_00790,suicidal thoughts,suicidal thoughts,1,0.1,10.0,True,True,True,0.76,refer_ER,ER_visit,True
+pt_00082,sess_00791,anxiety,anxiety | UTI symptoms | slurred speech,3,12.76,7.42,True,False,True,0.84,escalate_to_nurse,resolved,True
+pt_00099,sess_00792,numbness,numbness | headache,2,1.42,9.24,True,False,True,0.83,refer_ER,left_without_care,True
+pt_00142,sess_00793,seizure,seizure | headache | sore throat,3,0.25,10.0,True,False,True,0.69,refer_ER,ER_visit,True
+pt_00094,sess_00794,asthma attack,asthma attack,1,5.21,7.0,False,False,True,0.88,escalate_to_nurse,callback_pending,True
+pt_00146,sess_00795,nausea,nausea | headache,2,4.77,3.24,False,False,True,0.57,refer_family_doc,resolved,False
+pt_00048,sess_00796,slurred speech,slurred speech | runny nose,2,1.78,10.0,True,True,False,0.63,refer_ER,admitted,True
+pt_00042,sess_00797,insomnia,insomnia,1,12.54,3.5,False,False,True,0.85,refer_family_doc,resolved,False
+pt_00080,sess_00798,headache,headache,1,13.64,3.5,False,False,True,0.73,refer_family_doc,resolved,False
+pt_00095,sess_00799,runny nose,runny nose | nausea,2,11.52,2.74,False,False,True,0.69,refer_family_doc,callback_pending,False
+pt_00097,sess_00800,suicidal thoughts,suicidal thoughts | runny nose,2,1.74,10.0,True,False,True,0.76,refer_ER,ER_visit,True
+pt_00073,sess_00801,asthma attack,asthma attack | vision loss,2,10.91,10.0,True,False,True,0.69,refer_ER,ER_visit,True
+pt_00022,sess_00802,chest pain,chest pain | fatigue | headache,3,0.84,10.0,True,False,False,0.71,refer_ER,admitted,True
+pt_00070,sess_00803,slurred speech,slurred speech,1,0.55,10.0,True,False,True,0.57,refer_ER,ER_visit,True
+pt_00116,sess_00804,insomnia,insomnia | vision loss,2,8.58,6.1,True,False,True,0.68,escalate_to_nurse,callback_pending,True
+pt_00135,sess_00805,muscle aches,muscle aches,1,7.47,3.5,False,True,True,0.47,refer_family_doc,left_without_care,False
+pt_00080,sess_00806,muscle aches,muscle aches,1,9.69,2.5,False,False,True,0.55,refer_family_doc,left_without_care,False
+pt_00075,sess_00807,back pain,back pain | suicidal thoughts,2,7.01,6.1,True,False,True,0.65,escalate_to_nurse,callback_pending,True
+pt_00089,sess_00808,ear pain,ear pain | seizure | muscle aches,3,10.54,5.26,True,False,True,0.76,refer_virtual_care,resolved,False
+pt_00145,sess_00809,cough,cough,1,5.27,3.0,False,False,True,0.73,refer_family_doc,callback_pending,False
+pt_00108,sess_00810,cough,cough,1,11.19,3.5,False,False,True,0.59,refer_family_doc,left_without_care,False
+pt_00173,sess_00811,low blood sugar,low blood sugar | cough,2,1.01,8.24,False,True,True,0.72,refer_ER,ER_visit,True
+pt_00074,sess_00812,seizure,seizure | fatigue | sore throat,3,1.17,10.0,True,False,True,0.66,refer_ER,left_without_care,True
+pt_00031,sess_00813,UTI symptoms,UTI symptoms | anxiety | asthma attack,3,5.48,4.880000000000001,False,False,True,0.82,refer_virtual_care,callback_pending,False
+pt_00128,sess_00814,runny nose,runny nose,1,12.59,2.5,False,False,True,0.52,refer_family_doc,resolved,False
+pt_00145,sess_00815,UTI symptoms,UTI symptoms | hypertension | allergic reaction | low blood sugar,4,12.24,5.940000000000001,False,False,True,0.94,refer_virtual_care,resolved,False
+pt_00063,sess_00816,headache,headache,1,5.62,3.0,False,False,True,0.72,refer_family_doc,resolved,False
+pt_00032,sess_00817,sore throat,sore throat | low blood sugar,2,9.41,3.56,False,False,False,0.56,refer_family_doc,resolved,False
+pt_00176,sess_00818,dizziness,dizziness | UTI symptoms | rash,3,7.31,5.48,False,False,False,0.61,refer_virtual_care,resolved,False
+pt_00031,sess_00819,cough,cough | headache,2,1.31,3.24,False,False,True,0.45,refer_family_doc,callback_pending,False
+pt_00005,sess_00820,headache,headache,1,8.01,3.5,False,False,True,0.73,refer_family_doc,left_without_care,False
+pt_00170,sess_00821,depression,depression,1,10.61,4.5,False,False,True,0.87,refer_virtual_care,left_without_care,False
+pt_00059,sess_00822,diarrhea,diarrhea | suicidal thoughts | rash,3,6.71,5.76,True,False,True,0.91,refer_virtual_care,resolved,False
+pt_00110,sess_00823,fever,fever | nausea | slurred speech,3,13.5,7.34,True,False,True,0.77,escalate_to_nurse,callback_pending,True
+pt_00023,sess_00824,confusion,confusion | vomiting | fever | cough,4,0.38,10.0,True,True,True,0.81,refer_ER,ER_visit,True
+pt_00056,sess_00825,rash,rash,1,3.9,3.0,False,True,True,0.61,refer_family_doc,left_without_care,False
+pt_00001,sess_00826,vision loss,vision loss | vomiting | runny nose | sore throat,4,1.91,10.0,True,False,True,0.72,refer_ER,ER_visit,True
+pt_00032,sess_00827,anxiety,anxiety,1,0.92,4.0,False,False,True,0.61,refer_virtual_care,callback_pending,False
+pt_00101,sess_00828,hypertension,hypertension | muscle aches | depression,3,4.72,5.48,False,False,True,0.7,refer_virtual_care,callback_pending,False
+pt_00082,sess_00829,dizziness,dizziness | depression | slurred speech,3,5.58,6.92,True,False,True,0.71,escalate_to_nurse,resolved,True
+pt_00153,sess_00830,allergic reaction,allergic reaction | hypertension,2,11.58,6.9,False,False,True,0.71,escalate_to_nurse,resolved,True
+pt_00114,sess_00831,high blood sugar,high blood sugar | allergic reaction | vision loss | rash,4,9.87,9.74,True,False,True,0.58,refer_ER,left_without_care,True
+pt_00065,sess_00832,slurred speech,slurred speech | headache,2,0.94,10.0,True,False,True,0.72,refer_ER,left_without_care,True
+pt_00162,sess_00833,low blood sugar,low blood sugar | numbness,2,9.04,10.0,True,False,True,0.74,refer_ER,ER_visit,True
+pt_00087,sess_00834,high blood sugar,high blood sugar,1,6.5,6.5,False,False,False,0.86,escalate_to_nurse,resolved,True
+pt_00111,sess_00835,headache,headache | slurred speech,2,5.85,6.1,True,False,False,0.72,escalate_to_nurse,resolved,True
+pt_00081,sess_00836,dizziness,dizziness,1,8.6,4.5,False,False,True,0.6,refer_virtual_care,callback_pending,False
+pt_00157,sess_00837,diarrhea,diarrhea,1,9.75,4.5,False,True,True,0.63,refer_virtual_care,left_without_care,False
+pt_00158,sess_00838,seizure,seizure | fatigue,2,1.71,10.0,True,True,True,0.89,refer_ER,admitted,True
+pt_00175,sess_00839,shortness of breath,shortness of breath,1,1.37,10.0,True,False,True,0.61,refer_ER,ER_visit,True
+pt_00025,sess_00840,rash,rash | high blood sugar | asthma attack,3,1.89,3.04,False,False,True,0.48,refer_family_doc,resolved,False
+pt_00131,sess_00841,joint swelling,joint swelling | diarrhea | sore throat,3,9.29,4.4,False,False,False,0.83,refer_virtual_care,callback_pending,False
+pt_00053,sess_00842,chest pain,chest pain | headache,2,1.03,10.0,True,False,True,0.91,refer_ER,ER_visit,True
+pt_00157,sess_00843,seizure,seizure,1,1.94,10.0,True,False,True,0.63,refer_ER,admitted,True
+pt_00123,sess_00844,numbness,numbness | diarrhea | cough,3,1.96,9.48,True,False,True,0.89,refer_ER,ER_visit,True
+pt_00019,sess_00845,allergic reaction,allergic reaction | diarrhea | numbness,3,13.93,9.3,True,False,True,0.59,refer_ER,admitted,True
+pt_00052,sess_00846,runny nose,runny nose,1,0.53,3.0,False,True,True,0.5,refer_family_doc,resolved,False
+pt_00124,sess_00847,suicidal thoughts,suicidal thoughts | fever | cough,3,1.48,10.0,True,False,True,0.62,refer_ER,ER_visit,True
+pt_00004,sess_00848,ear pain,ear pain,1,2.61,2.5,False,False,False,0.84,refer_family_doc,resolved,False
+pt_00088,sess_00849,sore throat,sore throat | allergic reaction,2,10.62,2.98,False,False,True,0.45,refer_family_doc,callback_pending,False
+pt_00049,sess_00850,confusion,confusion | runny nose,2,0.49,10.0,True,True,True,0.74,refer_ER,ER_visit,True
+pt_00064,sess_00851,vision loss,vision loss | runny nose | muscle aches | cough,4,1.97,10.0,True,False,False,0.7,refer_ER,admitted,True
+pt_00042,sess_00852,back pain,back pain | muscle aches,2,13.58,3.66,False,False,True,0.46,refer_family_doc,callback_pending,False
+pt_00107,sess_00853,headache,headache | runny nose | sore throat | cough,4,12.7,4.0600000000000005,False,False,True,0.85,refer_virtual_care,left_without_care,False
+pt_00098,sess_00854,rash,rash | insomnia,2,5.21,3.24,False,True,True,0.84,refer_family_doc,left_without_care,False
+pt_00017,sess_00855,confusion,confusion | runny nose | cough,3,0.47,10.0,True,False,True,0.83,refer_ER,ER_visit,True
+pt_00092,sess_00856,UTI symptoms,UTI symptoms | fever | asthma attack | sore throat,4,13.05,5.540000000000001,False,False,True,0.76,refer_virtual_care,left_without_care,False
+pt_00083,sess_00857,slurred speech,slurred speech | runny nose,2,0.25,10.0,True,False,True,0.65,refer_ER,ER_visit,True
+pt_00177,sess_00858,sore throat,sore throat,1,11.49,2.5,False,False,True,0.8,refer_family_doc,callback_pending,False
+pt_00165,sess_00859,shortness of breath,shortness of breath | muscle aches,2,0.46,10.0,True,False,True,0.61,refer_ER,admitted,True
+pt_00083,sess_00860,fatigue,fatigue | ear pain,2,8.16,3.66,False,False,True,0.61,refer_family_doc,left_without_care,False
+pt_00175,sess_00861,back pain,back pain | rash | slurred speech,3,11.49,6.76,True,False,False,0.7,escalate_to_nurse,callback_pending,True
+pt_00150,sess_00862,confusion,confusion | vomiting,2,1.12,10.0,True,False,True,0.8,refer_ER,ER_visit,True
+pt_00094,sess_00863,diarrhea,diarrhea,1,5.31,3.0,False,False,True,0.67,refer_family_doc,callback_pending,False
+pt_00148,sess_00864,low blood sugar,low blood sugar,1,3.64,7.0,False,False,True,0.92,escalate_to_nurse,resolved,True
+pt_00072,sess_00865,confusion,confusion | fever,2,0.68,10.0,True,False,True,0.64,refer_ER,admitted,True
+pt_00048,sess_00866,cough,cough,1,9.29,3.5,False,False,True,0.92,refer_family_doc,left_without_care,False
+pt_00152,sess_00867,seizure,seizure,1,0.27,10.0,True,False,True,0.78,refer_ER,ER_visit,True
+pt_00133,sess_00868,hypertension,hypertension,1,6.72,5.0,False,False,True,0.77,refer_virtual_care,resolved,False
+pt_00064,sess_00869,fatigue,fatigue,1,12.51,3.5,False,False,True,0.73,refer_family_doc,left_without_care,False
+pt_00046,sess_00870,joint swelling,joint swelling | asthma attack | depression,3,4.41,3.88,False,False,True,0.9,refer_family_doc,callback_pending,False
+pt_00003,sess_00871,slurred speech,slurred speech | runny nose | vomiting | sore throat,4,1.21,10.0,True,False,True,0.9,refer_ER,ER_visit,True
+pt_00155,sess_00872,insomnia,insomnia,1,10.97,3.5,False,False,True,0.86,refer_family_doc,resolved,False
+pt_00065,sess_00873,ear pain,ear pain | UTI symptoms,2,2.0,2.32,False,False,True,0.47,refer_family_doc,resolved,False
+pt_00098,sess_00874,headache,headache | low blood sugar | depression,3,9.82,4.88,False,False,False,0.46,refer_virtual_care,callback_pending,False
+pt_00091,sess_00875,dizziness,dizziness | UTI symptoms,2,7.21,5.82,False,True,True,0.49,refer_virtual_care,resolved,False
+pt_00109,sess_00876,cough,cough | muscle aches,2,3.44,3.16,False,False,True,0.66,refer_family_doc,resolved,False
+pt_00067,sess_00877,vomiting,vomiting | fatigue | vision loss,3,7.11,7.34,True,False,True,0.62,escalate_to_nurse,resolved,True
+pt_00076,sess_00878,shortness of breath,shortness of breath | fatigue | runny nose | fever,4,0.11,10.0,True,True,False,0.72,refer_ER,ER_visit,True
+pt_00039,sess_00879,slurred speech,slurred speech,1,1.68,10.0,True,True,True,0.57,refer_ER,ER_visit,True
+pt_00012,sess_00880,vision loss,vision loss | runny nose,2,1.57,10.0,True,False,True,0.57,refer_ER,left_without_care,True
+pt_00075,sess_00881,fatigue,fatigue,1,12.7,4.0,False,False,False,0.72,refer_virtual_care,resolved,False
+pt_00017,sess_00882,confusion,confusion | sore throat,2,0.83,10.0,True,False,True,0.72,refer_ER,admitted,True
+pt_00112,sess_00883,chest pain,chest pain | fever,2,0.3,10.0,True,False,True,0.64,refer_ER,ER_visit,True
+pt_00061,sess_00884,vision loss,vision loss | muscle aches,2,0.57,10.0,True,True,True,0.56,refer_ER,ER_visit,True
+pt_00008,sess_00885,anxiety,anxiety | asthma attack,2,8.63,5.0600000000000005,False,False,True,0.51,refer_virtual_care,callback_pending,False
+pt_00023,sess_00886,vomiting,vomiting | runny nose,2,9.66,4.66,False,False,True,0.74,refer_virtual_care,resolved,False
+pt_00011,sess_00887,chest pain,chest pain,1,0.69,10.0,True,False,True,0.59,refer_ER,ER_visit,True
+pt_00099,sess_00888,ear pain,ear pain | UTI symptoms | numbness,3,4.95,4.88,True,False,True,0.71,refer_virtual_care,resolved,True
+pt_00026,sess_00889,diarrhea,diarrhea | runny nose,2,4.15,3.66,False,False,False,0.77,refer_family_doc,resolved,False
+pt_00042,sess_00890,runny nose,runny nose | vision loss | sore throat,3,11.36,5.26,True,False,True,0.71,refer_virtual_care,left_without_care,True
+pt_00180,sess_00891,fever,fever | vomiting | back pain,3,0.88,5.5600000000000005,False,True,True,0.68,refer_virtual_care,resolved,False
+pt_00074,sess_00892,chest pain,chest pain,1,0.5,10.0,True,False,False,0.77,refer_ER,left_without_care,True
+pt_00138,sess_00893,chest pain,chest pain,1,0.75,10.0,True,False,True,0.69,refer_ER,left_without_care,True
+pt_00135,sess_00894,seizure,seizure | headache,2,0.26,10.0,True,False,True,0.76,refer_ER,left_without_care,True
+pt_00113,sess_00895,diarrhea,diarrhea,1,7.8,3.5,False,False,True,0.88,refer_family_doc,resolved,False
+pt_00062,sess_00896,headache,headache | allergic reaction | suicidal thoughts,3,9.55,6.58,True,False,True,0.71,escalate_to_nurse,resolved,True
+pt_00007,sess_00897,depression,depression | anxiety | sore throat,3,11.39,4.98,False,False,True,0.73,refer_virtual_care,resolved,False
+pt_00138,sess_00898,asthma attack,asthma attack | ear pain | joint swelling,3,7.82,7.9,False,False,True,0.66,escalate_to_nurse,callback_pending,True
+pt_00179,sess_00899,cough,cough | chest pain,2,5.08,5.6,True,False,True,0.55,refer_virtual_care,callback_pending,True
+pt_00055,sess_00900,vision loss,vision loss | nausea,2,1.98,10.0,True,False,True,0.64,refer_ER,ER_visit,True
