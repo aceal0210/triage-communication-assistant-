@@ -1,6 +1,7 @@
 # EdgeCare: Automated Phone Triage Communication Assistant
 
-**Team Astra**  
+**Team Astra** 
+
 AI at the Edge of Innovation Hackathon Submission
 
 EdgeCare is a prototype healthcare intake assistant. It uses large language models and machine learning to support safe triage, reduce clinician workload, and improve the flow of information between patients and healthcare providers.
@@ -60,7 +61,7 @@ This is not a diagnosis tool. Final clinical decisions stay with healthcare prof
 - Escalates every case with red flags  
 - Escalates when the model is not confident  
 - Patient language is handled with care  
-- No diagnosis is made by the system  
+- The system makes no diagnosis  
 - Intended for decision support only  
 
 ## Team
@@ -80,4 +81,4 @@ This is not a diagnosis tool. Final clinical decisions stay with healthcare prof
 
 ## Impact
 
-EdgeCare reduces time spent on intake and routing. It supports patients with quicker responses and helps nurses focus on clinical decisions, not call handling. It brings safety, structure, and speed to an area of healthcare that needs it urgently.
+EdgeCare reduces time spent on intake and routing. It supports patients with quicker responses and helps nurses focus on clinical decisions, not call handling. It brings safety, structure, and speed to an area of healthcare that urgently needs them.
