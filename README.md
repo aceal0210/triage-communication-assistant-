@@ -1,4 +1,4 @@
-# EdgeCare: Automated Phone Triage Communication Assistant
+# EdgeCare: Automated Triage Assistant
 
 **Team Astra** 
 
