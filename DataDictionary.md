@@ -76,3 +76,63 @@ This dataset simulates triage events for virtual and human-assisted care in Mani
 ### `wait_time_to_next_step`
 - **Type:** float
 - **Description:** Time between the current step and the next step, in minutes.
+
+---
+## Severity Score
+### `severity_score`
+- **Type:** float (range 0.0 to 10.0)
+- **Description:** Calculated clinical severity score based on symptom type, red flags, duration, and patient factors
+- **Calculation Logic:**
+  1. **Base score** assigned by symptom category (2-9 points)
+  2. **Red flag present:** +2 points
+  3. **Chronic conditions:** +1 point  
+  4. **Duration >7 days:** +0.5 to +1.5 points (context-dependent)
+  5. **No primary doctor:** +0.5 points
+  6. **Final score capped at 10.0**
+  
+- **Clinical Interpretation:**
+  - **8-10:** Emergency - immediate ER referral
+  - **6-7:** Urgent - escalate to nurse/virtual care same day
+  - **4-5:** Moderate - virtual care or family doctor within 24-48h
+  - **2-3:** Low - routine care or self-management advice
+  - **0-1:** Minimal - self-care appropriate
+- **Note:** System-generated for triage support only. Clinical judgment by healthcare providers takes precedence.
+```
+
+---
+```
+┌─────────────────────────────────────────┐
+│         SYMPTOM REPORTED                │
+└──────────────┬──────────────────────────┘
+               │
+               ▼
+┌──────────────────────────────────────────┐
+│  Is it a RED FLAG symptom?               │
+│  (chest pain, confusion, etc.)           │
+└──────┬───────────────────┬───────────────┘
+       │ YES               │ NO
+       ▼                   ▼
+   Score: 7-9          Score: 2-4
+       │                   │
+       ▼                   ▼
+┌──────────────┐    ┌──────────────┐
+│ RED FLAG     │    │ Chronic      │
+│ detected?    │    │ conditions?  │
+│   +2 pts     │    │   +1 pt      │
+└──────┬───────┘    └──────┬───────┘
+       │                   │
+       └───────┬───────────┘
+               ▼
+        FINAL SEVERITY
+         SCORE (0-10)
+               │
+               ▼
+    ┌──────────────────────┐
+    │   TRIAGE DECISION    │
+    ├──────────────────────┤
+    │ 8-10 → ER            │
+    │ 6-7  → Nurse urgent  │
+    │ 4-5  → Virtual care  │
+    │ 2-3  → Family doctor │
+    │ 0-1  → Self-care     │
+    └──────────────────────┘
