@@ -105,6 +105,8 @@ class SessionSummaryResponse(BaseModel):
     current_disposition: Optional[DispositionType] = None
     confidence: Optional[float] = None
     red_flags: List[str] = Field(default_factory=list)
+    symptoms: List[SymptomItem] = Field(default_factory=list)
+    rationale_bullets: List[str] = Field(default_factory=list)
     is_finalized: bool
     created_at: datetime
     updated_at: datetime

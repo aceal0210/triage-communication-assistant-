@@ -6,9 +6,9 @@ from api_client import TriageAPIClient
 from demo_scenarios import DEMO_SCENARIOS
 
 # Page config
-UI_VERSION = "v1.8.2"
+UI_VERSION = "v1.8.4"
 st.set_page_config(
-    page_title="Edge Case",
+    page_title="EDGE CARE",
     page_icon="🏥",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -19,6 +19,9 @@ st.markdown("""
 <style>
     body, .stApp {
         background-color: #ffffff;
+        color: #000000;
+    }
+    .stApp * {
         color: #000000;
     }
     section[data-testid="stSidebar"] {
@@ -104,7 +107,7 @@ st.caption(f"UI Version: {UI_VERSION}")
 # Initialize API client
 @st.cache_resource
 def get_api_client():
-    return TriageAPIClient(base_url="http://127.0.0.1:8009")
+    return TriageAPIClient(base_url="http://127.0.0.1:8010")
 
 api_client = get_api_client()
 
@@ -228,31 +231,83 @@ def load_demo_scenario(scenario_key: str):
         "role": "system",
         "content": f"**Demo Scenario: {scenario['name']}** - {scenario['description']}"
     })
-    
-    for answer_text in scenario["responses"]:
+
+    def _select_demo_answer(question: str, scenario_data: Dict[str, Any], followup_index: int) -> tuple[Optional[str], int]:
+        q = (question or "").lower()
+        answers = scenario_data.get("answers", {})
+        yes_no = scenario_data.get("yes_no", {})
+
+        if "name" in q:
+            return answers.get("name"), followup_index
+        if "old are you" in q or "age" in q:
+            return answers.get("age"), followup_index
+        if "sex" in q or "gender" in q:
+            return answers.get("sex"), followup_index
+        if "category" in q or "which" in q and any(k in q for k in ["breathing", "chest", "injury", "fever", "stomach", "other"]):
+            return answers.get("category"), followup_index
+        if any(k in q for k in ["bring you", "what's wrong", "what is wrong", "chief complaint", "problem", "symptom"]):
+            return answers.get("complaint"), followup_index
+        if "how long" in q or "duration" in q:
+            return answers.get("duration"), followup_index
+        if "sudden" in q or "gradual" in q or "start" in q or "onset" in q:
+            return answers.get("onset"), followup_index
+        if "severity" in q or "scale" in q or "severe" in q:
+            return answers.get("severity"), followup_index
+
+        if "chest pain" in q and "now" in q:
+            return yes_no.get("chest_pain_now"), followup_index
+        if "speak" in q and "sentences" in q:
+            return yes_no.get("can_speak_full_sentences"), followup_index
+        if "faint" in q or "passed out" in q or "confusion" in q:
+            return yes_no.get("fainted_or_altered"), followup_index
+        if "bleeding" in q:
+            return yes_no.get("heavy_bleeding"), followup_index
+        if "fever" in q:
+            return yes_no.get("fever_present"), followup_index
+        if "dehydration" in q or "keeping fluids" in q or "dizziness" in q:
+            return yes_no.get("dehydration_signs"), followup_index
+
+        followups = scenario_data.get("followups", [])
+        if followup_index < len(followups):
+            return followups[followup_index], followup_index + 1
+
+        return None, followup_index
+
+    followup_index = 0
+    max_steps = 12 + len(scenario.get("followups", []))
+    steps = 0
+
+    while steps < max_steps:
+        question = st.session_state.current_question or ""
+        answer_text, followup_index = _select_demo_answer(question, scenario, followup_index)
+        if not answer_text:
+            break
+
         time.sleep(0.3)  # Small delay for demo effect
-        
+
         # Add user answer to chat
         st.session_state.messages.append({
             "role": "user",
             "content": answer_text
         })
-        
+
         # Send answer to API
         response = api_client.send_answer(st.session_state.session_id, answer_text)
-        
+
         if not response:
             st.error("Failed to send answer")
             return
-        
+
+        steps += 1
+
         # Check if triage is complete
         if not response.get("continue_intake", True):
             st.session_state.triage_complete = True
-            
+
             # Get intake summary
             summary = api_client.get_summary(st.session_state.session_id)
             st.session_state.intake_summary = summary
-            
+
             st.session_state.messages.append({
                 "role": "assistant",
                 "content": "Thank you. I have enough information. Let me analyze your symptoms..."
@@ -270,7 +325,7 @@ def load_demo_scenario(scenario_key: str):
                 "role": "assistant",
                 "content": response["next_question"]
             })
-    
+
     st.rerun()
 
 def send_user_answer(answer: str, request_id: int):
@@ -357,7 +412,7 @@ def finalize_triage():
 
 # ============= MAIN UI =============
 
-st.markdown('<h1 class="main-header">🏥 Edge Case</h1>', unsafe_allow_html=True)
+st.markdown('<h1 class="main-header">🏥 EDGE CARE</h1>', unsafe_allow_html=True)
 st.markdown("<p style='text-align: center; color: #666;'>Automated phone triage powered by Large Language Models</p>", unsafe_allow_html=True)
 
 # Sidebar
