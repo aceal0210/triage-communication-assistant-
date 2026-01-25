@@ -6,9 +6,9 @@ from api_client import TriageAPIClient
 from demo_scenarios import DEMO_SCENARIOS
 
 # Page config
-UI_VERSION = "v1.7.9"
+UI_VERSION = "v1.8.2"
 st.set_page_config(
-    page_title="AI Medical Triage Assistant",
+    page_title="Edge Case",
     page_icon="🏥",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -17,10 +17,17 @@ st.set_page_config(
 # Custom CSS
 st.markdown("""
 <style>
+    body, .stApp {
+        background-color: #ffffff;
+        color: #000000;
+    }
+    section[data-testid="stSidebar"] {
+        background-color: #f0f0f0;
+    }
     .main-header {
         font-size: 2.5rem;
         font-weight: 700;
-        color: #1f77b4;
+        color: #e9480d;
         text-align: center;
         margin-bottom: 1rem;
     }
@@ -33,21 +40,61 @@ st.markdown("""
         color: #000000;
     }
     .user-message {
-        background-color: #e3f2fd;
+        background-color: #f0f0f0;
         align-items: flex-end;
-        border: 1px solid #90caf9;
+        border: 1px solid #e9480d;
     }
     .assistant-message {
         background-color: #ffffff;
         align-items: flex-start;
-        border: 1px solid #e0e0e0;
+        border: 1px solid #f0f0f0;
     }
     .chat-message strong {
-        color: #1976d2;
+        color: #000000;
         font-weight: 600;
     }
-    .stButton button {
+    .stButton button,
+    .stFormSubmitButton button,
+    button[data-testid="baseButton-secondary"],
+    button[data-testid="baseButton-primary"] {
         width: 100%;
+        background-color: #e9480d;
+        color: #000000;
+        border: none;
+    }
+    .stButton button:hover,
+    .stFormSubmitButton button:hover,
+    button[data-testid="baseButton-secondary"]:hover,
+    button[data-testid="baseButton-primary"]:hover,
+    .stButton button:active,
+    .stFormSubmitButton button:active,
+    button[data-testid="baseButton-secondary"]:active,
+    button[data-testid="baseButton-primary"]:active {
+        background-color: #f05a24;
+        color: #000000;
+    }
+    .stTextInput > div > div > input {
+        background-color: #ffffff;
+        color: #000000;
+        border: 2px solid #000000;
+        border-radius: 10px;
+        caret-color: #000000;
+        outline: none;
+        box-shadow: none;
+    }
+    .stTextInput > div > div > input:focus {
+        border-color: #000000;
+        outline: none;
+        box-shadow: none;
+    }
+    .stTextInput label {
+        color: #000000;
+    }
+    .stTextInput div[data-baseweb="input"] {
+        background-color: #ffffff;
+    }
+    .stTextInput div[data-baseweb="base-input"] {
+        background-color: #ffffff;
     }
 </style>
 """, unsafe_allow_html=True)
@@ -310,7 +357,7 @@ def finalize_triage():
 
 # ============= MAIN UI =============
 
-st.markdown('<h1 class="main-header">🏥 AI Medical Triage Assistant</h1>', unsafe_allow_html=True)
+st.markdown('<h1 class="main-header">🏥 Edge Case</h1>', unsafe_allow_html=True)
 st.markdown("<p style='text-align: center; color: #666;'>Automated phone triage powered by Large Language Models</p>", unsafe_allow_html=True)
 
 # Sidebar
@@ -385,7 +432,7 @@ with col1:
             user_input = st.text_input(
                 "Your answer:",
                 key="user_input",
-                placeholder="Type your response here and press Enter..."
+                placeholder="Type a response..."
             )
             
             col_send, col_space = st.columns([1, 3])
@@ -444,6 +491,28 @@ with col2:
                     st.warning(f"⚠️ {flag}")
         else:
             st.write("None detected")
+
+        st.markdown("**Symptoms Recorded:**")
+        symptoms = summary.get("symptoms", [])
+        if symptoms:
+            for symptom in symptoms:
+                name = symptom.get("name", "Unknown")
+                severity = symptom.get("severity", "unknown")
+                notes = symptom.get("notes")
+                if notes:
+                    st.write(f"• {name} — {severity} ({notes})")
+                else:
+                    st.write(f"• {name} — {severity}")
+        else:
+            st.write("None recorded yet")
+
+        st.markdown("**Severity Reasoning:**")
+        rationale = summary.get("rationale_bullets", [])
+        if rationale:
+            for bullet in rationale:
+                st.write(f"• {bullet}")
+        else:
+            st.write("Not available yet")
         
         # Show diagnostic info if there are issues
         if "LLM_ERROR" in red_flags:
