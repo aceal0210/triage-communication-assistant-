@@ -19,7 +19,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="Triage API", version="1.0.0", lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
-app.include_router(intake_router, prefix="/intake", tags=["Intake"])
+app.include_router(intake_router, prefix="/api/v1/intake", tags=["Intake"])
 
 @app.get("/")
 async def root():
@@ -28,3 +28,16 @@ async def root():
 @app.get("/health")
 async def health_check():
     return {"status": "healthy", "sessions": len(get_storage()._sessions)}
+
+@app.get("/debug/config")
+async def debug_config():
+    from LLM_a.config import DEEPSEEK_BASE_URL, DEEPSEEK_MODEL, DEEPSEEK_API_KEY
+    from LLM_a.deepseek_client import get_deepseek_client
+    client = get_deepseek_client()
+    return {
+        "config_base_url": DEEPSEEK_BASE_URL,
+        "config_model": DEEPSEEK_MODEL,
+        "config_api_key": DEEPSEEK_API_KEY[:20] + "...",
+        "client_base_url": str(client.client.base_url),
+        "client_model": client.model
+    }
