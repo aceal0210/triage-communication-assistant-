@@ -9,6 +9,7 @@ from datetime import datetime, timedelta
 from typing import Dict, Optional
 
 from shared.schemas import SessionState, Message, MessageRole, TriageResult
+from shared.intake_state import IntakeState
 
 logger = logging.getLogger(__name__)
 
@@ -49,7 +50,8 @@ class SessionStorage:
             session_id=session_id,
             created_at=now,
             updated_at=now,
-            expires_at=now + timedelta(minutes=SESSION_TTL_MINUTES)
+            expires_at=now + timedelta(minutes=SESSION_TTL_MINUTES),
+            intake_state=IntakeState()
         )
         
         if initial_message:
