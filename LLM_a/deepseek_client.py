@@ -28,7 +28,6 @@ class DeepSeekClient:
     async def get_triage_decision(self, conversation_history: list) -> TriageResult:
         """Analyze conversation and return triage decision"""
         try:
-            logger.info(f"DeepSeek client base_url: {self.client.base_url}, model: {self.model}")
             messages: list[ChatCompletionMessageParam] = [
                 {
                     "role": "system",
@@ -70,9 +69,7 @@ class DeepSeekClient:
             )
             
         except Exception as e:
-            logger.error(f"DeepSeek error: {e}", exc_info=True)
-            import traceback
-            traceback.print_exc()
+            logger.error(f"DeepSeek error: {e}")
             return TriageResult(
                 triage_disposition=DispositionType.HUMAN_REVIEW,
                 confidence=0.0,
