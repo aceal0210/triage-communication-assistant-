@@ -78,7 +78,7 @@ Created comprehensive test file that:
 .venv\Scripts\python.exe test_llm_smoke.py
 ```
 
-**Current Status:** ✅ Both models passing!
+**Current Status:** Both models passing.
 
 ## Key Changes Summary
 
@@ -116,7 +116,7 @@ content = response.choices[0].text
 
 ## Next Steps
 
-1. ✅ Smoke tests pass - LLM endpoints working
+1. Smoke tests pass - LLM endpoints working
 2. Run your full backend: `python run_server.py`
 3. Test with UI: `streamlit run ui/app.py`
 4. Monitor console for any remaining errors

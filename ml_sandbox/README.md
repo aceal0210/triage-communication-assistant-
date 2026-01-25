@@ -3,7 +3,7 @@
 This folder contains **experimental machine learning work** used to explore
 decision-support ideas for an AI-powered virtual healthcare triage system.
 
-⚠️ **Important**
+**Important**
 - This code is **not part of the core triage logic**
 - It does **not replace rules-based triage**
 - It uses **synthetic (simulated) data only**
