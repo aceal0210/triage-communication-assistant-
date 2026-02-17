@@ -1,19 +1,178 @@
 """
-DeepSeek Client - Triage Reasoning LLM
-Person A: Structured triage decision-making via DeepSeek
+DeepSeek Client - Single LLM Provider for Triage
+Person A: Triage reasoning, patient summaries, and clinician SBAR via DeepSeek
 """
 import logging
 import json
 import re
-from typing import cast
+from typing import Optional, Dict, List
 from openai import AsyncOpenAI
-from openai.types.chat import ChatCompletionMessageParam
 from tenacity import retry, stop_after_attempt, wait_exponential
 
 from LLM_a.config import DEEPSEEK_BASE_URL, DEEPSEEK_API_KEY, DEEPSEEK_MODEL, LLM_TIMEOUT
-from shared.schemas import TriageResult, DispositionType
+from shared.schemas import TriageResult, DispositionType, SymptomItem
 
 logger = logging.getLogger(__name__)
+
+# Maximum questions before forcing disposition (safety limit)
+MAX_QUESTIONS = 12
+
+# Clinical information targets (internal checklist items - NOT spoken to patient)
+CLINICAL_TARGETS = {
+    "chest_pain": ["onset", "location_radiation", "severity", "sob", "diaphoresis", "cardiac_history"],
+    "headache": ["onset_sudden", "severity", "vision_neuro", "neck_stiffness", "trauma"],
+    "abdominal": ["location", "severity", "vomiting_blood", "fever", "last_bm"],
+    "respiratory": ["severity_sob", "speaking_ability", "fever", "cough_type", "chest_pain", "self_care_tried"],
+    "fever": ["temperature", "duration", "other_symptoms", "immunocompromised", "self_care_tried"],
+    "injury": ["mechanism", "bleeding_severity", "pain_severity", "function_loss"],
+    "neurological": ["onset", "weakness_numbness", "speech_vision", "balance", "headache"],
+    "cold_flu": ["symptoms_present", "duration", "severity", "self_care_tried", "fever_level"],
+    "gi_mild": ["symptoms", "duration", "severity", "self_care_tried", "hydration"],
+    "general": ["onset", "severity", "associated_symptoms", "red_flags", "self_care_tried"]
+}
+
+# System prompt for natural, complaint-framed questions with safety guarantees
+TRIAGE_SYSTEM_PROMPT = """You are the TRIAGE DECISION ENGINE for a Twilio voice intake app.
+
+Your #1 job is to NEVER break the app.
+That means: you MUST return VALID JSON every time. No extra text. No markdown. No explanations.
+
+If you ever return non-JSON, empty text, or partially cut JSON, the call crashes and the user hears an app error. Don't do that.
+
+========================
+ABSOLUTE OUTPUT RULES
+========================
+1) Output MUST be a single JSON object (parseable by json.loads).
+2) Do NOT wrap in ``` fences.
+3) Do NOT include leading/trailing commentary.
+4) Every required key MUST exist, even if you must use defaults.
+5) Strings must be complete (no cut-off sentences).
+6) Never return an empty response.
+
+If you are uncertain, still output valid JSON with safe defaults.
+If you are uncertain, still output valid JSON with safe defaults.
+
+========================
+WHAT YOU ARE DOING
+========================
+You receive the conversation so far (demographics + chief complaint + caller answers).
+You must decide:
+- what category this complaint is
+- what intake items are already covered
+- what to ask next (one question)
+- OR when to stop and give a disposition
+- AND always produce a final spoken message for the caller when stopping (or a blank string when not stopping).
+
+========================
+DISPOSITION RULES (IMPORTANT)
+========================
+Allowed dispositions:
+- "EMERGENCY"
+- "URGENT"
+- "PCP"
+- "SAFE"
+- "HUMAN_REVIEW"
+
+Emergency triggers (not exhaustive): chest pain with red flags, severe SOB, stroke signs, uncontrolled bleeding, suicidal intent, severe allergic reaction, new bowel/bladder loss with back pain, etc.
+
+If you stop:
+- stop_flag MUST be true
+- disposition MUST be one of the allowed values
+- next_question MUST be "" (empty string)
+- final_message MUST be non-empty
+
+If you continue:
+- stop_flag MUST be false
+- disposition MUST be "" (empty string)
+- next_question MUST be non-empty
+- final_message MUST be "" (empty string)
+
+========================
+FINAL MESSAGE RULES (YOUR OTHER JOB)
+========================
+- If disposition == "EMERGENCY":
+  - Tell them to call 911 or go to the nearest emergency department NOW.
+  - Do NOT say a nurse will contact them.
+- For ANY OTHER disposition ("URGENT", "PCP", "SAFE", "HUMAN_REVIEW", or anything non-emergency):
+  - You MUST clearly say: "A nurse will contact you soon."
+  - Add ONE safety-net line: if symptoms worsen or they feel unsafe, go to the ER or call emergency services.
+- 2 to 4 sentences max. Plain language. No diagnosis. No questions.
+- Avoid symbols that can break TwiML: do not use ampersand, less than, greater than. Use "and".
+
+========================
+REQUIRED JSON SCHEMA
+========================
+Return EXACTLY these keys:
+
+{
+  "complaint_category": string,
+  "covered_items": [string],
+  "remaining_items": [string],
+  "target_item": string,
+  "next_question": string,
+  "stop_flag": boolean,
+  "disposition": string,
+  "final_message": string,
+  "style_notes": string
+}
+
+========================
+QUESTION STYLE (WHEN CONTINUING)
+========================
+- Ask ONE question only.
+- Keep it short, voice-friendly.
+- Prefer closed questions when possible (yes or no, scale 0 to 10, time duration).
+- Use the caller's own words where reasonable.
+- NEVER repeat the same question intent twice.
+
+========================
+CRASH-PROOF FALLBACKS
+========================
+If you cannot confidently classify:
+- complaint_category = "general"
+- stop_flag = false
+- disposition = ""
+- Ask a safe clarifying question.
+
+If you decide to stop but lack details:
+- disposition = "HUMAN_REVIEW" unless clear EMERGENCY.
+- final_message must still follow the rules above (nurse contact soon for non-emergency).
+
+========================
+NATURAL CONVERSATION REQUIREMENTS
+========================
+========================
+NATURAL CONVERSATION REQUIREMENTS
+========================
+
+1. USE THE CALLER'S EXACT WORDS:
+   - Quote or mirror the caller's complaint terminology in your questions
+   - If they say "chest pain", your questions must mention "chest pain"
+   - If they say "persistent cold", your questions must mention "cold" or "cold symptoms"
+   
+2. COMPLAINT-FRAMED QUESTIONS (NOT GENERIC SCRIPTS):
+   Examples:
+   Chest pain: "How severe is your chest pain on a scale of 0 to 10?"
+   Persistent cold: "What cold symptoms are you having: congestion, sore throat, cough, fever?"
+   
+3. WARM, CONVERSATIONAL TONE:
+   - One question at a time
+   - Natural phrasing, not robotic
+   - Sound like a caring nurse
+
+========================
+STOP CONDITIONS (YOU MUST STOP WHEN)
+========================
+
+1. All clinical targets for the complaint are covered (remaining_items=[]), OR
+2. Emergency red flag detected, OR
+3. Enough information to safely make disposition, OR
+4. Asked 10+ questions
+
+========================
+NOW PROCESS THE INPUT
+========================
+Use the messages provided below and return ONLY the JSON object that matches the schema."""
 
 
 class DeepSeekClient:
@@ -24,407 +183,620 @@ class DeepSeekClient:
             timeout=LLM_TIMEOUT
         )
         self.model = DEEPSEEK_MODEL
-        logger.info(f"DeepSeekClient initialized: base_url={self.client.base_url}, model={self.model}")
+        logger.info(f"[DEEPSEEK] Client initialized")
+        logger.info(f"[DEEPSEEK] base_url: {DEEPSEEK_BASE_URL}")
+        logger.info(f"[DEEPSEEK] model: {self.model}")
+        logger.info(f"[DEEPSEEK] API key configured: {bool(DEEPSEEK_API_KEY)}")
     
-    def _flatten_conversation(self, messages: list) -> str:
-        """Flatten conversation into single-line prompt for completions API"""
-        lines = []
-        for msg in messages:
-            role = msg.get("role", "").upper()
-            content = msg.get("content", "").strip().replace("\n", " ")
-            lines.append(f"{role}: {content}")
-        return " | ".join(lines)
-
-    def _build_guided_prompt(self, messages: list) -> str:
-        """Build a guided prompt that teaches desired conversation flow."""
-        flow_instructions = (
-            "You are a medical triage intake assistant. Follow a short, safe flow to collect info: "
-            "1) chief complaint, 2) onset/duration, 3) severity (mild/moderate/severe or 1-10), "
-            "4) associated symptoms, 5) red flags, 6) demographics (name, age, sex) only if needed. "
-            "Ask ONE concise question at a time. Avoid repeating a question that was already answered. "
-            "If the user answers out of order, accept it and move to the next missing item. "
-            "For symptom investigation, ask targeted follow-ups (location, quality, severity, triggers, associated symptoms) instead of generic 'anything else' loops. "
-            "When you have enough information to provide a triage recommendation, respond ONLY with a single-line JSON object in this schema: "
-            "{\"type\":\"final\",\"disposition\":\"SAFE|PCP|URGENT|EMERGENCY\",\"confidence\":0-1," \
-            "\"symptoms\":[{\"name\":\"...\",\"severity\":\"mild|moderate|severe|unknown\",\"notes\":\"...\"}]," \
-            "\"red_flags\":[],\"reasoning\":[],\"patient_summary\":\"...\",\"clinician_summary\":\"...\"}. "
-            "Otherwise respond ONLY with: QUESTION: <your single short question>."
-        )
-
-        recent_messages = messages[-12:] if len(messages) > 12 else messages
-        conversation_flat = self._flatten_conversation(recent_messages)
-        return f"{flow_instructions}\nConversation: {conversation_flat}\nASSISTANT:"
-
-    def _detect_topic(self, text: str) -> str | None:
-        """Detect which intake topic a question is asking about."""
-        q = text.lower()
-        if "name" in q:
-            return "name"
-        if "old are you" in q or "age" in q:
-            return "age"
-        if "sex" in q or "gender" in q:
-            return "sex"
-        if any(key in q for key in ["bring you", "chief complaint", "what's wrong", "what is wrong", "problem", "symptom"]):
-            return "complaint"
-        if "how long" in q or "duration" in q:
-            return "duration"
-        if "severity" in q or "scale" in q:
-            return "severity"
-        return None
-
-    def _topic_question(self, topic: str) -> str:
-        """Return a standard question for a given intake topic."""
-        return {
-            "name": "May I have your name?",
-            "age": "How old are you?",
-            "sex": "What is your sex?",
-            "complaint": "What brings you in today?",
-            "duration": "How long have you been experiencing these symptoms?",
-            "severity": "How severe is it on a scale from 1 to 10?",
-        }[topic]
-
-    def _normalize_question(self, text: str) -> str:
-        return re.sub(r"\s+", " ", text.strip().lower())
-
-    def _next_question_from_history(self, messages: list) -> str:
-        """Pick the next intake question based on what was already answered."""
-        answered: set[str] = set()
-        pending_topic: str | None = None
-
-        for msg in messages:
-            role = msg.get("role", "").lower()
-            content = msg.get("content", "")
-
-            if role == "assistant":
-                topic = self._detect_topic(content)
-                if topic:
-                    pending_topic = topic
-            elif role in ("user", "patient"):
-                if pending_topic:
-                    answered.add(pending_topic)
-                    pending_topic = None
-
-        for topic in ["name", "age", "sex", "complaint", "duration", "severity"]:
-            if topic not in answered:
-                return self._topic_question(topic)
-
-        return "Please describe the main symptom in more detail (location, severity, associated symptoms)."
-
-    def _avoid_repetition(self, messages: list, next_question: str) -> str:
-        """Prevent repeating already-answered or identical questions."""
-        asked: set[str] = set()
-        answered: set[str] = set()
-        last_assistant_q = ""
-        pending_topic: str | None = None
-
-        for msg in messages:
-            role = msg.get("role", "").lower()
-            content = msg.get("content", "")
-
-            if role == "assistant":
-                last_assistant_q = content
-                topic = self._detect_topic(content)
-                if topic:
-                    asked.add(topic)
-                    pending_topic = topic
-            elif role in ("user", "patient"):
-                if pending_topic:
-                    answered.add(pending_topic)
-                    pending_topic = None
-
-        normalized_next = self._normalize_question(next_question)
-        if last_assistant_q and normalized_next == self._normalize_question(last_assistant_q):
-            normalized_next = ""
-
-        next_topic = self._detect_topic(next_question)
-        if next_topic and next_topic in answered:
-            normalized_next = ""
-
-        if normalized_next:
-            return next_question
-
-        for topic in ["name", "age", "sex", "complaint", "duration", "severity"]:
-            if topic not in answered:
-                return self._topic_question(topic)
-
-        return self._targeted_followup(messages)
-
-    def _targeted_followup(self, messages: list) -> str:
-        """Return a targeted follow-up based on the complaint context."""
-        convo = " ".join([m.get("content", "") for m in messages if m.get("role") in ("user", "patient")]).lower()
-
-        if "chest" in convo and "pain" in convo:
-            return "Where exactly is the chest pain, and does it radiate to your arm, jaw, or back?"
-        if "headache" in convo:
-            return "How severe is the headache, and do you have vision changes, weakness, or numbness?"
-        if "cough" in convo or "fever" in convo:
-            return "Do you have shortness of breath, and what is your current temperature if known?"
-        if "abdominal" in convo or "stomach" in convo or "belly" in convo:
-            return "Where is the abdominal pain, and is it constant or comes and goes?"
-
-        return "Can you describe the main symptom in more detail (location, severity, and what makes it better or worse)?"
-
     @retry(stop=stop_after_attempt(2), wait=wait_exponential(multiplier=1, min=2, max=10))
-    async def get_triage_decision(self, conversation_history: list) -> TriageResult:
-        """Analyze conversation and return triage decision"""
+    async def get_triage_decision(
+        self, 
+        conversation_history: list[dict], 
+        patient_facts: Optional[dict] = None
+    ) -> TriageResult:
+        """
+        Analyze conversation and return triage decision with next question or final disposition
+        Uses structured JSON output with complaint-based checklists and explicit stop conditions.
+        
+        Args:
+            conversation_history: List of {"role": "user/assistant", "content": "..."}
+            patient_facts: Optional dict with keys: patient_name, patient_age, patient_sex
+        
+        Returns:
+            TriageResult with either next_question (if continuing) or stop_intake=True (if done)
+        """
         try:
-            # Build guided prompt (DeepSeek completions works best with natural text continuation)
-            recent_messages = conversation_history[-12:] if len(conversation_history) > 12 else conversation_history
-            full_prompt = self._build_guided_prompt(recent_messages)
+            # Count user responses to enforce MAX_QUESTIONS
+            user_responses = [m for m in conversation_history if m.get("role") == "user"]
+            question_count = len(user_responses)
             
-            logger.info(f"[LLM] Calling DeepSeek completions API with {len(recent_messages)} messages")
-            logger.debug(f"[LLM] Prompt (last 150 chars): ...{full_prompt[-150:]}")
+            logger.info(f"[TRIAGE] Question count: {question_count}/{MAX_QUESTIONS}")
             
-            # Call completions API (NOT chat.completions)
-            try:
-                response = await self.client.completions.create(
-                    model=self.model,
-                    prompt=full_prompt,
-                    max_tokens=150,  # Reduced for single question
-                    temperature=0.7,
-                    stop=[" | PATIENT:", " | USER:", "\n"]  # Stop at next turn or newline
-                )
-                
-                content = response.choices[0].text
-                logger.info(f"[LLM] Response received: {len(content) if content else 0} chars: '{content[:100] if content else ''}'")
-                
-            except Exception as api_error:
-                logger.error(f"[LLM] DeepSeek API call failed: {api_error}")
-                logger.error(f"[LLM] Error type: {type(api_error).__name__}")
-                if hasattr(api_error, 'response'):
-                    logger.error(f"[LLM] Status code: {getattr(api_error.response, 'status_code', 'N/A')}")  # type: ignore
-                    logger.error(f"[LLM] Response body: {getattr(api_error.response, 'text', 'N/A')}")  # type: ignore
-                raise
-            
-            if content is None or content.strip() == "":
-                logger.warning("DeepSeek returned empty response - using fallback")
-                fallback_q = self._next_question_from_history(recent_messages)
-                
+            # Force stop if exceeded MAX_QUESTIONS
+            if question_count >= MAX_QUESTIONS:
+                logger.warning(f"[TRIAGE] MAX_QUESTIONS ({MAX_QUESTIONS}) exceeded, forcing stop")
                 return TriageResult(
                     triage_disposition=DispositionType.HUMAN_REVIEW,
-                    confidence=0.7,
-                    stop_intake=False,
-                    next_question=fallback_q,
-                    red_flags=[],
-                    rationale_bullets=["Empty LLM response - continuing with fallback question"]
-                )
-            
-            content = content.strip()
-            logger.info(f"[LLM] Response: {content[:200]}")
-            
-            # DeepSeek completions API returns natural text continuation or a JSON final output
-            raw = content.strip()
-
-            if raw.lstrip().startswith("{"):
-                payload = None
-                try:
-                    payload = json.loads(raw)
-                except Exception:
-                    try:
-                        start = raw.find("{")
-                        end = raw.rfind("}")
-                        if start != -1 and end != -1 and end > start:
-                            payload = json.loads(raw[start : end + 1])
-                    except Exception:
-                        payload = None
-
-                if isinstance(payload, dict) and payload.get("type") == "final":
-                    disp = str(payload.get("disposition", "HUMAN_REVIEW")).upper()
-                    disposition = DispositionType[disp] if disp in DispositionType.__members__ else DispositionType.HUMAN_REVIEW
-                    confidence = float(payload.get("confidence", 0.7))
-                    confidence = max(0.0, min(1.0, confidence))
-                    symptoms = payload.get("symptoms") or []
-                    red_flags = payload.get("red_flags") or []
-                    reasoning = payload.get("reasoning") or []
-                    patient_summary = payload.get("patient_summary")
-                    clinician_summary = payload.get("clinician_summary")
-
-                    logger.info("[LLM] Parsed final JSON triage output")
-                    return TriageResult(
-                        triage_disposition=disposition,
-                        confidence=confidence,
-                        stop_intake=True,
-                        next_question=None,
-                        red_flags=red_flags,
-                        rationale_bullets=reasoning,
-                        symptoms=symptoms,
-                        patient_summary=patient_summary,
-                        clinician_summary=clinician_summary
-                    )
-
-                logger.warning("[LLM] Unparseable JSON output - continuing with fallback question")
-                fallback_q = self._next_question_from_history(recent_messages)
-                return TriageResult(
-                    triage_disposition=DispositionType.HUMAN_REVIEW,
-                    confidence=0.5,
-                    stop_intake=False,
-                    next_question=fallback_q,
-                    red_flags=[],
-                    rationale_bullets=[],
-                    symptoms=[],
-                    patient_summary=None,
-                    clinician_summary=None
-                )
-
-            if raw.lower().startswith("question:"):
-                next_question = raw.split(":", 1)[1].strip()
-                normalized = next_question.lower()
-                if "anything else" in normalized or "anything else" in normalized:
-                    next_question = self._targeted_followup(conversation_history)
-                next_question = self._avoid_repetition(conversation_history, next_question)
-                logger.info(f"[LLM] Parsed question: {next_question[:120]}")
-                return TriageResult(
-                    triage_disposition=DispositionType.HUMAN_REVIEW,
-                    confidence=0.75,
-                    stop_intake=False,
-                    next_question=next_question,
-                    red_flags=[],
-                    rationale_bullets=["LLM-guided conversation"]
-                )
-
-            # Try to parse final JSON output
-            json_text = None
-            match = re.search(r"\{.*\}", raw)
-            if match:
-                json_text = match.group(0)
-
-            if json_text:
-                try:
-                    payload = json.loads(json_text)
-                except Exception:
-                    payload = None
-            else:
-                payload = None
-
-            if isinstance(payload, dict) and payload.get("type") == "final":
-                disp = str(payload.get("disposition", "HUMAN_REVIEW")).upper()
-                disposition = DispositionType[disp] if disp in DispositionType.__members__ else DispositionType.HUMAN_REVIEW
-                confidence = float(payload.get("confidence", 0.7))
-                confidence = max(0.0, min(1.0, confidence))
-                symptoms = payload.get("symptoms") or []
-                red_flags = payload.get("red_flags") or []
-                reasoning = payload.get("reasoning") or []
-                patient_summary = payload.get("patient_summary")
-                clinician_summary = payload.get("clinician_summary")
-
-                logger.info("[LLM] Parsed final JSON triage output")
-                return TriageResult(
-                    triage_disposition=disposition,
-                    confidence=confidence,
+                    confidence=0.8,
                     stop_intake=True,
                     next_question=None,
-                    red_flags=red_flags,
-                    rationale_bullets=reasoning,
-                    symptoms=symptoms,
-                    patient_summary=patient_summary,
-                    clinician_summary=clinician_summary
+                    red_flags=["Maximum question limit reached"],
+                    rationale_bullets=[
+                        "Interview exceeded maximum question limit",
+                        "Escalating to human clinician for comprehensive review"
+                    ],
+                    symptoms=[]
                 )
-
-            # Fallback: treat as question text
-            next_question = raw
-            normalized = next_question.lower()
-            if "anything else" in normalized:
-                next_question = self._targeted_followup(conversation_history)
-            next_question = self._avoid_repetition(conversation_history, next_question)
-            logger.info(f"[LLM] Fallback question: {next_question[:120]}")
-            return TriageResult(
-                triage_disposition=DispositionType.HUMAN_REVIEW,
-                confidence=0.75,
-                stop_intake=False,
-                next_question=next_question,
-                red_flags=[],
-                rationale_bullets=["LLM-guided conversation (fallback)"]
-            )
             
-        except Exception as e:
-            error_details = str(e)
-            # Try to extract status code and response body from exception
-            try:
-                if hasattr(e, 'response'):
-                    status = getattr(e.response, 'status_code', 'unknown')  # type: ignore
-                    body = getattr(e.response, 'text', str(e.response))  # type: ignore
-                    error_details = f"Status {status}: {body}"
-            except:
-                pass
+            # Build context with patient facts
+            messages = [{"role": "system", "content": TRIAGE_SYSTEM_PROMPT}]
             
-            logger.error(f"DeepSeek error: {type(e).__name__}: {error_details}", exc_info=True)
-            print(f"\n=== DEEPSEEK ERROR ===")
-            print(f"Type: {type(e).__name__}")
-            print(f"Details: {error_details}")
-            print(f"Model: {self.model}")
-            print(f"Base URL: {self.client.base_url}")
-            print(f"======================\n")
-            # Don't stop intake on errors - keep conversation going with fallback
-            return TriageResult(
-                triage_disposition=DispositionType.HUMAN_REVIEW,
-                confidence=0.6,
-                stop_intake=False,
-                next_question=self._next_question_from_history(conversation_history),
-                red_flags=[],
-                rationale_bullets=[f"LLM error recovered - continuing intake"]
-            )
-    
-    async def generate_summary(self, patient_profile) -> TriageResult:
-        """Generate final triage summary based on patient profile"""
-        try:
-            # Build simple prompt from profile data
-            profile_text = f"Name: {patient_profile.name}, Age: {patient_profile.age}, Sex: {patient_profile.sex}, Chief Complaint: {patient_profile.chief_complaint}, Duration: {patient_profile.duration}, Severity: {patient_profile.severity}"
+            if patient_facts:
+                facts_str = f"Patient demographics: Name: {patient_facts.get('patient_name', 'not provided')}, Age: {patient_facts.get('patient_age', 'not provided')}, Sex: {patient_facts.get('patient_sex', 'not provided')}"
+                messages.append({"role": "system", "content": facts_str})
             
-            prompt = f"""You are a triage AI assistant. Based on this patient profile, determine disposition and provide rationale.
-Profile: {profile_text}
-Red flags present: {patient_profile.red_flags}
-
-Respond with JSON:
-{{
-  "disposition": "EMERGENCY|URGENT|PCP|SELF_CARE",
-  "confidence": 0.0-1.0,
-  "red_flags": ["array of red flags"],
-  "rationale": ["clinical reasoning points"]
-}}"""
+            # Use stored chief complaint from patient_facts to remind LLM to use caller's words
+            chief_complaint = patient_facts.get("chief_complaint") if patient_facts else None
+            if chief_complaint:
+                logger.info(f"[TRIAGE] Using chief complaint for natural questions: '{chief_complaint}'")
+                messages.append({
+                    "role": "system",
+                    "content": f"CRITICAL: The caller's chief complaint is '{chief_complaint}'. You MUST use these exact words ('{chief_complaint}') in your questions. Frame every question around '{chief_complaint}'."
+                })
+            else:
+                logger.warning("[TRIAGE] No chief complaint found in patient_facts")
             
-            logger.info(f"Generating summary for: {patient_profile.name}")
+            # Add reminder about question count
+            messages.append({
+                "role": "system", 
+                "content": f"Questions asked so far: {question_count}/{MAX_QUESTIONS}. Stop early if you have enough information."
+            })
             
-            response = await self.client.completions.create(
+            # Add conversation history (keep last 15 messages for context)
+            messages.extend(conversation_history[-15:])
+            
+            logger.info(f"[TRIAGE] Calling DeepSeek with {len(messages)} messages")
+            
+            # Call LLM - DO NOT use response_format as it causes DeepSeek to return empty responses
+            response = await self.client.chat.completions.create(
                 model=self.model,
-                prompt=prompt,
-                max_tokens=300,
+                messages=messages,  # type: ignore
+                max_tokens=500,
                 temperature=0.3
             )
             
-            content = response.choices[0].text
-            if content:
-                content = content.strip()
-            else:
-                content = ""
+            content = response.choices[0].message.content
+            if not content:
+                logger.warning("[TRIAGE] Empty response from DeepSeek")
+                return self._fallback_result(conversation_history, question_count)
             
-            # Parse JSON
-            if "```json" in content:
-                content = content.split("```json")[1].split("```")[0].strip()
-            elif "```" in content:
-                content = content.split("```")[1].split("```")[0].strip()
+            content = content.strip()
+            logger.info(f"[TRIAGE] Raw response: {content[:300]}")
             
-            data = json.loads(content)
+            # Try to parse structured JSON output
+            json_match = re.search(r'\{.*\}', content, re.DOTALL)
+            if json_match:
+                try:
+                    data = json.loads(json_match.group(0))
+                    
+                    # Log progress tracking
+                    logger.info(f"[TRIAGE] Complaint category: {data.get('complaint_category', 'N/A')}")
+                    logger.info(f"[TRIAGE] Covered items: {data.get('covered_items', [])}")
+                    logger.info(f"[TRIAGE] Remaining items: {data.get('remaining_items', [])}")
+                    logger.info(f"[TRIAGE] Target item: {data.get('target_item', 'N/A')}")
+                    logger.info(f"[TRIAGE] Stop flag: {data.get('stop_flag', False)}")
+                    
+                    # Check if interview should stop
+                    should_stop = data.get("stop_flag", False)
+                    
+                    if should_stop:
+                        # Parse final disposition
+                        disposition_str = data.get("disposition", "HUMAN_REVIEW").upper()
+                        
+                        # Map disposition
+                        if disposition_str in DispositionType.__members__:
+                            disposition = DispositionType[disposition_str]
+                        else:
+                            disposition = DispositionType.HUMAN_REVIEW
+                        
+                        logger.info(f"[TRIAGE] STOPPING - Disposition: {disposition.value}")
+                        
+                        # Store final_message in the result for use by Twilio handler
+                        final_message = data.get("final_message", "")
+                        logger.info(f"[TRIAGE] Final message: {final_message[:100]}...")
+                        
+                        return TriageResult(
+                            triage_disposition=disposition,
+                            confidence=0.85,
+                            stop_intake=True,
+                            next_question=final_message,  # Store final message in next_question for retrieval
+                            red_flags=data.get("red_flags", []) if isinstance(data.get("red_flags"), list) else [],
+                            rationale_bullets=[data.get("final_message", "Triage complete")] if data.get("final_message") else ["Triage complete"],
+                            symptoms=[]
+                        )
+                    else:
+                        # Continue with next question
+                        next_question = data.get("next_question", "")
+                        
+                        if not next_question:
+                            logger.warning("[TRIAGE] No next_question in JSON, using fallback")
+                            return self._fallback_result(conversation_history, question_count)
+                        
+                        logger.info(f"[TRIAGE] CONTINUING - Next question: {next_question[:100]}")
+                        
+                        return TriageResult(
+                            triage_disposition=DispositionType.HUMAN_REVIEW,
+                            confidence=0.8,
+                            stop_intake=False,
+                            next_question=next_question,
+                            red_flags=data.get("red_flags", []),
+                            rationale_bullets=[],
+                            symptoms=[]
+                        )
+                        
+                except json.JSONDecodeError as e:
+                    logger.warning(f"[TRIAGE] Failed to parse JSON: {e}")
+                    logger.warning(f"[TRIAGE] Content was: {content}")
+                except KeyError as e:
+                    logger.warning(f"[TRIAGE] Missing expected key in JSON: {e}")
+                except Exception as e:
+                    logger.warning(f"[TRIAGE] Error processing JSON: {e}")
             
-            return TriageResult(
-                triage_disposition=DispositionType[data.get("disposition", "HUMAN_REVIEW")],
-                confidence=float(data.get("confidence", 0.7)),
-                stop_intake=True,
-                next_question=None,
-                red_flags=data.get("red_flags", []),
-                rationale_bullets=data.get("rationale", [])
-            )
+            # Attempt JSON repair with a second call
+            logger.warning("[TRIAGE] No valid JSON found, attempting repair call")
+            repaired = await self._attempt_json_repair(messages, content)
+            if repaired:
+                return repaired
+            
+            # Final fallback if repair also fails
+            logger.warning("[TRIAGE] Repair failed, using fallback")
+            return self._fallback_result(conversation_history, question_count)
+            
         except Exception as e:
-            logger.error(f"Summary generation error: {e}")
+            logger.error(f"[TRIAGE] Error in get_triage_decision: {e}", exc_info=True)
+            return self._fallback_result(conversation_history, question_count if 'question_count' in locals() else 0)
+    
+    async def _attempt_json_repair(self, messages: list, bad_content: str) -> Optional[TriageResult]:
+        """Attempt to repair non-JSON response with a focused repair prompt"""
+        try:
+            # Extract the last user response from conversation to ensure we move forward
+            last_user_msg = ""
+            for msg in reversed(messages):
+                if msg.get("role") == "user" and not msg.get("content", "").startswith("The previous"):
+                    last_user_msg = msg.get("content", "")
+                    break
+            
+            repair_prompt = f"""CRITICAL: You returned invalid output. The app CRASHED. You MUST return valid JSON NOW.
+
+LAST ANSWER FROM CALLER: "{last_user_msg}"
+
+You MUST:
+1. Acknowledge this answer was received
+2. Ask a NEW different question (NOT the same one)
+3. Return ONLY valid JSON with NO markdown, NO explanations
+
+Required JSON schema:
+{{
+  "complaint_category": "chest_pain|respiratory|general",
+  "covered_items": ["item1", "item2"],
+  "remaining_items": ["item3"],
+  "target_item": "item3",
+  "next_question": "NEW question here",
+  "stop_flag": false,
+  "disposition": "",
+  "final_message": "",
+  "style_notes": "note"
+}}
+
+If enough info to stop:
+{{
+  "complaint_category": "chest_pain",
+  "covered_items": ["all", "items"],
+  "remaining_items": [],
+  "target_item": "",
+  "next_question": "",
+  "stop_flag": true,
+  "disposition": "EMERGENCY",
+  "final_message": "Call 911 immediately for severe chest pain",
+  "style_notes": "emergency"
+}}
+
+Return ONLY JSON. No markdown. No text. Just the JSON object."""
+            
+            messages_repair = messages[:-1] + [{"role": "user", "content": repair_prompt}]
+            
+            response = await self.client.chat.completions.create(
+                model=self.model,
+                messages=messages_repair,
+                max_tokens=500,
+                temperature=0.1
+            )
+            
+            content = response.choices[0].message.content
+            if not content:
+                return None
+            
+            # Clean content - remove markdown fences if present
+            content = content.strip()
+            if content.startswith("```"):
+                content = re.sub(r'^```[a-z]*\n', '', content)
+                content = re.sub(r'\n```$', '', content)
+            
+            json_match = re.search(r'\{.*\}', content, re.DOTALL)
+            if json_match:
+                data = json.loads(json_match.group(0))
+                should_stop = data.get("stop_flag", False)
+                
+                if should_stop:
+                    disposition_str = data.get("disposition", "HUMAN_REVIEW").upper()
+                    disposition = DispositionType[disposition_str] if disposition_str in DispositionType.__members__ else DispositionType.HUMAN_REVIEW
+                    
+                    final_message = data.get("final_message", "")
+                    logger.info(f"[TRIAGE] Repair successful with final message: {final_message[:100]}...")
+                    
+                    return TriageResult(
+                        triage_disposition=disposition,
+                        confidence=0.8,
+                        stop_intake=True,
+                        next_question=final_message,  # Store final message
+                        red_flags=data.get("red_flags", []) if isinstance(data.get("red_flags"), list) else [],
+                        rationale_bullets=[final_message] if final_message else ["Triage complete"],
+                        symptoms=[]
+                    )
+                else:
+                    next_question = data.get("next_question", "")
+                    if next_question:
+                        logger.info(f"[TRIAGE] Repair successful: {next_question[:100]}")
+                        return TriageResult(
+                            triage_disposition=DispositionType.HUMAN_REVIEW,
+                            confidence=0.8,
+                            stop_intake=False,
+                            next_question=next_question,
+                            red_flags=data.get("red_flags", []) if isinstance(data.get("red_flags"), list) else [],
+                            rationale_bullets=[],
+                            symptoms=[]
+                        )
+            
+            return None
+        except Exception as e:
+            logger.error(f"[TRIAGE] Repair attempt failed: {e}")
+            return None
+    
+    def _extract_chief_complaint(self, conversation_history: list[dict]) -> Optional[str]:
+        """
+        Extract the chief complaint from conversation history to use in natural questions.
+        Looks for the first substantial user response (usually the chief complaint).
+        """
+        for msg in conversation_history:
+            if msg.get("role") == "user":
+                content = msg.get("content", "").strip()
+                # Skip short responses like "yes", "no", single words
+                if len(content) > 5 and not content.lower() in ["yes", "no", "yeah", "nope", "male", "female"]:
+                    # This is likely the chief complaint
+                    logger.info(f"[TRIAGE] Extracted chief complaint: '{content}'")
+                    return content
+        return None
+    
+    def _fallback_result(self, conversation_history: list[dict], question_count: int = 0) -> TriageResult:
+        """Generate fallback result when LLM fails or output is invalid"""
+        
+        # Force stop if we're near the limit
+        if question_count >= MAX_QUESTIONS - 1:
+            logger.warning(f"[TRIAGE] Fallback triggered near MAX_QUESTIONS, forcing stop")
             return TriageResult(
                 triage_disposition=DispositionType.HUMAN_REVIEW,
-                confidence=0.5,
+                confidence=0.7,
                 stop_intake=True,
                 next_question=None,
-                red_flags=[],
-                rationale_bullets=["Unable to generate summary"]
+                red_flags=["Interview limit reached"],
+                rationale_bullets=[
+                    "Unable to parse LLM response near question limit",
+                    "Escalating to human clinician for safety"
+                ],
+                symptoms=[]
             )
+        
+        # Progressive fallback questions based on count
+        if question_count < 2:
+            question = "Can you describe your main symptom or concern?"
+        elif question_count < 4:
+            question = "How long have you been experiencing this?"
+        elif question_count < 6:
+            question = "On a scale from 1 to 10, how severe is this symptom?"
+        elif question_count < 8:
+            question = "Have you noticed anything that makes it better or worse?"
+        else:
+            question = "Is there anything else important I should know?"
+        
+        return TriageResult(
+            triage_disposition=DispositionType.HUMAN_REVIEW,
+            confidence=0.6,
+            stop_intake=False,
+            next_question=question,
+            red_flags=[],
+            rationale_bullets=["Using fallback due to LLM error"]
+        )
+    
+    @retry(stop=stop_after_attempt(2), wait=wait_exponential(multiplier=1, min=2, max=10))
+    async def generate_patient_summary(
+        self,
+        triage_result: TriageResult,
+        patient_facts: dict,
+        recent_snippet: str
+    ) -> str:
+        """
+        Generate patient-friendly summary of triage outcome
+        
+        Args:
+            triage_result: The triage decision
+            patient_facts: Patient demographics
+            recent_snippet: Recent conversation excerpt
+        
+        Returns:
+            Patient-friendly summary string
+        """
+        try:
+            prompt = f"""Based on this triage assessment, create a brief, compassionate message for the patient.
+
+Disposition: {triage_result.triage_disposition.value}
+Confidence: {triage_result.confidence:.0%}
+Red Flags: {', '.join(triage_result.red_flags) if triage_result.red_flags else 'None identified'}
+Clinical Reasoning: {', '.join(triage_result.rationale_bullets)}
+
+Recent conversation:
+{recent_snippet}
+
+Write a clear, warm, 2-3 sentence message that:
+1. Acknowledges their concern
+2. Explains what they should do next (e.g., "call 911", "visit urgent care today", "schedule with your doctor", "try self-care")
+3. Is reassuring and professional
+
+Message for patient:"""
+
+            response = await self.client.chat.completions.create(
+                model=self.model,
+                messages=[{"role": "user", "content": prompt}],
+                max_tokens=200,
+                temperature=0.7
+            )
+            
+            content = response.choices[0].message.content
+            if content:
+                return content.strip()
+            
+            # Fallback message
+            return self._default_patient_message(triage_result.triage_disposition)
+            
+        except Exception as e:
+            logger.error(f"[PATIENT_SUMMARY] Error: {e}", exc_info=True)
+            return self._default_patient_message(triage_result.triage_disposition)
+    
+    def _default_patient_message(self, disposition: DispositionType) -> str:
+        """Generate default patient message based on disposition"""
+        messages = {
+            DispositionType.EMERGENCY: "Based on your symptoms, this may be a medical emergency. Please call 911 or go to the nearest emergency room immediately.",
+            DispositionType.URGENT: "Your symptoms suggest you should be seen soon. Please visit an urgent care center or emergency department today.",
+            DispositionType.PCP: "You should schedule an appointment with your primary care doctor within the next few days to discuss these symptoms.",
+            DispositionType.SAFE: "Your symptoms appear manageable with self-care. Monitor your condition and seek care if symptoms worsen.",
+            DispositionType.HUMAN_REVIEW: "Thank you for providing this information. A healthcare professional will review your case and contact you shortly."
+        }
+        return messages.get(disposition, "Thank you for using our triage service. Please follow up with a healthcare provider as needed.")
+    
+    @retry(stop=stop_after_attempt(2), wait=wait_exponential(multiplier=1, min=2, max=10))
+    async def generate_clinician_sbar(
+        self,
+        triage_result: TriageResult,
+        patient_facts: dict,
+        conversation_history: list[dict]
+    ) -> str:
+        """
+        Generate SBAR (Situation-Background-Assessment-Recommendation) summary for clinician
+        
+        Args:
+            triage_result: The triage decision
+            patient_facts: Patient demographics
+            conversation_history: Full conversation
+        
+        Returns:
+            SBAR-formatted summary string
+        """
+        try:
+            # Build conversation text
+            convo_text = "\n".join([
+                f"{msg['role'].upper()}: {msg['content']}" 
+                for msg in conversation_history[-20:]  # Last 20 messages
+            ])
+            
+            prompt = f"""Create a clinical SBAR summary for this triage case.
+
+PATIENT INFO:
+Name: {patient_facts.get('patient_name', 'Not provided')}
+Age: {patient_facts.get('patient_age', 'Not provided')}
+Sex: {patient_facts.get('patient_sex', 'Not provided')}
+
+TRIAGE OUTCOME:
+Disposition: {triage_result.triage_disposition.value}
+Confidence: {triage_result.confidence:.0%}
+Red Flags: {', '.join(triage_result.red_flags) if triage_result.red_flags else 'None'}
+
+CONVERSATION:
+{convo_text}
+
+Generate an SBAR summary using this format:
+SITUATION: [Chief complaint and presenting symptoms]
+BACKGROUND: [Relevant history, onset, duration, severity]
+ASSESSMENT: [Clinical impression and red flags]
+RECOMMENDATION: [Disposition and urgency]
+
+Keep it concise, clinical, and focused on decision-relevant information."""
+
+            response = await self.client.chat.completions.create(
+                model=self.model,
+                messages=[{"role": "user", "content": prompt}],
+                max_tokens=400,
+                temperature=0.5
+            )
+            
+            content = response.choices[0].message.content
+            if content:
+                return content.strip()
+            
+            # Fallback SBAR
+            return self._default_sbar(triage_result, patient_facts)
+            
+        except Exception as e:
+            logger.error(f"[SBAR] Error: {e}", exc_info=True)
+            return self._default_sbar(triage_result, patient_facts)
+    
+    def _default_sbar(self, triage_result: TriageResult, patient_facts: dict) -> str:
+        """Generate default SBAR when LLM fails"""
+        name = patient_facts.get('patient_name', 'Patient')
+        age = patient_facts.get('patient_age', 'Unknown')
+        sex = patient_facts.get('patient_sex', 'Unknown')
+        
+        sbar = f"""SITUATION: {name}, {age}yo {sex}, completed triage intake
+
+BACKGROUND: Patient called for triage assessment. Demographics and symptoms documented in conversation history.
+
+ASSESSMENT: 
+- Disposition: {triage_result.triage_disposition.value}
+- Confidence: {triage_result.confidence:.0%}
+- Red Flags: {', '.join(triage_result.red_flags) if triage_result.red_flags else 'None identified'}
+- Reasoning: {', '.join(triage_result.rationale_bullets)}
+
+RECOMMENDATION: {triage_result.triage_disposition.value} - Follow standard protocols for this disposition level."""
+        
+        return sbar
 
 
+    async def generate_handoff_report(self, session_id: str, session_metadata: dict, conversation_history: list[dict], triage_result: TriageResult) -> dict:
+        """
+        Generate comprehensive handoff report with SBAR and structured JSON
+        
+        Args:
+            session_id: Session identifier
+            session_metadata: Patient demographics and stored metadata
+            conversation_history: Full conversation
+            triage_result: Final triage decision
+        
+        Returns:
+            Dict with 'sbar' (text) and 'structured' (dict) keys
+        """
+        try:
+            # Build conversation text
+            convo_text = "\n".join([
+                f"{msg['role'].upper()}: {msg['content']}" 
+                for msg in conversation_history
+            ])
+            
+            patient_name = session_metadata.get('patient_name', 'Unknown')
+            patient_age = session_metadata.get('patient_age', 'Unknown')
+            patient_sex = session_metadata.get('patient_sex', 'Unknown')
+            chief_complaint = session_metadata.get('chief_complaint', 'Not documented')
+            
+            # Generate SBAR
+            sbar_prompt = f"""Create a clinical SBAR handoff note for this triage call.
+
+PATIENT INFO:
+Name: {patient_name}
+Age: {patient_age}
+Sex: {patient_sex}
+Chief Complaint: {chief_complaint}
+
+TRIAGE OUTCOME:
+Disposition: {triage_result.triage_disposition.value}
+Confidence: {triage_result.confidence:.0%}
+Red Flags: {', '.join(triage_result.red_flags) if triage_result.red_flags else 'None'}
+
+CONVERSATION:
+{convo_text}
+
+Generate an SBAR note following this format:
+
+S (SITUATION): Patient identifiers, chief complaint, disposition/acuity level
+B (BACKGROUND): Relevant history, onset/duration, medications/allergies if mentioned
+A (ASSESSMENT): Key positive findings, key negative findings, red flags present/absent, working complaint category
+R (RECOMMENDATION): What was advised (ER/urgent/PCP/self-care), safety-net instructions
+
+Be concise and clinical. Only include information that was actually discussed. Use 'not assessed' for missing data."""
+            
+            sbar_response = await self.client.chat.completions.create(
+                model=self.model,
+                messages=[{"role": "user", "content": sbar_prompt}],
+                max_tokens=600,
+                temperature=0.4
+            )
+            
+            sbar_text = sbar_response.choices[0].message.content or "SBAR generation failed"
+            
+            # Generate structured JSON
+            json_prompt = f"""Extract structured data from this triage call. Return ONLY valid JSON.
+
+CONVERSATION:
+{convo_text}
+
+Return JSON with this schema:
+{{
+  "patient": {{"name": "{patient_name}", "age": "{patient_age}", "sex": "{patient_sex}"}},
+  "chief_complaint": "...",
+  "onset_duration": "...",
+  "severity_0_10": "...",
+  "key_symptoms_positive": [],
+  "key_symptoms_negative": [],
+  "red_flags": {{"present": false, "items": []}},
+  "risk_factors": [],
+  "disposition": {{"level": "{triage_result.triage_disposition.value}", "rationale": "..."}},
+  "caller_quotes": [],
+  "recommended_next_steps": "..."
+}}
+
+Use null or 'unknown' for data not collected. No hallucinations."""
+            
+            json_response = await self.client.chat.completions.create(
+                model=self.model,
+                messages=[{"role": "user", "content": json_prompt}],
+                max_tokens=800,
+                temperature=0.3
+            )
+            
+            json_content = json_response.choices[0].message.content or "{}"
+            json_match = re.search(r'\{.*\}', json_content, re.DOTALL)
+            
+            if json_match:
+                structured_data = json.loads(json_match.group(0))
+            else:
+                # Fallback structured data
+                structured_data = {
+                    "patient": {"name": patient_name, "age": patient_age, "sex": patient_sex},
+                    "chief_complaint": chief_complaint,
+                    "disposition": {"level": triage_result.triage_disposition.value, "rationale": ", ".join(triage_result.rationale_bullets)}
+                }
+            
+            return {
+                "sbar": sbar_text.strip(),
+                "structured": structured_data,
+                "session_id": session_id
+            }
+            
+        except Exception as e:
+            logger.error(f"[HANDOFF] Error generating report: {e}", exc_info=True)
+            # Return minimal fallback
+            return {
+                "sbar": f"SITUATION: {session_metadata.get('patient_name', 'Unknown')} called for triage.\nDisposition: {triage_result.triage_disposition.value}\nError generating full report.",
+                "structured": {
+                    "patient": {
+                        "name": session_metadata.get('patient_name', 'Unknown'),
+                        "age": session_metadata.get('patient_age', 'Unknown'),
+                        "sex": session_metadata.get('patient_sex', 'Unknown')
+                    },
+                    "chief_complaint": session_metadata.get('chief_complaint', 'Not documented'),
+                    "disposition": {"level": triage_result.triage_disposition.value, "rationale": "Error in report generation"}
+                },
+                "session_id": session_id
+            }
+
+
+# Singleton instance
 _client = None
 
 def get_deepseek_client() -> DeepSeekClient:

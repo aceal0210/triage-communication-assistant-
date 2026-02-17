@@ -17,7 +17,6 @@ from shared.schemas import (
 )
 from storage_a.session import get_storage
 from LLM_a.deepseek_client import get_deepseek_client
-from LLM_a.gemma_client import get_gemma_client
 from shared.intake_state import IntakeState
 from triage_b.engine import apply_answer as apply_rule_answer, triage_step
 
@@ -485,18 +484,17 @@ async def submit_answer(session_id: str, request: AnswerRequest):
 
         patient_message = None
         if triage_result.stop_intake:
-            if triage_result.patient_summary:
-                patient_message = triage_result.patient_summary
-            else:
-                gemma = get_gemma_client()
-                snippet = "\n".join([f"{msg.role.value}: {msg.content}" for msg in session.messages[-3:]])
-                patient_message = await gemma.generate_patient_summary(
-                    disposition=triage_result.triage_disposition.value,
-                    confidence=triage_result.confidence,
-                    red_flags=triage_result.red_flags,
-                    rationale=triage_result.rationale_bullets,
-                    conversation_snippet=snippet
-                )
+            # Generate patient-friendly summary using DeepSeek
+            deepseek = get_deepseek_client()
+            snippet = "\n".join([f"{msg.role.value}: {msg.content}" for msg in session.messages[-3:]])
+            patient_facts = {
+                "patient_name": session.metadata.get("patient_name", "Patient"),
+                "patient_age": session.metadata.get("patient_age", "Unknown"),
+                "patient_sex": session.metadata.get("patient_sex", "Unknown"),
+            }
+            patient_message = await deepseek.generate_patient_summary(
+                triage_result, patient_facts, snippet
+            )
 
         if not triage_result.stop_intake and triage_result.next_question:
             storage.add_message(session.session_id, MessageRole.ASSISTANT, triage_result.next_question)
@@ -565,31 +563,25 @@ async def finalize_session(session_id: str, request: FinalizeRequest):
         
         conversation = [{"role": msg.role.value, "content": msg.content} for msg in session.messages]
         snippet = "\n".join([f"{msg.role.value}: {msg.content}" for msg in session.messages[-5:]])
+        
+        patient_facts = {
+            "patient_name": session.metadata.get("patient_name", "Patient"),
+            "patient_age": session.metadata.get("patient_age", "Unknown"),
+            "patient_sex": session.metadata.get("patient_sex", "Unknown"),
+        }
 
-        if session.triage_result.patient_summary and session.triage_result.clinician_summary:
-            patient_summary = session.triage_result.patient_summary
-            clinician_summary = session.triage_result.clinician_summary
-        else:
-            gemma = get_gemma_client()
-            patient_summary_task = gemma.generate_patient_summary(
-                disposition=session.triage_result.triage_disposition.value,
-                confidence=session.triage_result.confidence,
-                red_flags=session.triage_result.red_flags,
-                rationale=session.triage_result.rationale_bullets,
-                conversation_snippet=snippet
-            )
-            
-            clinician_summary_task = gemma.generate_clinician_summary(
-                disposition=session.triage_result.triage_disposition.value,
-                confidence=session.triage_result.confidence,
-                red_flags=session.triage_result.red_flags,
-                rationale=session.triage_result.rationale_bullets,
-                conversation_history=conversation
-            )
-            
-            patient_summary, clinician_summary = await asyncio.gather(
-                patient_summary_task, clinician_summary_task
-            )
+        # Generate summaries using DeepSeek
+        deepseek = get_deepseek_client()
+        patient_summary_task = deepseek.generate_patient_summary(
+            session.triage_result, patient_facts, snippet
+        )
+        clinician_summary_task = deepseek.generate_clinician_sbar(
+            session.triage_result, patient_facts, conversation
+        )
+        
+        patient_summary, clinician_summary = await asyncio.gather(
+            patient_summary_task, clinician_summary_task
+        )
         
         storage.finalize_session(session.session_id)
         logger.info(f"Finalized session {session.session_id}")

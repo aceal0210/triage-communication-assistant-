@@ -20,6 +20,7 @@ CLEANUP_INTERVAL_MINUTES = 5
 class SessionStorage:
     def __init__(self):
         self._sessions: Dict[str, SessionState] = {}
+        self._call_index: Dict[str, str] = {}  # Maps CallSid -> session_id
         self._cleanup_task = None
     
     def start_cleanup(self):
@@ -97,6 +98,25 @@ class SessionStorage:
         if session:
             session.is_finalized = True
             session.updated_at = datetime.now()
+    
+    def get_or_create_session_for_call(self, call_sid: str) -> SessionState:
+        """Get existing session for a call, or create new one"""
+        # Check if we already have a session for this call
+        if call_sid in self._call_index:
+            session_id = self._call_index[call_sid]
+            session = self.get_session(session_id)
+            if session:
+                return session
+            # Session expired, remove from index
+            del self._call_index[call_sid]
+        
+        # Create new session
+        session = self.create_session()
+        session.metadata["call_sid"] = call_sid
+        session.metadata["stage"] = "GREET"
+        self._call_index[call_sid] = session.session_id
+        logger.info(f"Created session {session.session_id} for call {call_sid}")
+        return session
 
 
 # Singleton instance

@@ -17,3 +17,13 @@ build/
 .idea/
 .vscode/
 *.log
+
+# Runtime-generated reports (keep folder, ignore contents)
+reports/*
+!reports/.gitkeep
+
+# Archive: ignore heavy generated/data artifacts
+archive/ml_experiments/artifacts/*
+archive/ml_experiments/data/*
+archive/data_exploration/*
+!archive/**/.gitkeep

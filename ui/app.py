@@ -107,7 +107,7 @@ st.caption(f"UI Version: {UI_VERSION}")
 # Initialize API client
 @st.cache_resource
 def get_api_client():
-    return TriageAPIClient(base_url="http://127.0.0.1:8010")
+    return TriageAPIClient(base_url="http://127.0.0.1:8001")
 
 api_client = get_api_client()
 

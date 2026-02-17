@@ -5,6 +5,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from api_a.routes import router as intake_router
+from twilio_a.routes import router as twilio_router
 from storage_a.session import get_storage
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
@@ -20,6 +21,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="Triage API", version="1.0.0", lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
 app.include_router(intake_router, prefix="/api/v1/intake", tags=["Intake"])
+app.include_router(twilio_router, prefix="/api/v1/voice", tags=["Twilio Voice"])
 
 @app.get("/")
 async def root():

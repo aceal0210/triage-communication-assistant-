@@ -63,6 +63,7 @@ class SessionState(BaseModel):
     intake_state: IntakeState = Field(default_factory=IntakeState)
     triage_b_state: IntakeStateB = Field(default_factory=IntakeStateB)
     is_finalized: bool = False
+    metadata: dict = Field(default_factory=dict)  # Holds stage, patient_name, patient_age, patient_sex, call_sid
     created_at: datetime = Field(default_factory=datetime.now)
     updated_at: datetime = Field(default_factory=datetime.now)
     expires_at: datetime
