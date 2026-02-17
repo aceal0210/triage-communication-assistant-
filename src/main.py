@@ -7,6 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from src.api.routes import router as intake_router
 from src.twilio.routes import router as twilio_router
 from src.storage.session import get_storage
+from src.storage.memory import get_orchestrator_storage
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
@@ -15,6 +16,8 @@ logger = logging.getLogger(__name__)
 async def lifespan(app: FastAPI):
     logger.info("Starting...")
     get_storage()
+    orch_storage = get_orchestrator_storage()
+    orch_storage.start_cleanup()
     yield
     logger.info("Shutting down...")
 

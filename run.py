@@ -6,7 +6,7 @@ import os
 import sys
 
 # Ensure we're in the project directory
-project_dir = r"C:\Users\QTene\Hackathon Project"
+project_dir = r"C:\Users\QTene\Nurse-Triage-Assistant"
 os.chdir(project_dir)
 sys.path.insert(0, project_dir)
 

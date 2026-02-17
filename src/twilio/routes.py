@@ -1,6 +1,8 @@
 """
 Twilio Voice Routes - Phone-based Triage Intake
 Person A: Twilio <Gather> speech recognition integration with staged protocol
+
+Updated to use multi-agent orchestrator for DYNAMIC stage.
 """
 import logging
 import json
@@ -14,6 +16,9 @@ from typing import Optional
 from src.storage.session import get_storage
 from src.shared.schemas import MessageRole
 from src.llm.deepseek_client import get_deepseek_client
+from src.orchestrator.orchestrator import get_orchestrator
+from src.orchestrator.schemas import DispositionCategory
+from src.storage.memory import get_orchestrator_storage
 
 logger = logging.getLogger(__name__)
 router = APIRouter()
@@ -63,6 +68,74 @@ async def generate_handoff_report_background(session_id: str, session_metadata: 
             
     except Exception as report_error:
         logger.error(f"[BACKGROUND] Failed to generate handoff report: {report_error}", exc_info=True)
+
+
+async def _generate_orchestrator_report_background(
+    session_id: str,
+    orch_session,
+    session_metadata: dict,
+):
+    """Background task to save orchestrator audit trace and SBAR report.
+
+    This runs AFTER the TwiML response is returned to Twilio, so it
+    does not block the caller experience.
+    """
+    try:
+        logger.info(f"[BACKGROUND] Saving orchestrator report for session {session_id}")
+
+        # If finalize hasn't run yet (escalation path), run it now
+        if not orch_session.is_finalized or orch_session.finalize_output is None:
+            orchestrator = get_orchestrator()
+            await orchestrator.finalize(orch_session)
+
+        finalize = orch_session.finalize_output
+
+        # Build structured report
+        structured = {
+            "patient": {
+                "name": session_metadata.get("patient_name", "Unknown"),
+                "age": session_metadata.get("patient_age", "Unknown"),
+                "sex": session_metadata.get("patient_sex", "Unknown"),
+            },
+            "chief_complaint": orch_session.intake_state.chief_complaint or "Not documented",
+            "disposition": {
+                "level": finalize.disposition.value if finalize else "HUMAN_REVIEW",
+                "reasoning": finalize.disposition_reasoning if finalize else "Report generation unavailable",
+            },
+            "intake_state": orch_session.intake_state.model_dump(exclude_none=True),
+            "safety_flags": [f.model_dump() for f in orch_session.safety_flags],
+            "audit_trace": {
+                "entries": [e.model_dump(mode="json") for e in orch_session.audit_trace.entries],
+                "deterministic_rules_triggered": orch_session.audit_trace.deterministic_rules_triggered,
+            },
+        }
+
+        sbar_text = finalize.sbar_report if finalize else "SBAR generation unavailable."
+
+        report_json_path = REPORTS_DIR / f"{session_id}.json"
+        report_txt_path = REPORTS_DIR / f"{session_id}.txt"
+
+        with open(report_json_path, "w") as f:
+            json.dump(structured, f, indent=2, default=str)
+
+        with open(report_txt_path, "w") as f:
+            f.write(f"Triage Handoff Report (Orchestrator)\n")
+            f.write(f"Session ID: {session_id}\n")
+            f.write(f"Generated: {datetime.now().isoformat()}\n")
+            f.write(f"{'=' * 80}\n\n")
+            f.write(sbar_text)
+            if finalize and finalize.safety_net_instructions:
+                f.write(f"\n\nSafety-Net Instructions:\n{finalize.safety_net_instructions}")
+
+        logger.info(f"[BACKGROUND] Orchestrator report saved: {report_json_path}")
+
+        storage = get_storage()
+        session = storage.get_session(session_id)
+        if session:
+            session.metadata["handoff_report_generated"] = True
+
+    except Exception as e:
+        logger.error(f"[BACKGROUND] Failed to generate orchestrator report: {e}", exc_info=True)
 
 
 # Stage definitions for scripted intake
@@ -225,159 +298,101 @@ async def handle_gather(
             chief_complaint = SpeechResult.strip()
             session.metadata["chief_complaint"] = chief_complaint
             session.metadata["stage"] = STAGE_DYNAMIC
-            session.metadata["llm_failure_count"] = 0  # Initialize failure tracking
             logger.info(f"[TWILIO] Session {session_id} entering DYNAMIC stage")
             logger.info(f"[TWILIO] Chief complaint stored: '{chief_complaint}'")
-            # Fall through to dynamic processing
-        
-        # DYNAMIC stage - use DeepSeek for triage decisions
-        if session.metadata.get("stage") == STAGE_DYNAMIC:
-            # Build conversation history for LLM
-            conversation = [
-                {"role": msg.role.value, "content": msg.content}
-                for msg in session.messages
-                if msg.role != MessageRole.SYSTEM
-            ]
-            
-            # Build patient facts including chief complaint
-            patient_facts = {
-                "patient_name": session.metadata.get("patient_name"),
-                "patient_age": session.metadata.get("patient_age"),
-                "patient_sex": session.metadata.get("patient_sex"),
-                "chief_complaint": session.metadata.get("chief_complaint"),
-            }
-            
-            logger.info(f"[TWILIO] Calling DeepSeek for triage decision, session {session_id}")
-            logger.info(f"[TWILIO] Chief complaint being sent: '{patient_facts.get('chief_complaint')}'")
-            
-            # Check LLM failure count - use deterministic fallback if too many failures
-            llm_failure_count = session.metadata.get("llm_failure_count", 0)
-            
-            if llm_failure_count >= 2:
-                logger.warning(f"[TWILIO] LLM failure count {llm_failure_count}, using deterministic fallback")
-                # Deterministic mini-flow: severity -> onset -> associated symptom -> wrap up
-                fallback_questions = [
-                    "On a scale of 0 to 10, how severe is your symptom?",
-                    "When did this symptom start?",
-                    "What is the worst part about this symptom?",
-                ]
-                
-                # Count patient responses in dynamic stage
-                dynamic_responses = len([m for m in conversation if m.get("role") == "user"])
-                
-                if dynamic_responses < len(fallback_questions):
-                    next_question = fallback_questions[dynamic_responses]
-                    storage.add_message(session.session_id, MessageRole.ASSISTANT, next_question)
-                    twiml = generate_twiml_gather(next_question, "/api/v1/voice/gather")
-                    return Response(content=twiml, media_type="application/xml")
-                else:
-                    # End with human review
-                    from shared.schemas import TriageResult, DispositionType
-                    triage_result = TriageResult(
-                        triage_disposition=DispositionType.HUMAN_REVIEW,
-                        confidence=0.7,
-                        stop_intake=True,
-                        next_question=None,
-                        red_flags=["LLM service unavailable"],
-                        rationale_bullets=[
-                            "Unable to complete automated triage due to technical issues",
-                            "Requires human clinician review"
-                        ],
-                        symptoms=[]
-                    )
-                    storage.set_triage_result(session.session_id, triage_result)
-                    
-                    summary = "Thank you for providing that information. Due to technical difficulties, I'm going to connect you with a clinician who can help you further. Please stay on the line."
-                    storage.add_message(session.session_id, MessageRole.ASSISTANT, summary)
-                    twiml = generate_twiml_say_and_hangup(summary)
-                    return Response(content=twiml, media_type="application/xml")
-            
-            # Get triage decision from DeepSeek
-            deepseek = get_deepseek_client()
+
+            # Initialize orchestrator session for DYNAMIC stage
+            orch_storage = get_orchestrator_storage()
+            orch_session = orch_storage.create_session(call_sid=CallSid)
+            session.metadata["orch_session_id"] = orch_session.session_id
+
+            # Seed orchestrator state with demographics collected so far
+            orch_session.intake_state.caller_name = session.metadata.get("patient_name")
             try:
-                triage_result = await deepseek.get_triage_decision(conversation, patient_facts)
-                # Reset failure count on success
-                session.metadata["llm_failure_count"] = 0
-            except Exception as e:
-                logger.error(f"[TWILIO] DeepSeek call failed: {e}")
-                # Increment failure count
-                session.metadata["llm_failure_count"] = llm_failure_count + 1
-                logger.warning(f"[TWILIO] LLM failure count now: {session.metadata['llm_failure_count']}")
-                
-                # Use fallback result
-                from shared.schemas import TriageResult, DispositionType
-                triage_result = TriageResult(
-                    triage_disposition=DispositionType.HUMAN_REVIEW,
-                    confidence=0.6,
-                    stop_intake=False,
-                    next_question="Can you tell me more about your symptoms?",
-                    red_flags=[],
-                    rationale_bullets=["Using fallback due to LLM error"],
-                    symptoms=[]
+                orch_session.intake_state.caller_age = int(session.metadata.get("patient_age", "0"))
+            except (ValueError, TypeError):
+                pass
+            orch_session.intake_state.caller_sex = session.metadata.get("patient_sex")
+            orch_session.intake_state.chief_complaint = chief_complaint
+
+            # Seed conversation history so LLM has context
+            for msg in session.messages:
+                if msg.role != MessageRole.SYSTEM:
+                    orch_session.conversation.append({
+                        "role": msg.role.value,
+                        "content": msg.content,
+                    })
+
+            orch_storage.save_session(orch_session)
+            # Fall through to dynamic processing
+
+        # DYNAMIC stage — multi-agent orchestrator
+        if session.metadata.get("stage") == STAGE_DYNAMIC:
+            orch_storage = get_orchestrator_storage()
+            orch_session_id = session.metadata.get("orch_session_id")
+
+            if not orch_session_id:
+                logger.error(f"[TWILIO] No orchestrator session for {session_id}")
+                twiml = generate_twiml_say_and_hangup(
+                    "Sorry, your session could not be found. Please call back."
                 )
-            
-            storage.set_triage_result(session.session_id, triage_result)
-            
-            # Check if we should stop intake
-            if triage_result.stop_intake:
-                logger.info(f"[TWILIO] Stopping intake for session {session_id}: {triage_result.triage_disposition}")
-                
-                # ==========================================
-                # CRITICAL: RESPOND-FIRST PATTERN
-                # Return TwiML immediately to avoid Twilio webhook timeout (15s)
-                # Move slow operations (handoff report generation) to background
-                # ==========================================
-                
-                # Get final message from triage result (stored in next_question field when stop_intake=True)
-                patient_summary = triage_result.next_question
-                
-                if not patient_summary or not isinstance(patient_summary, str) or len(patient_summary.strip()) == 0:
-                    # Fallback if no message provided
-                    logger.warning(f"[TWILIO] No final message in triage result, using fallback")
-                    if triage_result.triage_disposition.value == "EMERGENCY":
-                        patient_summary = "This may be a medical emergency. Please call 9 1 1 or go to the nearest emergency room immediately."
-                    else:
-                        patient_summary = ("Thank you for answering our questions."
-                                           " All information has been securely recorded and will be passed on to a nurse for review." 
-                                           " A nurse will contact you in promptly."
-                                           " If your symptoms worsen, please go to the emergency room or call emergency services." 
-                                           )
-                
-                # Sanitize final message (saxutils.escape handles XML special chars)
-                logger.info(f"[TWILIO] Final message: {patient_summary[:150]}...")
-                
-                # Generate TwiML response FIRST
-                twiml = generate_twiml_say_and_hangup(patient_summary)
-                
-                # Schedule background report generation AFTER response
-                logger.info(f"[TWILIO] Scheduling background handoff report generation for {session_id}")
-                background_tasks.add_task(
-                    generate_handoff_report_background,
-                    session_id=session_id,
-                    session_metadata=session.metadata.copy(),
-                    conversation_history=[{"role": m.role.value, "content": m.content} for m in session.messages],
-                    triage_result=triage_result
-                )
-                
-                # Finalize session
-                logger.info(f"[TWILIO] Finalizing session {session_id}")
-                storage.finalize_session(session.session_id)
-                
-                # Log response details for debugging
-                logger.info(f"[TWILIO] Returning TwiML (length={len(twiml)}): {twiml[:300]}...")
-                
-                return Response(content=twiml, media_type="application/xml", status_code=200)
-            
-            # Continue with next question
-            if triage_result.next_question:
-                storage.add_message(session.session_id, MessageRole.ASSISTANT, triage_result.next_question)
-                twiml = generate_twiml_gather(triage_result.next_question, "/api/v1/voice/gather", timeout=8)
                 return Response(content=twiml, media_type="application/xml")
+
+            orch_session = orch_storage.load_session(orch_session_id)
+            if not orch_session:
+                logger.error(f"[TWILIO] Orchestrator session {orch_session_id} expired")
+                twiml = generate_twiml_say_and_hangup(
+                    "Sorry, your session has expired. Please call back."
+                )
+                return Response(content=twiml, media_type="application/xml")
+
+            # Run orchestrator turn
+            orchestrator = get_orchestrator()
+            result = await orchestrator.process_turn(orch_session, SpeechResult.strip())
+            orch_storage.save_session(orch_session)
+
+            action = result["action"]
+            spoken_message = result["message"]
+
+            # Also log to legacy session for report generation
+            storage.add_message(session.session_id, MessageRole.PATIENT, SpeechResult.strip())
+
+            if action == "escalate":
+                logger.info(f"[TWILIO] Deterministic escalation for session {session_id}")
+                storage.add_message(session.session_id, MessageRole.ASSISTANT, spoken_message)
+                storage.finalize_session(session.session_id)
+
+                # Schedule background finalization for SBAR report
+                background_tasks.add_task(
+                    _generate_orchestrator_report_background,
+                    session_id=session_id,
+                    orch_session=orch_session,
+                    session_metadata=session.metadata.copy(),
+                )
+
+                twiml = generate_twiml_say_and_hangup(spoken_message)
+                return Response(content=twiml, media_type="application/xml")
+
+            elif action == "finalize":
+                logger.info(f"[TWILIO] Finalizing session {session_id}")
+                storage.add_message(session.session_id, MessageRole.ASSISTANT, spoken_message)
+                storage.finalize_session(session.session_id)
+
+                # Save report in background
+                background_tasks.add_task(
+                    _generate_orchestrator_report_background,
+                    session_id=session_id,
+                    orch_session=orch_session,
+                    session_metadata=session.metadata.copy(),
+                )
+
+                twiml = generate_twiml_say_and_hangup(spoken_message)
+                return Response(content=twiml, media_type="application/xml")
+
             else:
-                # Fallback question if LLM doesn't provide one
-                fallback = "Can you tell me more about your symptoms?"
-                storage.add_message(session.session_id, MessageRole.ASSISTANT, fallback)
-                twiml = generate_twiml_gather(fallback, "/api/v1/voice/gather")
+                # action == "ask" — continue with next question
+                storage.add_message(session.session_id, MessageRole.ASSISTANT, spoken_message)
+                twiml = generate_twiml_gather(spoken_message, "/api/v1/voice/gather", timeout=8)
                 return Response(content=twiml, media_type="application/xml")
         
         # Should not reach here

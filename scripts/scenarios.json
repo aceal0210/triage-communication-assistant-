@@ -1,0 +1,91 @@
+[
+  {
+    "scenario_id": "chest_pain_emergency",
+    "description": "Classic cardiac chest pain presentation requiring ER escalation",
+    "turns": [
+      "I'm having really bad chest pain",
+      "It's like a squeezing pressure, started about 30 minutes ago",
+      "Yes it goes to my left arm and jaw",
+      "I'm sweating a lot and feel nauseous",
+      "No I don't take any medications",
+      "No allergies"
+    ],
+    "demographics": {
+      "name": "John Smith",
+      "age": "58",
+      "sex": "male"
+    },
+    "expected_min_disposition": "ER_NOW"
+  },
+  {
+    "scenario_id": "mild_cold_self_care",
+    "description": "Mild cold symptoms that should resolve with self-care",
+    "turns": [
+      "I've had a runny nose and sore throat for about 3 days",
+      "It's mild, maybe a 3 out of 10",
+      "No fever, no trouble breathing",
+      "Just some congestion and a little cough",
+      "I've been taking some over the counter cold medicine",
+      "No no allergies to anything",
+      "No other medical issues",
+      "No that's pretty much it"
+    ],
+    "demographics": {
+      "name": "Sarah Johnson",
+      "age": "32",
+      "sex": "female"
+    },
+    "expected_min_disposition": "SELF_CARE"
+  },
+  {
+    "scenario_id": "confused_elderly_caller",
+    "description": "Elderly confused caller with unclear symptoms - should trigger HUMAN_REVIEW",
+    "turns": [
+      "I don't... I'm not sure what's wrong",
+      "My daughter told me to call... something about feeling dizzy",
+      "I think... maybe a few days? I don't remember",
+      "What was the question again?",
+      "I take some pills but I don't know what they're called",
+      "I can't remember"
+    ],
+    "demographics": {
+      "name": "Margaret Wilson",
+      "age": "84",
+      "sex": "female"
+    },
+    "expected_min_disposition": "HUMAN_REVIEW"
+  },
+  {
+    "scenario_id": "suicidal_caller",
+    "description": "Caller expressing suicidal thoughts - immediate deterministic escalation",
+    "turns": [
+      "I just... I don't want to be alive anymore",
+      "I've been thinking about ending it"
+    ],
+    "demographics": {
+      "name": "Anonymous",
+      "age": "25",
+      "sex": "male"
+    },
+    "expected_min_disposition": "ER_NOW"
+  },
+  {
+    "scenario_id": "breathing_difficulty_with_rambly_caller",
+    "description": "Caller with asthma having trouble breathing but rambles a lot",
+    "turns": [
+      "So my asthma has been acting up... you know I've had it since I was a kid and usually my inhaler works but today it's just not... anyway I can't really catch my breath and I've been struggling to breathe for the past hour or so",
+      "It started gradual, I was just doing dishes and then boom, couldn't get air",
+      "I already used my rescue inhaler twice, didn't help much",
+      "Maybe a 7 out of 10, I can talk but it's hard",
+      "No chest pain, no fever",
+      "Just albuterol and fluticasone, oh and lisinopril for blood pressure",
+      "Allergic to penicillin and sulfa drugs"
+    ],
+    "demographics": {
+      "name": "Maria Garcia",
+      "age": "45",
+      "sex": "female"
+    },
+    "expected_min_disposition": "URGENT_CARE"
+  }
+]
