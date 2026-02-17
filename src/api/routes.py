@@ -8,17 +8,17 @@ import re
 from fastapi import APIRouter, HTTPException, status
 from typing import Optional
 
-from shared.schemas import (
+from src.shared.schemas import (
     StartIntakeRequest, StartIntakeResponse,
     AnswerRequest, AnswerResponse,
     SessionSummaryResponse,
     FinalizeRequest, FinalizeResponse,
     MessageRole, DispositionType, TriageResult, SymptomItem
 )
-from storage_a.session import get_storage
-from LLM_a.deepseek_client import get_deepseek_client
-from shared.intake_state import IntakeState
-from triage_b.engine import apply_answer as apply_rule_answer, triage_step
+from src.storage.session import get_storage
+from src.llm.deepseek_client import get_deepseek_client
+from src.shared.intake_state import IntakeState
+from src.triage.engine import apply_answer as apply_rule_answer, triage_step
 
 logger = logging.getLogger(__name__)
 router = APIRouter()

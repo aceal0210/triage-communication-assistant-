@@ -8,8 +8,8 @@ import logging
 from datetime import datetime, timedelta
 from typing import Dict, Optional
 
-from shared.schemas import SessionState, Message, MessageRole, TriageResult
-from shared.intake_state import IntakeState
+from src.shared.schemas import SessionState, Message, MessageRole, TriageResult
+from src.shared.intake_state import IntakeState
 
 logger = logging.getLogger(__name__)
 

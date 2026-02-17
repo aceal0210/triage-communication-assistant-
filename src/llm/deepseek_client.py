@@ -9,8 +9,8 @@ from typing import Optional, Dict, List
 from openai import AsyncOpenAI
 from tenacity import retry, stop_after_attempt, wait_exponential
 
-from LLM_a.config import DEEPSEEK_BASE_URL, DEEPSEEK_API_KEY, DEEPSEEK_MODEL, LLM_TIMEOUT
-from shared.schemas import TriageResult, DispositionType, SymptomItem
+from src.llm.config import DEEPSEEK_BASE_URL, DEEPSEEK_API_KEY, DEEPSEEK_MODEL, LLM_TIMEOUT
+from src.shared.schemas import TriageResult, DispositionType, SymptomItem
 
 logger = logging.getLogger(__name__)
 

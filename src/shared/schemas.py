@@ -7,8 +7,8 @@ from enum import Enum
 from typing import List, Optional
 from pydantic import BaseModel, Field
 
-from shared.intake_state import IntakeState
-from triage_b.schemas import IntakeState as IntakeStateB
+from src.shared.intake_state import IntakeState
+from src.triage.schemas import IntakeState as IntakeStateB
 
 
 class DispositionType(str, Enum):

@@ -1,5 +1,5 @@
 from typing import List, Tuple
-from triage_b.schemas import IntakeState, Disposition
+from src.triage.schemas import IntakeState, Disposition
 
 def detect_red_flags(state: IntakeState) -> List[str]:
 

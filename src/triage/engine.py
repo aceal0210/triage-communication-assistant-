@@ -1,6 +1,6 @@
-from triage_b.schemas import IntakeState, TriageDecision
-from triage_b import questions as q
-from triage_b.rules import detect_red_flags, rule_based_disposition
+from src.triage.schemas import IntakeState, TriageDecision
+from src.triage import questions as q
+from src.triage.rules import detect_red_flags, rule_based_disposition
 
 def _parse_yes_no(text: str):
     t = (text or "").strip().lower()

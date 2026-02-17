@@ -4,9 +4,9 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from api_a.routes import router as intake_router
-from twilio_a.routes import router as twilio_router
-from storage_a.session import get_storage
+from src.api.routes import router as intake_router
+from src.twilio.routes import router as twilio_router
+from src.storage.session import get_storage
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)

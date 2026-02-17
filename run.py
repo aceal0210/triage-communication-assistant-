@@ -24,7 +24,7 @@ else:
     print(f"[WARNING] .env file not found at {env_path}")
 
 # Load config and display
-from LLM_a.config import DEEPSEEK_BASE_URL, DEEPSEEK_MODEL
+from src.llm.config import DEEPSEEK_BASE_URL, DEEPSEEK_MODEL
 print(f"[OK] DeepSeek URL: {DEEPSEEK_BASE_URL}")
 print(f"[OK] DeepSeek Model: {DEEPSEEK_MODEL}")
 print("=" * 60)
@@ -34,4 +34,4 @@ print("Press CTRL+C to stop\n")
 # Start uvicorn
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run("main:app", host="127.0.0.1", port=8000, reload=True)
+    uvicorn.run("src.main:app", host="127.0.0.1", port=8000, reload=True)

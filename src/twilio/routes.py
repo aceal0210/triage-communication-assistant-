@@ -11,9 +11,9 @@ from fastapi import APIRouter, Request, Form, HTTPException, BackgroundTasks
 from fastapi.responses import Response
 from typing import Optional
 
-from storage_a.session import get_storage
-from shared.schemas import MessageRole
-from LLM_a.deepseek_client import get_deepseek_client
+from src.storage.session import get_storage
+from src.shared.schemas import MessageRole
+from src.llm.deepseek_client import get_deepseek_client
 
 logger = logging.getLogger(__name__)
 router = APIRouter()
