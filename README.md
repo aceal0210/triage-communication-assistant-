@@ -1,148 +1,317 @@
-# EDGE CARE: Automated Phone Triage AI
+﻿# Nurse Triage Assistant
 
-## 1) Project Overview
-EDGE CARE is an automated phone-style medical intake system that can be accessed via web application OR phone call (Twilio Voice). It guides patients through a structured triage conversation, captures key intake details, and produces a clinician-ready summary. The system is designed for patients, hospitals, and nurse triage lines such as Health Links in Winnipeg. It reduces wait times, alleviates ER congestion, and removes intake bottlenecks by collecting essential information before a clinician reviews the case.
+An AI-powered automated triage system that conducts patient intake through phone calls (Twilio Voice) or API integrations. The system guides patients through a structured medical intake conversation, captures symptoms and key information, and produces clinician-ready summaries with triage recommendations.
 
-## 2) Architecture (simple text diagram)
-Web UI / Phone Call (Twilio) → Backend API → Triage Engine → DeepSeek LLM → Clinician Handoff Summary
+## Overview
 
-Key components:
-- **Web intake**: Streamlit UI for text-based chat
-- **Voice intake**: Twilio Voice with speech recognition
-- **Clinical reasoning**: DeepSeek LLM for triage decisions, patient summaries, and clinician SBAR
-- **Safety guardrails**: Immediate EMERGENCY detection and escalation
+Designed for hospitals, nurse triage lines (like Health Links in Winnipeg), and healthcare providers to:
+- Reduce wait times and ER congestion
+- Automate initial intake before clinician review  
+- Provide structured, consistent patient assessments
+- Generate SBAR-formatted handoff summaries for healthcare professionals
 
-## 3) Core Features
-- **Multi-channel intake**: Web chat OR phone call
-- **Scripted intake protocol**:
-  1. Greeting + disclaimer
-  2. Patient name (spelled)
-  3. Age
-  4. Sex
-  5. Chief complaint
-  6. Dynamic questioning based on complaint
-- **Triage disposition**: SAFE, PCP, URGENT, EMERGENCY, HUMAN_REVIEW
-- **Patient-friendly summary**: Generated via DeepSeek
-- **Clinician SBAR summary**: Situation-Background-Assessment-Recommendation format
-- **Safety guardrails**: Immediate 911 instruction for life-threatening emergencies
+## Architecture
 
-## 4) Tech Stack
-- Frontend: Streamlit web UI
-- Backend: FastAPI
-- LLM: DeepSeek (deepseek-ai/DeepSeek-V3.2-Exp) for all reasoning, summaries, and decisions
-- Voice: Twilio Voice API with speech recognition
-- Tunneling: ngrok (for local Twilio webhook testing)
+```
+Phone Call (Twilio)  FastAPI Backend  Triage Engine  DeepSeek LLM  Clinical Summary + Disposition
+```
 
-**NOTE**: Gemma has been REMOVED. All LLM tasks now use DeepSeek.
+### Key Components
 
-## 5) Quick Start (Local)
-Prerequisites:
+- **Voice Intake:** Twilio Voice API with speech recognition and TwiML responses
+- **Backend API:** FastAPI with session-based intake management
+- **Triage Engine:** Rule-based and LLM-powered clinical reasoning
+- **LLM Integration:** DeepSeek (deepseek-ai/DeepSeek-V3.2-Exp) for conversational flow, symptom analysis, and summary generation
+- **Safety Guards:** Immediate emergency detection and escalation protocols
+
+## Features
+
+### Intake Protocol
+1. Greeting and medical disclaimer
+2. Patient information collection (name, age, sex)
+3. Chief complaint capture
+4. Dynamic symptom questioning based on complaint
+5. Red flag detection (chest pain, breathing difficulty, severe bleeding, etc.)
+6. Duration and severity assessment
+
+### Triage Dispositions
+- **SAFE:** Self-care advice appropriate
+- **PCP:** Schedule with primary care physician
+- **URGENT:** Urgent care or ER within hours
+- **EMERGENCY:** Immediate 911/ER instruction
+- **HUMAN_REVIEW:** Unclear case requiring nurse review
+
+### Output
+- **Patient Summary:** Plain-language recap of conversation
+- **Clinician SBAR:** Situation-Background-Assessment-Recommendation format
+- **Structured Data:** JSON session summaries with symptoms, flags, and disposition
+
+## Tech Stack
+
+- **Backend:** FastAPI with async/await
+- **LLM:** DeepSeek V3.2 (via OpenAI-compatible API)
+- **Voice:** Twilio Voice API + Speech Recognition
+- **Storage:** In-memory session storage (ephemeral, no persistent PHI)
+- **Development:** Python 3.11+, uvicorn, pydantic
+
+## Quick Start
+
+### Prerequisites
 - Python 3.11+
-- A working TELUS/OpenAI-compatible endpoint for Gemma and DeepSeek
+- DeepSeek API endpoint access (OpenAI-compatible)
+- (Optional) Twilio account for voice integration
+- (Optional) ngrok for local webhook testing
 
-Install and run:
-1) Create and activate a virtual environment
-2) Install dependencies
-3) Copy .env.example to .env and set your keys/URLs
-4) Start the backend API
-5) Launch the web UI
+### Installation
 
-Example commands (PowerShell):
-```powershell
-python -m venv .venv
-..venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-Copy-Item .env.example .env
-uvicorn main:app --host 127.0.0.1 --port 8001 --reload
-streamlit run ui\app.py
-```
+1. **Clone and navigate to the project:**
+   ```powershell
+   cd Nurse-Triage-Assistant
+   ```
 
-Open the UI at http://localhost:8501 and start a new intake session.
+2. **Create and activate virtual environment:**
+   ```powershell
+   python -m venv .venv
+   .venv\Scripts\Activate.ps1
+   ```
 
-## 6) Configuration & Environment Variables
-Configuration can be loaded from .env or set directly in the environment. Keep secrets out of source control.
+3. **Install dependencies:**
+   ```powershell
+   pip install -r requirements.txt
+   ```
 
-**Required variables:**
-```
+4. **Configure environment variables:**
+   Create a `.env` file in the project root (see Configuration section below)
+
+5. **Start the server:**
+   ```powershell
+   python run.py
+   ```
+   
+   Or directly with uvicorn:
+   ```powershell
+   uvicorn src.main:app --host 127.0.0.1 --port 8000 --reload
+   ```
+
+6. **Verify the server is running:**
+   - Open http://127.0.0.1:8000 in your browser
+   - Check health: http://127.0.0.1:8000/health
+   - View API docs: http://127.0.0.1:8000/docs
+
+## Configuration
+
+### Required Environment Variables
+
+Create a `.env` file in the project root:
+
+```bash
+# DeepSeek LLM Configuration
 DEEPSEEK_BASE_URL=https://your-deepseek-endpoint/v1
 DEEPSEEK_API_KEY=your-api-key-here
 DEEPSEEK_MODEL=deepseek-ai/DeepSeek-V3.2-Exp
 LLM_TIMEOUT=30
-```
 
-**Optional variables:**
-```
+# Optional: Twilio Configuration (for voice integration)
+TWILIO_ACCOUNT_SID=your-account-sid
+TWILIO_AUTH_TOKEN=your-auth-token
+TWILIO_PHONE_NUMBER=+1234567890
 TWILIO_WEBHOOK_BASE_URL=https://your-ngrok-url.ngrok.io
 ```
 
-**Important notes:**
-- Use the exact model name: `deepseek-ai/DeepSeek-V3.2-Exp`
-- Ensure base_url includes `/v1`
-- Do NOT commit API keys to source control
-- Gemma variables are NO LONGER NEEDED
+### Important Notes
+- **Base URL:** Must end with `/v1` (no trailing slash after)
+- **Model Name:** Must be exact: `deepseek-ai/DeepSeek-V3.2-Exp`
+- **Security:** Never commit `.env` or credentials to git (already in `.gitignore`)
+- **Production:** Use proper secrets management (AWS Secrets Manager, Azure Key Vault, etc.)
 
-**For production:**
-- Use proper secrets management (AWS Secrets Manager, Azure Key Vault, etc.)
-- Add Twilio webhook signature validation (TODO in code)
-- Configure proper SSL certificates
-- Set up proper logging and monitoring
+## API Reference
 
-## 7) API Overview
+### Base URL
+`http://127.0.0.1:8000`
 
-### Text Intake (Web UI)
-Base path: `/api/v1/intake`
+### Endpoints
 
-- `POST /start` → Begin a session, returns session_id and first_question
-- `POST /{session_id}/answer` → Send patient response, receive next question or disposition
-- `GET /{session_id}/summary` → Get current session summary
-- `POST /{session_id}/finalize` → Finalize triage and get patient + clinician summaries
-- `DELETE /{session_id}` → Mark session for deletion (TTL cleanup)
+#### Health Check
+```
+GET /health
+```
+Returns service status and active session count.
 
-### Voice Intake (Twilio)
-Base path: `/api/v1/voice`
+#### Text-Based Intake
 
-- `POST /incoming` → Twilio webhook for incoming call (initializes session, returns TwiML)
-- `POST /gather` → Twilio webhook for speech recognition results (processes answer, returns TwiML)
+**Base Path:** `/api/v1/intake`
 
-**TwiML Response Format:**
-All voice endpoints return XML (application/xml) with Twilio TwiML:
-```xml
-<Response>
-  <Gather input="speech" speechTimeout="auto" timeout="6" action="/api/v1/voice/gather" method="POST">
-    <Say voice="Polly.Joanna">Your question here</Say>
-  </Gather>
-  <Say>Sorry, I didn't catch that.</Say>
-  <Hangup/>
-</Response>
+- **Start Session**
+  ```
+  POST /api/v1/intake/start
+  Body: { "channel": "text" }
+  Returns: { "session_id": "uuid", "first_question": "..." }
+  ```
+
+- **Submit Answer**
+  ```
+  POST /api/v1/intake/{session_id}/answer
+  Body: { "text": "patient response" }
+  Returns: { "next_question": "...", "done": false, ... }
+  ```
+
+- **Get Summary**
+  ```
+  GET /api/v1/intake/{session_id}/summary
+  Returns: { "patient_name": "...", "symptoms": [...], ... }
+  ```
+
+- **Finalize Session**
+  ```
+  POST /api/v1/intake/{session_id}/finalize
+  Returns: { "patient_summary": "...", "clinician_sbar": "...", "disposition": "..." }
+  ```
+
+- **Delete Session**
+  ```
+  DELETE /api/v1/intake/{session_id}
+  ```
+
+#### Voice Intake (Twilio)
+
+**Base Path:** `/api/v1/voice`
+
+- **Incoming Call**
+  ```
+  POST /api/v1/voice/incoming
+  Returns: TwiML response with initial greeting
+  ```
+
+- **Gather Speech Input**
+  ```
+  POST /api/v1/voice/gather
+  Returns: TwiML response with next question or final message
+  ```
+
+All voice endpoints return `application/xml` with Twilio TwiML format.
+
+### API Documentation
+
+Interactive API documentation available at:
+- Swagger UI: http://127.0.0.1:8000/docs
+- ReDoc: http://127.0.0.1:8000/redoc
+
+## Project Structure
+
+```
+Nurse-Triage-Assistant/
+ src/
+    api/              # FastAPI routes and endpoints
+    llm/              # LLM client integration (DeepSeek)
+    triage/           # Triage engine and rules
+    twilio/           # Twilio voice integration
+    shared/           # Schemas and intake state
+    storage/          # Session storage management
+    main.py           # FastAPI application entry point
+ tests/                # Test files
+ archive/              # Legacy code and experiments
+ docs/                 # Documentation
+ reports/              # Generated session reports
+ run.py               # Server startup script
+ requirements.txt     # Python dependencies
+ .env                 # Environment variables (local, not in git)
+ README.md            # This file
 ```
 
-### Health Check
-- `GET /health` → Returns service status and active session count
+## Development
 
-## 8) Demo Walkthrough (2–3 minutes)
-1) Non-urgent cold → primary care
-  - Start a session, enter cold symptoms, and show a PCP or self-care disposition.
-2) Urgent/red-flag scenario → escalation
-  - Enter chest pain or shortness of breath and show an urgent/emergency disposition.
-3) Clinician summary
-  - Open /summary to show structured symptoms, red flags, and a concise handoff note.
+### Running Tests
 
-## 9) Privacy, Safety & Ethics
-- No long-term storage of PHI
-- Session-based, in-memory handling
-- Human review fallback when uncertain or red flags are detected
-- This system is decision support only and is not a medical diagnosis tool
+```powershell
+pytest tests/
+```
 
-## 10) Troubleshooting
-- LLM failures (timeouts, model name mismatch, bad headers): verify base_url includes /v1, check model names, and confirm headers and numeric max_tokens
-- Common UI issues (double send, enter-to-send): use the Send button or Enter in the input field once per response
-- Demo verification: call GET /health and ensure POST /start returns a session_id
+### Setting Up Twilio Webhooks
 
-## 11) Team & Roles
-- Person A: backend, LLM integration, triage logic
-- Person B: frontend, UX, demo flow
+1. **Start ngrok:**
+   ```powershell
+   ngrok http 8000
+   ```
 
-What we would build next:
-- Multilingual intake support
-- Integration with hospital EHR systems
-- Expanded safety rules and audit logging
+2. **Update `.env` with ngrok URL:**
+   ```
+   TWILIO_WEBHOOK_BASE_URL=https://abc123.ngrok.io
+   ```
+
+3. **Configure Twilio phone number:**
+   - Voice webhook URL: `https://abc123.ngrok.io/api/v1/voice/incoming`
+   - Method: POST
+
+### Monitoring Sessions
+
+Check active sessions:
+```powershell
+curl http://127.0.0.1:8000/health
+```
+
+View session details via API docs: http://127.0.0.1:8000/docs
+
+## Privacy & Safety
+
+- **No Persistent PHI:** Sessions are stored in-memory only, cleared on server restart
+- **Ephemeral Storage:** No long-term patient data retention
+- **Human Review Fallback:** Uncertain or high-risk cases flagged for nurse review
+- **Emergency Detection:** Immediate escalation for life-threatening symptoms
+- **Disclaimer:** This is a decision support tool, not a replacement for medical diagnosis
+
+## Troubleshooting
+
+### LLM Connection Issues
+
+**Problem:** 404 Not Found or connection errors
+- Verify `DEEPSEEK_BASE_URL` ends with `/v1`
+- Check model name is exactly: `deepseek-ai/DeepSeek-V3.2-Exp`
+- Confirm API key is valid
+
+**Problem:** Timeout errors
+- Increase `LLM_TIMEOUT` in `.env`
+- Check network connectivity to LLM endpoint
+
+### Twilio Issues
+
+**Problem:** Webhook not receiving calls
+- Verify ngrok is running and URL is current
+- Check Twilio phone number configuration
+- Ensure webhook URL includes `/api/v1/voice/incoming`
+
+**Problem:** Speech recognition issues
+- Speak clearly and wait for the beep
+- Check Twilio console for transcription results
+
+### Server Issues
+
+**Problem:** Port already in use
+- Change port in `run.py` or use: `uvicorn src.main:app --port 8001`
+
+**Problem:** Module import errors
+- Ensure you're in the project root directory
+- Verify virtual environment is activated
+- Run `pip install -r requirements.txt`
+
+## Roadmap
+
+Future enhancements:
+- [ ] Multilingual support (French, other languages)
+- [ ] Integration with EHR systems (HL7 FHIR)
+- [ ] Persistent storage with database backend
+- [ ] Advanced analytics and reporting dashboard
+- [ ] Expanded symptom coverage and clinical protocols
+- [ ] SMS-based intake option
+- [ ] Patient callback scheduling
+
+## Contributing
+
+This project was developed for a hackathon focused on healthcare innovation. Contributions should prioritize patient safety, privacy compliance, and clinical accuracy.
+
+## Team
+
+Developed by healthcare innovation team focused on improving patient access and reducing wait times.
+
+---
+
+**Disclaimer:** This software is for demonstration and research purposes. It is not FDA-approved and should not be used as a substitute for professional medical advice, diagnosis, or treatment. Always seek the advice of qualified health providers with questions about medical conditions.
