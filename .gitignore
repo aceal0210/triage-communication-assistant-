@@ -18,6 +18,10 @@ build/
 .vscode/
 *.log
 
+# Credentials and sensitive files
+**/credentials.md
+CREDENTIALS.md
+
 # Runtime-generated reports (keep folder, ignore contents)
 reports/*
 !reports/.gitkeep
